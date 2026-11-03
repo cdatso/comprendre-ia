@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expériences de pensée sur la conscience</title>
+<style>
+  :root{--fg:#1c1c1e;--bg:#fdfdfc;--muted:#63676e;--rule:#e0e3e7;--accent:#7a1f2b;
+        --card:#fff;--tag:#f0ece6;--tagfg:#6b4a2f;--code:#f4f5f7;--mark:#fdf3d4}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+        --fg:#e7e5e2;--bg:#15161a;--muted:#9aa0a8;--rule:#2f333a;--accent:#e08a96;
+        --card:#1c1e23;--tag:#2a2520;--tagfg:#d9b88f;--code:#22252b;--mark:#3a3320}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+       font:16px/1.62 Georgia,"Iowan Old Style","Times New Roman",serif}
+  .wrap{max-width:54rem;margin:0 auto;padding:2rem 1.25rem 5rem}
+  h1,h2,h3,h4,.ui{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  h1{font-size:1.75rem;margin:0 0 .3rem;line-height:1.2}
+  .sub{color:var(--muted);font-size:.95rem;margin:0 0 1.5rem}
+  h2{font-size:1.15rem;margin:0;padding:.9rem 0;border-bottom:2px solid var(--accent);
+     letter-spacing:.02em;text-transform:uppercase}
+  h2 .rom{color:var(--accent);margin-right:.5rem}
+  h3{font-size:1.05rem;margin:0 0 .5rem;line-height:1.3}
+  h3 .no{display:inline-block;min-width:1.9rem;color:var(--accent);font-weight:700}
+  h4{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+     margin:1rem 0 .35rem}
+  a{color:var(--accent)}
+  .partie{margin:2.5rem 0}
+  .intro-partie{color:var(--muted);font-size:.95rem;margin:.9rem 0 1.2rem}
+  .entree{background:var(--card);border:1px solid var(--rule);border-radius:8px;
+          padding:1.1rem 1.25rem;margin:1rem 0}
+  .entree:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--mark)}
+  .entree.masque{display:none}
+  dl{margin:.4rem 0 0;display:grid;grid-template-columns:8.5rem 1fr;gap:.3rem .9rem}
+  dt{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.74rem;font-weight:600;
+     letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding-top:.22rem}
+  dd{margin:0}
+  .tags{margin:0 0 .6rem}
+  .tag{display:inline-block;background:var(--tag);color:var(--tagfg);border-radius:99px;
+       padding:.1rem .55rem;font-size:.72rem;font-weight:600;margin-right:.3rem;
+       font-family:-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.04em}
+  .refs ul{margin:0;padding-left:1.1rem}
+  .refs li{margin:.18rem 0;font-size:.9rem}
+  .libre{margin:.2rem 0 .5rem}
+  nav.toc{background:var(--card);border:1px solid var(--rule);border-radius:8px;
+          padding:1rem 1.25rem;margin:0 0 1.2rem}
+  nav.toc h4{margin-top:0}
+  nav.toc ol{margin:0;padding-left:1.2rem}
+  nav.toc li{margin:.2rem 0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92rem}
+  nav.toc a{text-decoration:none} nav.toc a:hover{text-decoration:underline}
+  .cpt{color:var(--muted);font-size:.78rem;margin-left:.4rem}
+  .barre{position:sticky;top:0;z-index:5;background:var(--bg);padding:.7rem 0;
+         border-bottom:1px solid var(--rule);display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+  input[type=search],select,button{font:inherit;font-size:.88rem;padding:.4rem .6rem;
+       border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--fg);
+       font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  input[type=search]{flex:1 1 14rem;min-width:12rem}
+  button{cursor:pointer} button:hover{border-color:var(--accent);color:var(--accent)}
+  .cpt2{margin-left:auto;color:var(--muted);font-size:.85rem;
+        font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  .cpt2 b{color:var(--fg)}
+  pre.brut{background:var(--code);border:1px solid var(--rule);border-radius:8px;padding:1rem;
+       overflow-x:auto;font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;
+       white-space:pre-wrap;word-wrap:break-word}
+  .vide{padding:2rem;text-align:center;color:var(--muted)}
+  footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);
+         color:var(--muted);font-size:.85rem;
+         font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  @media(max-width:640px){dl{grid-template-columns:1fr;gap:.1rem}dt{padding-top:.5rem}}
+  .retour{display:inline-block;margin:0 0 1.3rem;font-size:.85rem;text-decoration:none;
+          color:var(--accent2,#1f4e79);border:1px solid var(--rule);border-radius:99px;
+          padding:.28rem .8rem;background:var(--card);
+          font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .retour:hover{border-color:var(--accent2,#1f4e79)}
+</style>
+<style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body>
+<div class="wrap">
+<a class="retour" href="index.html">&#8592; Retour &agrave; l'introduction</a>
+
+<h1>Expériences de pensée sur la conscience</h1>
+<p class="sub">Philosophie de l'esprit et sciences cognitives — 66 entrées, 13 parties.
+Inventaire établi le 30 août 2026. Les renvois « entrée N » sont cliquables.</p>
+
+<div class="barre">
+  <input type="search" id="q" placeholder="Chercher un auteur, un concept, une référence…" autocomplete="off">
+  <select id="f-tag"><option value="">Toutes les orientations</option><option>ANĀTMAN</option><option>BÊTE-M</option><option>CONSTR</option><option>DUA-P</option><option>DUA-S</option><option>DUA-SK</option><option>ÉMERG</option><option>ÉNACT</option><option>FONC</option><option>GRAD</option><option>IDÉAL</option><option>IDÉAL-Y</option><option>ILLU</option><option>ILLUM</option><option>MON-A</option><option>MON-N</option><option>NAT-B</option><option>NOMIN</option><option>NON-DUAL</option><option>PANP</option><option>PHÉN</option><option>PHY-NR</option><option>PHY-R</option><option>PRÉD</option></select>
+  <button id="raz" type="button">Réinitialiser</button>
+  <span class="cpt2"><b id="n">66</b> / 66 entrées</span>
+</div>
+
+<nav class="toc">
+  <h4>Sommaire</h4>
+  <ol>
+<li><a href="#p-I"><b>I</b> Q1 : QU'EST-CE QUE LA CONSCIENCE ?</a><span class="cpt">9</span></li>
+<li><a href="#p-II"><b>II</b> Q2 : LA CONSCIENCE EXISTE-T-ELLE INDÉPENDAMMENT DU CORPS ?</a><span class="cpt">7</span></li>
+<li><a href="#p-III"><b>III</b> Q3 : UNE MACHINE PEUT-ELLE ÊTRE CONSCIENTE ?</a><span class="cpt">9</span></li>
+<li><a href="#p-IV"><b>IV</b> EXPÉRIENCES TRANSVERSALES UTILES</a><span class="cpt">5</span></li>
+<li><a href="#p-V"><b>V</b> PHÉNOMÉNOLOGIE CONTINENTALE</a><span class="cpt">7</span></li>
+<li><a href="#p-VI"><b>VI</b> TRADITIONS NON OCCIDENTALES</a><span class="cpt">10</span></li>
+<li><a href="#p-VII"><b>VII</b> NEUROPHÉNOMÉNOLOGIE ET NATURALISATION</a><span class="cpt">2</span></li>
+<li><a href="#p-VIII"><b>VIII</b> THÉORIES DE L'ORDRE SUPÉRIEUR</a><span class="cpt">2</span></li>
+<li><a href="#p-IX"><b>IX</b> LES MODÈLES PRÉDICTIFS</a><span class="cpt">3</span></li>
+<li><a href="#p-X"><b>X</b> LA CONSCIENCE ANIMALE</a><span class="cpt">3</span></li>
+<li><a href="#p-XI"><b>XI</b> LA PSYCHOLOGIE DU DÉVELOPPEMENT</a><span class="cpt">3</span></li>
+<li><a href="#p-XII"><b>XII</b> L'HISTOIRE LONGUE DE LA NOTION</a><span class="cpt">3</span></li>
+<li><a href="#p-XIII"><b>XIII</b> COMPLÉMENTS DU CROISEMENT NOTEBOOKLM (7 SEPTEMBRE 2026)</a><span class="cpt">3</span></li>
+    <li><a href="#annexes">Annexes, note de méthode et convergences</a></li>
+  </ol>
+</nav>
+
+<section class="preambule">
+<h4>Avertissement et légende</h4>
+<pre class="brut">INVENTAIRE DES EXPÉRIENCES DE PENSÉE SUR LA CONSCIENCE
+Philosophie de l'esprit et sciences cognitives
+Établi le 30 août 2026 — étape 2 du travail sur le corpus « films et IA »
+
+OBJET
+  Recenser les expériences de pensée qui tentent de répondre à trois questions :
+    Q1  Qu'est-ce que la conscience ?
+    Q2  La conscience existe-t-elle indépendamment du corps ?
+    Q3  Une machine peut-elle être consciente ?
+  Pour chacune : l'énoncé, ses variantes, l'orientation métaphysique de son
+  auteur, et plusieurs références où elle est exposée ou discutée.
+
+  66 entrées, 13 parties. Les parties I à IV couvrent la tradition analytique ;
+  les parties V à VIII, ajoutées ensuite, couvrent la phénoménologie
+  continentale, les traditions non occidentales, la neurophénoménologie de
+  Varela et les théories de l'ordre supérieur ; les parties IX à XII, ajoutées
+  le 6 septembre 2026 (BKL-CNF-009, temps B, fusion sur gate AH), couvrent les
+  modèles prédictifs, la conscience animale, la psychologie du développement et
+  l'histoire longue de la notion ; la partie XIII (7 septembre 2026,
+  BKL-CNF-014) ajoute trois expériences classiques que le croisement avec une
+  table NotebookLM a révélées absentes.
+
+AVERTISSEMENT SUR LES ORIENTATIONS
+  L'étiquette donnée est celle que l'auteur défend AU MOMENT où il propose
+  l'expérience. Plusieurs ont changé de position — c'est signalé (voir surtout
+  Jackson, qui a réfuté son propre argument seize ans plus tard). Une expérience
+  de pensée n'appartient pas à son auteur : la plupart ont été retournées contre
+  lui. Les réponses adverses figurent dans les références.
+
+LÉGENDE DES ORIENTATIONS
+  PHY-R  physicalisme réductionniste (le mental se réduit au physique)
+  PHY-NR physicalisme non réductionniste (survenance sans réduction)
+  FONC   fonctionnalisme (l'esprit = organisation causale, indépendante du support)
+  DUA-S  dualisme des substances (deux substances distinctes)
+  DUA-P  dualisme des propriétés (une substance, deux familles de propriétés)
+  MON-N  monisme neutre / monisme russellien
+  PANP   panpsychisme
+  IDÉAL  idéalisme, monde des Idées
+  ÉMERG  émergentisme
+  ILLU   illusionnisme (la conscience phénoménale est une représentation trompeuse)
+  NAT-B  naturalisme biologique (Searle : conscience causée par le biologique)
+  MON-A  monisme anomal (Davidson)
+  PHÉN   phénoménologie (suspension du débat métaphysique, primat de la description)
+  ÉNACT  énactivisme, autopoïèse (Varela, Thompson)
+  PRÉD   traitement prédictif / inférence active — l'esprit comme machine à
+         minimiser l'erreur de prédiction
+  BÊTE-M « bête-machine » (Seth) — la conscience enracinée dans la régulation
+         physiologique d'un vivant
+  GRAD   gradualisme — la conscience admet des degrés et des formes multiples,
+         pas un seuil unique
+  CONSTR constructivisme génétique (Piaget) — les structures de la connaissance
+         se construisent par stades
+  NOMIN  nominalisme dynamique (Hacking) — les catégories mentales et les
+         personnes qu'elles décrivent se façonnent mutuellement
+  Les cinq codes ci-dessus (PRÉD, BÊTE-M, GRAD, CONSTR, NOMIN) sont introduits
+  par les parties IX à XII (6 septembre 2026).
+  Les codes propres aux traditions non occidentales (ANĀTMAN, IDÉAL-Y,
+  NON-DUAL, DUA-SK, ILLUM) sont définis en tête de la partie VI.</pre>
+</section>
+
+<section class="partie" id="p-I">
+<h2><span class="rom">I</span> Q1 : QU'EST-CE QUE LA CONSCIENCE ?</h2>
+<article class="entree" id="e-1" data-tags="IDÉAL">
+  <h3><span class="no">1</span> L'ALLÉGORIE DE LA CAVERNE</h3>
+  <p class="tags"><span class="tag">IDÉAL</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Platon, IVe s. av. J.-C.</dd>
+    <dt>Orientation</dt><dd>IDÉAL — monde intelligible des Formes, réalité sensible dégradée</dd>
+    <dt>Énoncé</dt><dd>Des prisonniers enchaînés ne voient que les ombres projetées sur une paroi et prennent ces ombres pour le réel. La libération est douloureuse et la remontée vers la lumière, éblouissante.</dd>
+    <dt>Portée</dt><dd>Matrice de toutes les expériences ultérieures sur l'écart entre le contenu de l'expérience et ce qui la cause. Ancêtre direct du cerveau dans la cuve et de l'hypothèse de simulation.</dd>
+    <dt>Variantes</dt><dd>La ligne divisée (Rép. VI, 509d-511e) ; le mythe du char ailé (Phèdre 246a-254e). Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Platon, République, livre VII, 514a-520a. Trad. G. Leroux, GF Flammarion, 2002 ; trad. É. Chambry, Les Belles Lettres.</li>
+    <li>Annas, J. (1981), An Introduction to Plato's Republic, Oxford UP, ch. 10.</li>
+    <li>SEP, « Plato's Ethics and Politics in The Republic ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-2" data-tags="PANP IDÉAL">
+  <h3><span class="no">2</span> LE MOULIN DE LEIBNIZ</h3>
+  <p class="tags"><span class="tag">PANP</span><span class="tag">IDÉAL</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>G. W. Leibniz, 1714</dd>
+    <dt>Orientation</dt><dd>IDÉAL / PANP — monadologie ; la perception n'est pas mécanique</dd>
+    <dt>Énoncé</dt><dd>Supposons une machine pensante que l'on puisse agrandir jusqu'à y entrer comme dans un moulin. On n'y trouverait que des pièces qui se poussent, jamais rien qui explique la perception.</dd>
+    <dt>Portée</dt><dd>Première formulation nette du fossé explicatif. Argument repris tel quel contre le fonctionnalisme et contre l'IA : inspecter le mécanisme ne montre jamais l'expérience.</dd>
+    <dt>Variantes</dt><dd>Reformulé par Searle (chambre chinoise) et par Levine (fossé explicatif, 1983). Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Leibniz, G. W. (1714), Monadologie, § 17. Éd. GF Flammarion, 1996.</li>
+    <li>Levine, J. (1983), « Materialism and Qualia: The Explanatory Gap », Pacific Philosophical Quarterly 64 : 354-361.</li>
+    <li>Lodge, P. (2014), « Leibniz's Mill Argument Against Mechanical Materialism Revisited », Ergo 1 : 79-99.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-3" data-tags="PHY-NR MON-N">
+  <h3><span class="no">3</span> QU'EST-CE QUE CELA FAIT D'ÊTRE UNE CHAUVE-SOURIS ?</h3>
+  <p class="tags"><span class="tag">PHY-NR</span><span class="tag">MON-N</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Thomas Nagel, 1974</dd>
+    <dt>Orientation</dt><dd>PHY-NR au moment de l'article — physicaliste sceptique quant à toute réduction ; évolue plus tard vers MON-N / téléologie (2012)</dd>
+    <dt>Énoncé</dt><dd>Un organisme est conscient s'il y a quelque chose que cela fait d'être cet organisme. La chauve-souris s'oriente par écholocation : même en connaissant toute sa neurophysiologie, nous ne saurions pas ce que c'est que d'être elle. Le caractère subjectif de l'expérience échappe à toute description objective.</dd>
+    <dt>Portée</dt><dd>Fonde la notion de « point de vue » et le vocabulaire du subjectif. Point de départ du problème difficile.</dd>
+    <dt>Variantes</dt><dd>« Et si nous devenions chauve-souris ? » — nous saurions ce que c'est d'être une chauve-souris ayant été humaine, pas d'être une chauve-souris. Version Martiens / créatures aux sens inconnus. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Nagel, T. (1974), « What Is It Like to Be a Bat? », The Philosophical Review 83(4) : 435-450. Trad. fr. dans Questions mortelles, PUF, 1983.</li>
+    <li>Nagel, T. (1986), The View from Nowhere, Oxford UP, ch. 1-2.</li>
+    <li>Nagel, T. (2012), Mind and Cosmos, Oxford UP — le tournant anti-réductionniste.</li>
+    <li>Akins, K. (1993), « What Is It Like to Be Boring and Myopic? », in Dahlbom (dir.), Dennett and His Critics, Blackwell — objection empirique.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-4" data-tags="PHY-R DUA-P">
+  <h3><span class="no">4</span> LA CHAMBRE DE MARIE (ARGUMENT DE LA CONNAISSANCE)</h3>
+  <p class="tags"><span class="tag">PHY-R</span><span class="tag">DUA-P</span></p>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteur</dt><dd>Frank Jackson, 1982</dd>
+    <dt>Orientation</dt><dd>DUA-P épiphénoméniste en 1982 ; RÉTRACTATION en 1998 → PHY-R</dd>
+    <dt>Énoncé</dt><dd>Marie, neuroscientifique, a vécu depuis sa naissance dans une pièce en noir et blanc. Elle connaît TOUS les faits physiques sur la vision des couleurs. Le jour où elle sort et voit une tomate rouge, apprend-elle quelque chose de nouveau ? Si oui, tous les faits ne sont pas physiques.</dd>
+    <dt>Portée</dt><dd>L'argument anti-physicaliste le plus discuté du XXe siècle.</dd>
+    <dt>Variantes</dt><dd>- Marie qui sort (Jackson 1986) ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>l'hypothèse des capacités : elle acquiert un savoir-faire, non un fait (Nemirow 1980, Lewis 1988) ;</li>
+    <li>la stratégie des concepts phénoménaux : même fait, nouveau concept (Loar 1990) ;</li>
+    <li>« Marie inversée » et le cas des daltoniens rétablis.</li>
+    <li>Jackson, F. (1982), « Epiphenomenal Qualia », The Philosophical Quarterly 32(127) : 127-136.</li>
+    <li>Jackson, F. (1986), « What Mary Didn't Know », The Journal of Philosophy 83(5) : 291-295.</li>
+    <li>Jackson, F. (1998), « Postscript on Qualia », in Mind, Method and Conditionals, Routledge — la rétractation.</li>
+    <li>Lewis, D. (1988), « What Experience Teaches », Proceedings of the Russellian Society 13 : 29-57.</li>
+    <li>Loar, B. (1990), « Phenomenal States », Philosophical Perspectives 4 : 81-108.</li>
+    <li>Ludlow, Nagasawa &amp; Stoljar (dir.) (2004), There's Something About Mary, MIT Press — recueil de référence, contient les principales réponses.</li>
+    <li>SEP, « Qualia: The Knowledge Argument ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-5" data-tags="FONC">
+  <h3><span class="no">5</span> LE SPECTRE INVERSÉ</h3>
+  <p class="tags"><span class="tag">FONC</span></p>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteurs</dt><dd>John Locke, 1690 ; formalisé par Sydney Shoemaker, 1982</dd>
+    <dt>Orientation</dt><dd>Locke : empirisme, dualisme modéré. Shoemaker : FONC / PHY — défend le fonctionnalisme tout en prenant l'objection au sérieux</dd>
+    <dt>Énoncé</dt><dd>Deux personnes pourraient avoir des expériences chromatiques systématiquement inversées (mon rouge = son vert) sans qu'aucun comportement, aucun test, aucune structure fonctionnelle ne les distingue. Les qualia ne seraient donc pas fixés par la fonction.</dd>
+    <dt>Portée</dt><dd>Test décisif du fonctionnalisme : si l'inversion est possible, l'organisation causale ne suffit pas à déterminer l'expérience.</dd>
+    <dt>Variantes</dt><dd>- inversion intra-personnelle (inversion progressive au cours d'une vie, détectable par la mémoire) ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Terre inversée (Block 1990) ;</li>
+    <li>qualia absents (Shoemaker 1975, Block 1980).</li>
+    <li>Locke, J. (1690), Essai sur l'entendement humain, II, xxxii, 15.</li>
+    <li>Shoemaker, S. (1982), « The Inverted Spectrum », The Journal of Philosophy 79(7) : 357-381.</li>
+    <li>Shoemaker, S. (1975), « Functionalism and Qualia », Philosophical Studies 27 : 291-315.</li>
+    <li>Block, N. (1990), « Inverted Earth », Philosophical Perspectives 4 : 53-79.</li>
+    <li>SEP, « Inverted Qualia ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-6" data-tags="">
+  <h3><span class="no">6</span> LE SCARABÉE DANS LA BOÎTE</h3>
+  <dl>
+    <dt>Auteur</dt><dd>Ludwig Wittgenstein, 1953 (posthume)</dd>
+    <dt>Orientation</dt><dd>Ni dualisme ni physicalisme : dissolution grammaticale du problème</dd>
+    <dt>Énoncé</dt><dd>Chacun possède une boîte contenant ce qu'il appelle « scarabée ». Nul ne peut regarder dans la boîte d'autrui. Le mot « scarabée » a bien un usage dans la langue — mais alors le contenu de la boîte ne joue aucun rôle : il peut même être vide, ou changer sans cesse.</dd>
+    <dt>Portée</dt><dd>Argument du langage privé. Attaque la possibilité même de parler d'un quale privé. Souvent mobilisé par l'illusionnisme.</dd>
+    <dt>Variantes</dt><dd>L'argument du langage privé au sens large (PI § 243-315) ; la douleur simulée ; « voir-comme » et le canard-lapin (PI II, xi). Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Wittgenstein, L. (1953), Recherches philosophiques, § 293 (et § 243-315). Trad. fr. F. Dastur et al., Gallimard, 2004.</li>
+    <li>Kripke, S. (1982), Wittgenstein on Rules and Private Language, Harvard UP.</li>
+    <li>Hacker, P. M. S. (1990), Wittgenstein: Meaning and Mind, Blackwell.</li>
+    <li>SEP, « Private Language ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-7" data-tags="DUA-P PANP">
+  <h3><span class="no">7</span> LE PROBLÈME DIFFICILE ET LE FOSSÉ EXPLICATIF</h3>
+  <p class="tags"><span class="tag">DUA-P</span><span class="tag">PANP</span></p>
+  <dl>
+    <dt>Auteurs</dt><dd>Joseph Levine, 1983 ; David Chalmers, 1995</dd>
+    <dt>Orientation</dt><dd>Chalmers : DUA-P « dualisme naturaliste », ouvert au PANP et au monisme russellien. Levine : PHY, mais reconnaît le fossé</dd>
+    <dt>Énoncé</dt><dd>Ce n'est pas une expérience de pensée mais le cadre qui les ordonne : expliquer les fonctions (discrimination, rapport verbal, contrôle) est un problème « facile » ; expliquer pourquoi ces fonctions s'accompagnent d'une expérience vécue est le problème difficile. Aucune explication fonctionnelle ne le referme. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Chalmers, D. (1995), « Facing Up to the Problem of Consciousness », Journal of Consciousness Studies 2(3) : 200-219.</li>
+    <li>Chalmers, D. (1996), The Conscious Mind, Oxford UP. Trad. fr. L'Esprit conscient, Ithaque, 2010.</li>
+    <li>Levine, J. (1983), voir entrée <a href="#e-2">2</a>.</li>
+    <li>Dennett, D. (1996), « Facing Backwards on the Problem of Consciousness », JCS 3(1) : 4-6 — le refus du problème.</li>
+    <li>SEP, « Consciousness ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-8" data-tags="PHY-R FONC ILLU">
+  <h3><span class="no">8</span> LE THÉÂTRE CARTÉSIEN ET LES VERSIONS MULTIPLES</h3>
+  <p class="tags"><span class="tag">PHY-R</span><span class="tag">FONC</span><span class="tag">ILLU</span></p>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteur</dt><dd>Daniel Dennett, 1991</dd>
+    <dt>Orientation</dt><dd>PHY-R / FONC, tendance ILLU — hétérophénoménologie</dd>
+    <dt>Énoncé</dt><dd>Nous nous représentons spontanément la conscience comme une scène où les contenus « arrivent » devant un spectateur intérieur. Or il n'existe aucun lieu ni aucun instant où le contenu devient conscient : seulement des versions multiples, révisées en parallèle, dont certaines laissent des traces.</dd>
+    <dt>Portée</dt><dd>Attaque la notion même de « moment de la conscience ». Base de l'illusionnisme contemporain.</dd>
+    <dt>Variantes</dt><dd>- phi coloré (Kolers &amp; von Grünau) et son interprétation stalinienne / orwellienne ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>« Where Am I? » (1978) sur la localisation du sujet.</li>
+    <li>Dennett, D. (1991), Consciousness Explained, Little, Brown. Trad. fr. La Conscience expliquée, Odile Jacob, 1993.</li>
+    <li>Dennett, D. &amp; Kinsbourne, M. (1992), « Time and the Observer », Behavioral and Brain Sciences 15(2) : 183-247.</li>
+    <li>Frankish, K. (2016), « Illusionism as a Theory of Consciousness », JCS 23(11-12) : 11-39.</li>
+    <li>Searle, J. (1995), « The Mystery of Consciousness », NY Review of Books — polémique frontale avec Dennett.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-9" data-tags="PHY-R ILLU">
+  <h3><span class="no">9</span> LA CHAMBRE DE MARIE DES SENSATIONS SOCIALES : LE SCHÉMA ATTENTIONNEL</h3>
+  <p class="tags"><span class="tag">PHY-R</span><span class="tag">ILLU</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Michael Graziano, 2013</dd>
+    <dt>Orientation</dt><dd>PHY-R / ILLU — la conscience est un modèle interne inexact</dd>
+    <dt>Énoncé</dt><dd>Le cerveau construit un modèle simplifié de sa propre attention, comme il construit un schéma corporel. Ce modèle attribue au sujet une propriété inexistante — l'expérience subjective — parce que le modèle est utile, non parce qu'il est vrai.</dd>
+    <dt>Portée</dt><dd>Rend la conscience explicable ET fabricable : si c'est un modèle, une machine peut en avoir un. Directement mobilisable pour Q3. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Graziano, M. (2013), Consciousness and the Social Brain, Oxford UP.</li>
+    <li>Graziano, M. &amp; Webb, T. (2015), « The attention schema theory », Frontiers in Psychology 6 : 500.</li>
+    <li>Graziano, M. (2019), Rethinking Consciousness, Norton.</li>
+  </ul></div>
+</article>
+</section>
+<section class="partie" id="p-II">
+<h2><span class="rom">II</span> Q2 : LA CONSCIENCE EXISTE-T-ELLE INDÉPENDAMMENT DU CORPS ?</h2>
+<article class="entree" id="e-10" data-tags="DUA-S">
+  <h3><span class="no">10</span> LE MALIN GÉNIE ET LE COGITO</h3>
+  <p class="tags"><span class="tag">DUA-S</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>René Descartes, 1641</dd>
+    <dt>Orientation</dt><dd>DUA-S — dualisme des substances, res cogitans / res extensa</dd>
+    <dt>Énoncé</dt><dd>Supposons un génie tout-puissant employé à me tromper sur tout : le monde extérieur, mon corps, les mathématiques. Il reste que si je suis trompé, je suis. La pensée est connue avant le corps et indépendamment de lui.</dd>
+    <dt>Portée</dt><dd>Matrice de Q2. L'argument de la conception distincte (Méd. VI) conclut à la séparabilité réelle de l'esprit et du corps.</dd>
+    <dt>Variantes</dt><dd>Le rêve (Méd. I) ; l'homme volant d'Avicenne (Livre de la guérison, v. 1020), antérieur de six siècles et souvent oublié ; l'argument de la divisibilité (l'étendue est divisible, la pensée non, Méd. VI). Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Descartes, R. (1641), Méditations métaphysiques, I, II et VI. Éd. GF, 1979.</li>
+    <li>Avicenne, Livre de la guérison, « De l'âme », I, 1 — l'homme volant.</li>
+    <li>Williams, B. (1978), Descartes: The Project of Pure Enquiry, Penguin.</li>
+    <li>Élisabeth de Bohême / Descartes (1643), Correspondance — l'objection de l'interaction, jamais résolue par Descartes.</li>
+    <li>SEP, « Descartes and the Pineal Gland », « Dualism ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-11" data-tags="">
+  <h3><span class="no">11</span> LE CERVEAU DANS LA CUVE</h3>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteur</dt><dd>Hilary Putnam, 1981 (formulation canonique)</dd>
+    <dt>Orientation</dt><dd>Putnam : réalisme interne, externalisme sémantique — il utilise l'expérience CONTRE le scepticisme, non pour lui</dd>
+    <dt>Énoncé</dt><dd>Un cerveau maintenu en vie dans une cuve, stimulé par un ordinateur, aurait des expériences indiscernables des nôtres. Putnam soutient que, précisément, un tel cerveau ne pourrait pas formuler avec vérité la phrase « je suis un cerveau dans une cuve » : ses mots ne réfèrent pas à des cerveaux réels.</dd>
+    <dt>Portée</dt><dd>Version moderne du malin génie. Sépare la question épistémique (que puis-je savoir ?) de la question sémantique (à quoi mes mots réfèrent-ils ?).</dd>
+    <dt>Variantes</dt><dd>- Matrice / hypothèse de simulation (Bostrom 2003) ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>cerveau de Boltzmann (cosmologie) ;</li>
+    <li>cuve « à durée limitée » vs « depuis toujours ».</li>
+    <li>Putnam, H. (1981), Reason, Truth and History, Cambridge UP, ch. 1, p. 1-21. Trad. fr. Raison, vérité et histoire, Minuit, 1984.</li>
+    <li>Bostrom, N. (2003), « Are You Living in a Computer Simulation? », The Philosophical Quarterly 53(211) : 243-255.</li>
+    <li>Brueckner, A. (1986), « Brains in a Vat », The Journal of Philosophy 83(3) : 148-167.</li>
+    <li>Chalmers, D. (2022), Reality+, Norton — défense de la thèse « la réalité virtuelle est une réalité ».</li>
+    <li>SEP, « Skepticism and Content Externalism ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-12" data-tags="DUA-P">
+  <h3><span class="no">12</span> LES ZOMBIES PHÉNOMÉNAUX</h3>
+  <p class="tags"><span class="tag">DUA-P</span></p>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteurs</dt><dd>Robert Kirk, 1974 ; forme canonique David Chalmers, 1996</dd>
+    <dt>Orientation</dt><dd>Chalmers : DUA-P, « dualisme naturaliste ». Kirk : d'abord favorable à l'argument, PUIS retournement physicaliste (2005)</dd>
+    <dt>Énoncé</dt><dd>Un zombie est un être physiquement identique à moi, atome pour atome, se comportant exactement comme moi, mais dépourvu de toute expérience vécue : « il n'y a rien que cela fasse » d'être lui. Si un tel être est concevable, alors il est possible ; s'il est possible, le physique ne détermine pas le phénoménal.</dd>
+    <dt>Portée</dt><dd>L'argument central contre le physicalisme depuis trente ans. Tout se joue sur le passage de la concevabilité à la possibilité.</dd>
+    <dt>Variantes</dt><dd>- zombie partiel, zombie inversé ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>monde zombie (duplicata physique de l'univers sans conscience) ;</li>
+    <li>« zombie de Mary » ; anti-zombie (Frankish 2007).</li>
+    <li>Kirk, R. (1974), « Zombies v. Materialists », Proceedings of the Aristotelian Society, suppl. 48 : 135-152.</li>
+    <li>Chalmers, D. (1996), The Conscious Mind, Oxford UP, ch. 3-4.</li>
+    <li>Chalmers, D. (2010), The Character of Consciousness, Oxford UP, ch. 6 « The Two-Dimensional Argument Against Materialism ».</li>
+    <li>Kirk, R. (2005), Zombies and Consciousness, Oxford UP — la volte-face.</li>
+    <li>Dennett, D. (1995), « The Unimagined Preposterousness of Zombies », JCS 2(4) : 322-326.</li>
+    <li>Frankish, K. (2007), « The Anti-Zombie Argument », The Philosophical Quarterly 57(229) : 650-666.</li>
+    <li>SEP, « Zombies ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-13" data-tags="">
+  <h3><span class="no">13</span> LA TÉLÉTRANSPORTATION ET LA FISSION</h3>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteur</dt><dd>Derek Parfit, 1984 (précurseurs : Locke, Williams, Wiggins)</dd>
+    <dt>Orientation</dt><dd>PHY / réductionnisme sur les personnes — « l'identité n'est pas ce qui importe »</dd>
+    <dt>Énoncé</dt><dd>Un téléporteur détruit votre corps sur Terre et en reconstitue une copie exacte sur Mars. Est-ce vous ? Variante décisive : la machine tombe en panne, l'original survit — il y a maintenant deux vous. L'identité ne peut être une relation un-à-plusieurs : donc ce qui compte n'est pas l'identité mais la continuité psychologique.</dd>
+    <dt>Portée</dt><dd>Sépare survie et identité. Argument majeur pour l'uploading : si seule la continuité compte, le support est indifférent.</dd>
+    <dt>Variantes</dt><dd>- le spectre de la transformation graduelle ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>la fission par section du corps calleux (Nagel 1971) ;</li>
+    <li>le vaisseau de Thésée (Plutarque, Vie de Thésée, 23) ;</li>
+    <li>la « brain-transplant » de Shoemaker (1963).</li>
+    <li>Parfit, D. (1984), Reasons and Persons, Oxford UP, 3e partie, § 75-99. Trad. fr. Raisons et personnes, Ithaque, 2022.</li>
+    <li>Parfit, D. (1971), « Personal Identity », The Philosophical Review 80(1) : 3-27.</li>
+    <li>Williams, B. (1970), « The Self and the Future », The Philosophical Review 79(2) : 161-180 — la version qui inverse l'intuition.</li>
+    <li>Nagel, T. (1971), « Brain Bisection and the Unity of Consciousness », Synthese 22 : 396-413.</li>
+    <li>Locke, J. (1694), Essai, II, xxvii — le prince et le savetier.</li>
+    <li>SEP, « Personal Identity ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-14" data-tags="MON-A">
+  <h3><span class="no">14</span> L'HOMME DES MARAIS (SWAMPMAN)</h3>
+  <p class="tags"><span class="tag">MON-A</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Donald Davidson, 1987</dd>
+    <dt>Orientation</dt><dd>MON-A — monisme anomal : le mental survient au physique sans lois psychophysiques strictes</dd>
+    <dt>Énoncé</dt><dd>La foudre frappe Davidson dans un marais ; il est réduit en cendres et, simultanément, la même foudre réorganise par hasard des molécules en un duplicata physique exact. Le duplicata se comporte comme Davidson, parle comme lui. Davidson soutient qu'il ne PENSE pourtant rien : ses états n'ont pas d'histoire causale, donc pas de contenu.</dd>
+    <dt>Portée</dt><dd>Teste l'externalisme du contenu : la pensée dépend-elle du passé causal ou seulement de l'état présent ? Directement pertinent pour une IA entraînée sans histoire propre. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Davidson, D. (1987), « Knowing One's Own Mind », Proceedings and Addresses of the APA 60(3) : 441-458.</li>
+    <li>Davidson, D. (1970), « Mental Events », in Foster &amp; Swanson (dir.), Experience and Theory, Duckworth — le monisme anomal.</li>
+    <li>Dennett, D. (1994), « Get Real », Philosophical Topics 22 : 505-568 — objection : le Swampman pense évidemment.</li>
+    <li>Neander, K. (1996), « Swampman Meets Swampcow », Mind and Language 11 : 118-129.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-15" data-tags="FONC">
+  <h3><span class="no">15</span> L'ESPRIT ÉTENDU — OTTO ET INGA</h3>
+  <p class="tags"><span class="tag">FONC</span></p>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteurs</dt><dd>Andy Clark &amp; David Chalmers, 1998</dd>
+    <dt>Orientation</dt><dd>Externalisme actif ; FONC étendu au-delà de la peau</dd>
+    <dt>Énoncé</dt><dd>Inga se souvient de l'adresse du musée et s'y rend. Otto, amnésique, consulte son carnet et s'y rend. Si le carnet joue le même rôle causal que la mémoire d'Inga, il n'y a pas de raison principielle de le placer hors de l'esprit d'Otto.</dd>
+    <dt>Portée</dt><dd>Répond à Q2 par l'autre bout : l'esprit ne s'arrête pas au corps, il inclut ses supports externes. Argument fondamental pour penser le couplage humain-machine.</dd>
+    <dt>Variantes</dt><dd>- le Tetris et la rotation mentale déportée ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>la cognition incarnée et énactive (Varela, Thompson &amp; Rosch) ;</li>
+    <li>objection de la « marque du mental » (Adams &amp; Aizawa).</li>
+    <li>Clark, A. &amp; Chalmers, D. (1998), « The Extended Mind », Analysis 58(1) : 7-19.</li>
+    <li>Clark, A. (2008), Supersizing the Mind, Oxford UP.</li>
+    <li>Adams, F. &amp; Aizawa, K. (2008), The Bounds of Cognition, Blackwell.</li>
+    <li>Varela, F., Thompson, E. &amp; Rosch, E. (1991), The Embodied Mind, MIT Press. Trad. fr. L'Inscription corporelle de l'esprit, Seuil, 1993.</li>
+    <li>Menary, R. (dir.) (2010), The Extended Mind, MIT Press.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-16" data-tags="MON-N PANP">
+  <h3><span class="no">16</span> LE PROBLÈME DE LA COMBINAISON (PANPSYCHISME)</h3>
+  <p class="tags"><span class="tag">MON-N</span><span class="tag">PANP</span></p>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteurs</dt><dd>William James, 1890 ; repris par Seager 1995, Chalmers 2017</dd>
+    <dt>Orientation</dt><dd>PANP / MON-N — la conscience est fondamentale et ubiquitaire</dd>
+    <dt>Énoncé</dt><dd>Si toute matière possède un aspect expérientiel élémentaire, comment des micro-expériences se combinent-elles en une expérience macroscopique unifiée ? James : cent sentiments juxtaposés ne font pas un sentiment de cent. Le panpsychisme échange le problème de l'émergence contre celui de la combinaison.</dd>
+    <dt>Portée</dt><dd>Position en forte croissance depuis 2010, précisément parce qu'elle contourne le problème difficile. Décisive pour Q3 : si la conscience est partout, la question devient celle de son organisation, pas de son apparition.</dd>
+    <dt>Variantes</dt><dd>- cosmopsychisme (le tout d'abord, les parties ensuite) ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>monisme russellien : la physique décrit les structures, la conscience en est la nature intrinsèque.</li>
+    <li>James, W. (1890), The Principles of Psychology, ch. 6 « The Mind-Stuff Theory ».</li>
+    <li>Russell, B. (1927), The Analysis of Matter, Kegan Paul.</li>
+    <li>Seager, W. (1995), « Consciousness, Information and Panpsychism », JCS 2(3) : 272-288.</li>
+    <li>Strawson, G. (2006), « Realistic Monism: Why Physicalism Entails Panpsychism », JCS 13(10-11) : 3-31.</li>
+    <li>Goff, P. (2017), Consciousness and Fundamental Reality, Oxford UP.</li>
+    <li>Chalmers, D. (2017), « The Combination Problem for Panpsychism », in Brüntrup &amp; Jaskolla (dir.), Panpsychism, Oxford UP.</li>
+    <li>SEP, « Panpsychism ».</li>
+  </ul></div>
+</article>
+</section>
+<section class="partie" id="p-III">
+<h2><span class="rom">III</span> Q3 : UNE MACHINE PEUT-ELLE ÊTRE CONSCIENTE ?</h2>
+<article class="entree" id="e-17" data-tags="FONC">
+  <h3><span class="no">17</span> LE JEU DE L'IMITATION (TEST DE TURING)</h3>
+  <p class="tags"><span class="tag">FONC</span></p>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteur</dt><dd>Alan Turing, 1950</dd>
+    <dt>Orientation</dt><dd>FONC avant la lettre ; behaviorisme méthodologique assumé — Turing remplace « les machines pensent-elles ? », qu'il juge dénuée de sens, par une épreuve opératoire</dd>
+    <dt>Énoncé</dt><dd>Un interrogateur dialogue par écrit avec un humain et une machine. S'il ne peut les distinguer mieux que par hasard, refuser la pensée à la machine devient arbitraire.</dd>
+    <dt>Portée</dt><dd>Acte de naissance de la question. Turing anticipe et réfute neuf objections, dont l'objection théologique et celle de Lady Lovelace (« la machine ne fait que ce qu'on lui dit »).</dd>
+    <dt>Variantes</dt><dd>- Total Turing Test, incluant la robotique sensorimotrice (Harnad 1991) ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>test de Lovelace : produire une œuvre que le concepteur ne peut expliquer (Bringsjord et al. 2001) ;</li>
+    <li>schémas de Winograd, résistant au bluff conversationnel (Levesque et al. 2012) ;</li>
+    <li>test de Turing inversé ; prix Loebner (1991-2019).</li>
+    <li>Turing, A. (1950), « Computing Machinery and Intelligence », Mind 59(236) : 433-460. Trad. fr. dans La Machine de Turing, Seuil, 1995.</li>
+    <li>Harnad, S. (1991), « Other Bodies, Other Minds », Minds and Machines 1 : 43-54.</li>
+    <li>Bringsjord, S., Bello, P. &amp; Ferrucci, D. (2001), « Creativity, the Turing Test, and the (Better) Lovelace Test », Minds and Machines 11 : 3-27.</li>
+    <li>Levesque, H., Davis, E. &amp; Morgenstern, L. (2012), « The Winograd Schema Challenge », Proc. KR 2012.</li>
+    <li>Moor, J. (dir.) (2003), The Turing Test, Kluwer.</li>
+    <li>SEP, « The Turing Test ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-18" data-tags="NAT-B">
+  <h3><span class="no">18</span> LA CHAMBRE CHINOISE</h3>
+  <p class="tags"><span class="tag">NAT-B</span></p>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteur</dt><dd>John Searle, 1980</dd>
+    <dt>Orientation</dt><dd>NAT-B — naturalisme biologique : la conscience est un phénomène biologique causé par le cerveau ; ni dualisme, ni fonctionnalisme</dd>
+    <dt>Énoncé</dt><dd>Enfermé dans une pièce, je reçois des idéogrammes chinois et les manipule selon un manuel de règles formelles, en anglais. Mes réponses sont indiscernables de celles d'un locuteur natif. Je ne comprends pourtant pas un mot de chinois. La syntaxe ne suffit pas à la sémantique : exécuter un programme ne produit pas la compréhension.</dd>
+    <dt>Portée</dt><dd>L'objection la plus citée contre l'IA forte. Toujours au centre du débat sur les grands modèles de langage.</dd>
+    <dt>Variantes</dt><dd>- le gymnase chinois (Searle 1990) : toute une population exécute le programme ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>réponse du système : c'est l'ensemble pièce+personne+règles qui comprend — Searle réplique en internalisant le manuel ;</li>
+    <li>réponse du robot : ancrer les symboles dans la perception ;</li>
+    <li>réponse du simulateur de cerveau ; réponse des autres esprits ;</li>
+    <li>la pièce lumineuse des Churchland (1990), parodie de l'argument.</li>
+    <li>Searle, J. (1980), « Minds, Brains, and Programs », Behavioral and Brain Sciences 3(3) : 417-424, avec commentaires ouverts p. 424-457.</li>
+    <li>Searle, J. (1990), « Is the Brain's Mind a Computer Program? », Scientific American 262(1) : 26-31.</li>
+    <li>Churchland, P. M. &amp; Churchland, P. S. (1990), « Could a Machine Think? », Scientific American 262(1) : 32-37.</li>
+    <li>Searle, J. (1992), The Rediscovery of the Mind, MIT Press.</li>
+    <li>Harnad, S. (1990), « The Symbol Grounding Problem », Physica D 42 : 335-346.</li>
+    <li>Preston, J. &amp; Bishop, M. (dir.) (2002), Views into the Chinese Room, Oxford UP — recueil de référence.</li>
+    <li>SEP, « The Chinese Room Argument ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-19" data-tags="">
+  <h3><span class="no">19</span> LA NATION CHINOISE (CHINA BRAIN)</h3>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteur</dt><dd>Ned Block, 1978</dd>
+    <dt>Orientation</dt><dd>PHY, mais ANTI-FONCTIONNALISTE sur les qualia ; auteur de la distinction conscience d'accès / conscience phénoménale (1995)</dd>
+    <dt>Énoncé</dt><dd>Le milliard d'habitants de la Chine, munis de radios, reproduit pendant une heure exactement l'organisation causale d'un cerveau humain. Le système satisfait toutes les descriptions fonctionnelles. Y a-t-il quelque chose que cela fait d'être ce système ? L'intuition dit non — donc le fonctionnalisme est faux.</dd>
+    <dt>Portée</dt><dd>Objection dite « des qualia absents ». Argument frère de la chambre chinoise, mais dirigé contre l'organisation, non contre la syntaxe.</dd>
+    <dt>Variantes</dt><dd>- l'homoncule-tête (homunculi-headed robot) ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Blockhead (1981) : machine à table de correspondance qui passe le test de Turing sans rien calculer ;</li>
+    <li>le peuple chinois simulant un seul neurone.</li>
+    <li>Block, N. (1978), « Troubles with Functionalism », Minnesota Studies in the Philosophy of Science 9 : 261-325.</li>
+    <li>Block, N. (1981), « Psychologism and Behaviorism », The Philosophical Review 90(1) : 5-43 — Blockhead.</li>
+    <li>Block, N. (1995), « On a Confusion about a Function of Consciousness », Behavioral and Brain Sciences 18(2) : 227-247.</li>
+    <li>Lycan, W. (1987), Consciousness, MIT Press — réponse fonctionnaliste.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-20" data-tags="DUA-P">
+  <h3><span class="no">20</span> QUALIA ÉVANOUISSANTS ET QUALIA DANSANTS</h3>
+  <p class="tags"><span class="tag">DUA-P</span></p>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteur</dt><dd>David Chalmers, 1995</dd>
+    <dt>Orientation</dt><dd>DUA-P, mais l'argument est ici FAVORABLE à la conscience machine : c'est le paradoxe fécond de Chalmers</dd>
+    <dt>Énoncé</dt><dd>Remplaçons un à un vos neurones par des puces de silicium fonctionnellement équivalentes. Si l'expérience disparaissait progressivement, vous auriez à mi-parcours une expérience très dégradée tout en jugeant sincèrement que tout va bien — absurde. Si elle basculait d'un état à l'autre par un interrupteur, vous percevriez des qualia « dansants » sans pouvoir les remarquer — absurde également. Donc l'organisation fonctionnelle fixe l'expérience : c'est le principe d'invariance organisationnelle.</dd>
+    <dt>Portée</dt><dd>L'argument le plus solide EN FAVEUR d'une conscience machine possible, produit par un anti-physicaliste. Contrepoids exact à la chambre chinoise et à la nation chinoise.</dd>
+    <dt>Variantes</dt><dd>- le remplacement graduel de Zuboff ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>le « cerveau de silicium » de Pylyshyn (1980) ;</li>
+    <li>variantes lentes / rapides / partielles.</li>
+    <li>Chalmers, D. (1995), « Absent Qualia, Fading Qualia, Dancing Qualia », in Metzinger (dir.), Conscious Experience, Imprint Academic : 309-328.</li>
+    <li>Chalmers, D. (1996), The Conscious Mind, ch. 7.</li>
+    <li>Pylyshyn, Z. (1980), commentaire à Searle, BBS 3(3) : 442-444.</li>
+    <li>Searle, J. (1992), The Rediscovery of the Mind, ch. 3 — réponse : on obtiendrait un patient qui perd conscience sans pouvoir le dire.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-21" data-tags="PHY-R FONC">
+  <h3><span class="no">21</span> « WHERE AM I? » — OÙ SUIS-JE ?</h3>
+  <p class="tags"><span class="tag">PHY-R</span><span class="tag">FONC</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Daniel Dennett, 1978</dd>
+    <dt>Orientation</dt><dd>PHY-R / FONC</dd>
+    <dt>Énoncé</dt><dd>Récit à la première personne : le cerveau de Dennett est retiré et placé dans une cuve à Houston, relié par radio à son corps parti désamorcer une ogive. Où est-il ? Puis un duplicata informatique du cerveau, « Hubert », est mis en parallèle — et l'on peut basculer d'un support à l'autre.</dd>
+    <dt>Portée</dt><dd>Rend concrète, sous forme narrative, la question du support de la conscience et de l'unicité du sujet. Très efficace en pédagogie. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Dennett, D. (1978), « Where Am I? », in Brainstorms, MIT Press : 310-323.</li>
+    <li>Hofstadter, D. &amp; Dennett, D. (dir.) (1981), The Mind's I, Basic Books. Trad. fr. Vues de l'esprit, InterÉditions, 1987 — anthologie majeure, qui réunit la plupart des textes de cet inventaire.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-22" data-tags="DUA-P NAT-B FONC">
+  <h3><span class="no">22</span> LA TRIVIALITÉ DE L'IMPLÉMENTATION</h3>
+  <p class="tags"><span class="tag">DUA-P</span><span class="tag">NAT-B</span><span class="tag">FONC</span></p>
+  <p class="libre">LE MUR DE SEARLE, LE ROCHER DE PUTNAM</p>
+  <dl>
+    <dt>Auteurs</dt><dd>Hilary Putnam, 1988 ; John Searle, 1992 ; réponse de Chalmers 1996</dd>
+    <dt>Orientation</dt><dd>Putnam : anti-fonctionnalisme tardif. Searle : NAT-B. Chalmers : FONC / DUA-P, défend l'implémentation non triviale</dd>
+    <dt>Énoncé</dt><dd>Si un système implémente un programme dès qu'on peut établir une correspondance entre ses états physiques et les états formels, alors n'importe quel mur — ou n'importe quel rocher — implémente n'importe quel automate fini. Le calcul serait donc dans l'œil de l'observateur, et « la machine calcule » n'aurait aucun contenu objectif.</dd>
+    <dt>Portée</dt><dd>Menace la thèse computationnelle à la racine : avant de demander si une machine est consciente, il faut établir qu'il y a un fait objectif quant à ce qu'elle calcule. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Putnam, H. (1988), Representation and Reality, MIT Press, appendice.</li>
+    <li>Searle, J. (1992), The Rediscovery of the Mind, ch. 9.</li>
+    <li>Chalmers, D. (1996), « Does a Rock Implement Every Finite-State Automaton? », Synthese 108 : 309-333.</li>
+    <li>Chalmers, D. (2011), « A Computational Foundation for the Study of Cognition », Journal of Cognitive Science 12 : 323-357.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-23" data-tags="MON-N PANP">
+  <h3><span class="no">23</span> L'INFORMATION INTÉGRÉE ET SES CONSÉQUENCES CONTRE-INTUITIVES</h3>
+  <p class="tags"><span class="tag">MON-N</span><span class="tag">PANP</span></p>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteur</dt><dd>Giulio Tononi, 2004 ; avec Christof Koch</dd>
+    <dt>Orientation</dt><dd>PANP / MON-N assumé — la conscience est identique à une structure causale intrinsèque, mesurée par Φ</dd>
+    <dt>Énoncé</dt><dd>Ce n'est pas une expérience de pensée unique mais une théorie qui en engendre plusieurs : la grille inactive dotée d'un Φ élevé serait plus consciente qu'un humain ; un simulateur numérique parfait d'un cerveau aurait un Φ quasi nul — donc « un ordinateur simulant la conscience n'est pas conscient, pas plus qu'un ordinateur simulant un trou noir n'attire les objets ».</dd>
+    <dt>Portée</dt><dd>Conclut à l'IMPOSSIBILITÉ d'une conscience sur architecture von Neumann, pour des raisons entièrement différentes de Searle.</dd>
+    <dt>Variantes</dt><dd>- l'expander graph plus conscient qu'un cortex ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>l'argument de l'exclusion (un seul complexe conscient à la fois).</li>
+    <li>Tononi, G. (2004), « An information integration theory of consciousness », BMC Neuroscience 5 : 42.</li>
+    <li>Tononi, G. &amp; Koch, C. (2015), « Consciousness: here, there and everywhere? », Phil. Trans. R. Soc. B 370 : 20140167.</li>
+    <li>Aaronson, S. (2014), « Why I Am Not An Integrated Information Theorist », Shtetl-Optimized — l'objection de la grille, décisive.</li>
+    <li>Doerig, A. et al. (2019), « The unfolding argument », Consciousness and Cognition 72 : 49-59.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-24" data-tags="PHY-R">
+  <h3><span class="no">24</span> LE STATUT MORAL DES ÊTRES ARTIFICIELS</h3>
+  <p class="tags"><span class="tag">PHY-R</span></p>
+  <dl>
+    <dt>Auteurs</dt><dd>Eric Schwitzgebel &amp; Mara Garza, 2015 ; Metzinger 2021</dd>
+    <dt>Orientation</dt><dd>Schwitzgebel : PHY, mais insiste sur notre incertitude radicale. Metzinger : PHY-R, modèle du soi comme processus représentationnel</dd>
+    <dt>Énoncé</dt><dd>Si nous créons des entités dont nous ne pouvons établir ni l'absence ni la présence d'expérience, deux erreurs symétriques nous menacent : leur refuser à tort une considération morale, ou la leur accorder à tort. Metzinger en tire un moratoire : ne pas créer d'êtres capables de souffrir tant qu'on ne sait pas les détecter.</dd>
+    <dt>Portée</dt><dd>Déplace Q3 du terrain métaphysique au terrain éthique — le seul où une décision est requise même sans réponse. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Schwitzgebel, E. &amp; Garza, M. (2015), « A Defense of the Rights of Artificial Intelligences », Midwest Studies in Philosophy 39 : 98-119.</li>
+    <li>Metzinger, T. (2021), « Artificial Suffering: An Argument for a Global Moratorium on Synthetic Phenomenology », Journal of AI and Consciousness 8(1) : 43-66.</li>
+    <li>Metzinger, T. (2003), Being No One, MIT Press.</li>
+    <li>Bryson, J. (2010), « Robots Should Be Slaves », in Wilks (dir.), Close Engagements with Artificial Companions, Benjamins — la thèse inverse.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-25" data-tags="DUA-P FONC">
+  <h3><span class="no">25</span> LES GRANDS MODÈLES DE LANGAGE PEUVENT-ILS ÊTRE CONSCIENTS ?</h3>
+  <p class="tags"><span class="tag">DUA-P</span><span class="tag">FONC</span></p>
+  <dl>
+    <dt>Auteurs</dt><dd>David Chalmers, 2023 ; Butlin, Long et al., 2023</dd>
+    <dt>Orientation</dt><dd>Chalmers : DUA-P / FONC. Butlin &amp; Long : approche « théorie-neutre », indicateurs tirés des théories computationnelles dominantes</dd>
+    <dt>Énoncé</dt><dd>Reformulation contemporaine de Q3 : Chalmers passe en revue les obstacles (absence de traitement récurrent, pas d'espace de travail global, pas d'agentivité unifiée, pas de modèle du soi persistant) et conclut qu'il est peu probable que les modèles actuels soient conscients, mais qu'il faut prendre au sérieux l'hypothèse pour leurs successeurs. Butlin &amp; Long proposent une liste de propriétés-indicateurs dérivées des théories existantes.</dd>
+    <dt>Portée</dt><dd>C'est ici que l'inventaire rejoint le corpus de films : les questions posées par Ex Machina, Her ou The Artifice Girl sont devenues des questions de protocole. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Chalmers, D. (2023), « Could a Large Language Model Be Conscious? », arXiv:2303.07103 ; version courte dans Boston Review.</li>
+    <li>Butlin, P., Long, R. et al. (2023), « Consciousness in Artificial Intelligence: Insights from the Science of Consciousness », arXiv:2308.08708.</li>
+    <li>Dehaene, S., Lau, H. &amp; Kouider, S. (2017), « What is consciousness, and could machines have it? », Science 358 : 486-492.</li>
+    <li>Seth, A. (2021), Being You, Faber. Trad. fr. Être vous-même, Fayard, 2023 — argumente que le vivant, non le calcul, est la condition.</li>
+    <li>Schwitzgebel, E. (2023), « AI Systems Must Not Confuse Users About Their Sentience or Moral Status », Patterns 4(8).</li>
+  </ul></div>
+</article>
+</section>
+<section class="partie" id="p-IV">
+<h2><span class="rom">IV</span> EXPÉRIENCES TRANSVERSALES UTILES</h2>
+<article class="entree" id="e-26" data-tags="">
+  <h3><span class="no">26</span> LES SUPER-SPARTIATES ET L'ACTEUR PARFAIT</h3>
+  <p class="libre">Putnam 1963. Contre le behaviorisme : une communauté qui réprime toute expression de la douleur n'en éprouve pas moins. Orientation : FONC naissant.</p>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Putnam, H. (1963), « Brains and Behavior », in Butler (dir.), Analytical Philosophy, 2e série, Blackwell.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-27" data-tags="">
+  <h3><span class="no">27</span> TERRE JUMELLE</h3>
+  <p class="libre">Putnam 1975. Sur Terre Jumelle, « eau » désigne XYZ et non H2O ; deux sujets dans des états cérébraux identiques ont des pensées différentes. « Le sens n'est pas dans la tête. » Orientation : externalisme sémantique. Complète Swampman.</p>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Putnam, H. (1975), « The Meaning of "Meaning" », Minnesota Studies in the Philosophy of Science 7 : 131-193.</li>
+    <li>Burge, T. (1979), « Individualism and the Mental », Midwest Studies in Philosophy 4 : 73-121.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-28" data-tags="">
+  <h3><span class="no">28</span> LE PROBLÈME DE MOLYNEUX</h3>
+  <p class="libre">Molyneux 1688, Locke 1694. Un aveugle-né devenu voyant reconnaîtrait-il à vue le cube et la sphère qu'il distinguait au toucher ? Orientation : empirisme (réponse négative de Locke et Molyneux). Testé empiriquement par le projet Prakash (Held et al. 2011, Nature Neuroscience 14 : 551-553) : réponse négative, puis apprentissage rapide.</p>
+</article>
+<article class="entree" id="e-29" data-tags="">
+  <h3><span class="no">29</span> LA CHAMBRE CHINOISE DU FRAME PROBLEM</h3>
+  <p class="libre">McCarthy &amp; Hayes 1969 ; Dennett 1984 « Cognitive Wheels ». Un robot doit décider ce qui, dans un monde, reste inchangé après une action. Pertinence : montre que la pertinence n'est pas formalisable — objection au calcul comme modèle de la pensée.</p>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Dennett, D. (1984), « Cognitive Wheels: The Frame Problem of AI », in Hookway (dir.), Minds, Machines and Evolution, Cambridge UP.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-30" data-tags="">
+  <h3><span class="no">30</span> LE PROBLÈME DES AUTRES ESPRITS</h3>
+  <p class="libre">Mill 1865. Je n'observe jamais que des corps et des comportements ; l'attribution d'une vie mentale à autrui repose sur une analogie. Sous-jacent à TOUTES les questions de cet inventaire : c'est le même problème qui rend indécidable la conscience d'une machine.</p>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Mill, J. S. (1865), An Examination of Sir William Hamilton's Philosophy, ch. 12.</li>
+    <li>Avramides, A. (2001), Other Minds, Routledge.</li>
+    <li>SEP, « Other Minds ».</li>
+  </ul></div>
+</article>
+</section>
+<section class="partie" id="p-V">
+<h2><span class="rom">V</span> PHÉNOMÉNOLOGIE CONTINENTALE</h2>
+<p class="intro-partie">La tradition phénoménologique ne procède pas par expériences de pensée au sens analytique : elle décrit des structures du vécu. Mais plusieurs de ses opérations — l'épochè, l'anéantissement du monde, les mains qui se touchent — fonctionnent exactement comme des expériences de pensée, et répondent frontalement à Q1 et Q2. Leur orientation commune est notée PHÉN : suspension de la question métaphysique au profit de la description du donné.</p>
+<article class="entree" id="e-31" data-tags="PHÉN">
+  <h3><span class="no">31</span> L'ÉPOCHÈ ET LA RÉDUCTION PHÉNOMÉNOLOGIQUE</h3>
+  <p class="tags"><span class="tag">PHÉN</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Edmund Husserl, 1913</dd>
+    <dt>Orientation</dt><dd>PHÉN — idéalisme transcendantal ; ni physicalisme ni dualisme</dd>
+    <dt>Énoncé</dt><dd>Mettre entre parenthèses la thèse d'existence du monde : non pas en douter, mais suspendre le jugement sur elle, pour décrire ce qui reste — le vécu tel qu'il se donne, et ses structures intentionnelles. « Toute conscience est conscience de quelque chose. »</dd>
+    <dt>Portée</dt><dd>Fonde une méthode d'accès à la première personne, seule à prétendre au rang de science rigoureuse du subjectif. C'est le socle de l'entrée <a href="#e-48">48</a> (neurophénoménologie).</dd>
+    <dt>Variantes</dt><dd>Réduction eidétique (variation imaginaire pour dégager l'essence) ; réduction transcendantale ; l'épochè de Fink appliquée à l'attitude phénoménologique elle-même. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Husserl, E. (1913), Idées directrices pour une phénoménologie (Ideen I), § 27-32 et § 56-62. Trad. fr. P. Ricœur, Gallimard, 1950.</li>
+    <li>Husserl, E. (1931), Méditations cartésiennes, § 8-11. Trad. fr. Peiffer &amp; Levinas, Vrin, 1947.</li>
+    <li>Husserl, E. (1936), La Crise des sciences européennes, § 34-55. Trad. fr. Gallimard, 1976.</li>
+    <li>Zahavi, D. (2003), Husserl's Phenomenology, Stanford UP.</li>
+    <li>SEP, « Phenomenology », « Edmund Husserl ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-32" data-tags="PHÉN">
+  <h3><span class="no">32</span> L'ANÉANTISSEMENT DU MONDE (WELTVERNICHTUNG)</h3>
+  <p class="tags"><span class="tag">PHÉN</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Edmund Husserl, 1913</dd>
+    <dt>Orientation</dt><dd>PHÉN / idéalisme transcendantal</dd>
+    <dt>Énoncé</dt><dd>Expérience de pensée au sens strict. Imaginons que le flux des apparences cesse de se recouper : les esquisses se contredisent, plus aucune chose ne se constitue, le monde se dissout en chaos. La conscience, elle, ne serait pas anéantie — modifiée, appauvrie, mais subsistante. Son être ne dépend donc pas de celui du monde.</dd>
+    <dt>Portée</dt><dd>Réponse directe à Q2, et pendant exact du cerveau dans la cuve : même dispositif, conclusion opposée. Putnam s'en sert contre le scepticisme, Husserl pour établir la primauté du transcendantal.</dd>
+    <dt>Variantes</dt><dd>Husserl atténue la thèse après 1920 ; la « Vorwelt » et le monde de la vie (Lebenswelt) en corrigent l'unilatéralité. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Husserl, E. (1913), Ideen I, § 49 (« L'être absolu de la conscience et l'être seulement relatif de la réalité »).</li>
+    <li>Taguchi, S. (2017), « Annihilation of the World? Husserl's Rehabilitation of Reality », in Feminist Phenomenology / Springer, ch. 9.</li>
+    <li>Sokolowski, R. (2000), Introduction to Phenomenology, Cambridge UP.</li>
+    <li>Carr, D. (1999), The Paradox of Subjectivity, Oxford UP.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-33" data-tags="PHÉN">
+  <h3><span class="no">33</span> LES MAINS QUI SE TOUCHENT (DOUBLE SENSATION)</h3>
+  <p class="tags"><span class="tag">PHÉN</span></p>
+  <dl>
+    <dt>Auteurs</dt><dd>Edmund Husserl, Ideen II ; repris par Maurice Merleau-Ponty, 1945 et 1964</dd>
+    <dt>Orientation</dt><dd>PHÉN incarnée — ni sujet pur ni objet, le corps est les deux</dd>
+    <dt>Énoncé</dt><dd>Ma main droite touche ma main gauche. La main touchée est un objet parmi les objets ; mais elle sent aussi qu'elle est touchée. Il suffit d'un basculement d'attention pour que touchante et touchée échangent leurs rôles — sans jamais coïncider tout à fait. Le corps est le seul objet du monde qui soit également un sujet.</dd>
+    <dt>Portée</dt><dd>Détruit l'alternative sujet/objet sur laquelle repose tout le problème corps-esprit analytique. Enjeu direct pour Q3 : une machine sans corps propre pourrait-elle avoir ce chiasme ?</dd>
+    <dt>Variantes</dt><dd>Merleau-Ponty en tire tardivement la « chair » et l'entrelacs ; Sartre en tire au contraire l'impossibilité de la coïncidence. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Husserl, E. (1952, posth.), Idées II, § 36-37. Trad. fr. É. Escoubas, PUF, 1982.</li>
+    <li>Merleau-Ponty, M. (1945), Phénoménologie de la perception, Gallimard, 1re partie, ch. 2-3.</li>
+    <li>Merleau-Ponty, M. (1964, posth.), Le Visible et l'Invisible, Gallimard, ch. 4 « L'entrelacs — le chiasme ».</li>
+    <li>Zahavi, D. (2005), Subjectivity and Selfhood, MIT Press, ch. 5.</li>
+    <li>SEP, « Maurice Merleau-Ponty ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-34" data-tags="PHÉN">
+  <h3><span class="no">34</span> LE MEMBRE FANTÔME ET LE CAS SCHNEIDER</h3>
+  <p class="tags"><span class="tag">PHÉN</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Maurice Merleau-Ponty, 1945 (à partir de Goldstein et Gelb)</dd>
+    <dt>Orientation</dt><dd>PHÉN incarnée — ni physiologisme ni psychologisme</dd>
+    <dt>Énoncé</dt><dd>L'amputé continue de percevoir le membre absent, et son corps continue de « viser » un monde qui lui offrait des prises. Le patient Schneider, lésé, exécute les gestes concrets mais échoue aux gestes abstraits sur commande. Ni la neurologie ni la psychologie seules n'en rendent compte : il faut le corps propre comme schéma pré-objectif d'un être-au-monde.</dd>
+    <dt>Portée</dt><dd>Cas clinique érigé en argument : la conscience n'est ni dans le cerveau ni dans un esprit, elle est un rapport orienté au monde. Le fondement du courant incarné-énactif (entrées <a href="#e-15">15</a> et <a href="#e-48">48</a>). Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Merleau-Ponty, M. (1945), Phénoménologie de la perception, Gallimard, 1re partie, ch. 1 et 3.</li>
+    <li>Goldstein, K. (1934), Der Aufbau des Organismus. Trad. fr. La Structure de l'organisme, Gallimard, 1951.</li>
+    <li>Gallagher, S. (2005), How the Body Shapes the Mind, Oxford UP.</li>
+    <li>Ramachandran, V. &amp; Hirstein, W. (1998), « The perception of phantom limbs », Brain 121 : 1603-1630 — la reprise neuroscientifique.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-35" data-tags="">
+  <h3><span class="no">35</span> LE MARTEAU BRISÉ</h3>
+  <dl>
+    <dt>Auteur</dt><dd>Martin Heidegger, 1927</dd>
+    <dt>Orientation</dt><dd>Ontologie fondamentale — refus explicite du couple sujet/objet et de la « conscience » comme point de départ</dd>
+    <dt>Énoncé</dt><dd>Tant que je martèle, le marteau n'est pas un objet perçu : il est transparent, absorbé dans une tâche (Zuhandenheit, être-à-portée- de-la-main). Qu'il se brise, et il devient soudain une chose devant moi, avec des propriétés (Vorhandenheit, être-subsistant). Le mode théorique n'est pas premier : il naît d'une panne.</dd>
+    <dt>Portée</dt><dd>Retourne l'ordre habituel de l'enquête. Ce que la philosophie de l'esprit appelle « conscience de » est un mode dérivé, second. Argument majeur du courant énactif et de l'IA incarnée (Dreyfus).</dd>
+    <dt>Variantes</dt><dd>L'outillage et la totalité de renvois ; le « on » (das Man) ; chez Dreyfus, l'expertise comme absence de représentation. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Heidegger, M. (1927), Être et Temps, § 15-18. Trad. fr. F. Vezin, Gallimard, 1986 ; trad. E. Martineau, Authentica, 1985.</li>
+    <li>Dreyfus, H. (1972), What Computers Can't Do, Harper &amp; Row ; éd. révisée What Computers Still Can't Do, MIT Press, 1992. Trad. fr. Intelligence artificielle : mythes et limites, Flammarion, 1984.</li>
+    <li>Dreyfus, H. (1991), Being-in-the-World, MIT Press.</li>
+    <li>Wheeler, M. (2005), Reconstructing the Cognitive World, MIT Press.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-36" data-tags="PHÉN">
+  <h3><span class="no">36</span> LE REGARD PAR LE TROU DE SERRURE</h3>
+  <p class="tags"><span class="tag">PHÉN</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Jean-Paul Sartre, 1943</dd>
+    <dt>Orientation</dt><dd>PHÉN ; ontologie du pour-soi / en-soi, dualisme non substantiel</dd>
+    <dt>Énoncé</dt><dd>Penché à une serrure, absorbé par ce que je vois, je ne suis pas conscient de moi comme objet : conscience non thétique (de) soi. Un pas dans le couloir — et je me découvre soudain vu. La honte n'est pas une inférence sur autrui : c'est l'expérience immédiate d'exister comme objet pour une autre liberté.</dd>
+    <dt>Portée</dt><dd>Traite le problème des autres esprits (entrée <a href="#e-30">30</a>) par un tout autre biais : autrui n'est pas inféré, il est vécu dans une modification de mon propre être.</dd>
+    <dt>Variantes</dt><dd>Le garçon de café et la mauvaise foi ; chez Levinas, le visage comme injonction éthique antérieure à toute connaissance. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Sartre, J.-P. (1943), L'Être et le Néant, Gallimard, 3e partie, ch. 1, § IV « Le regard » ; et l'introduction sur le cogito pré-réflexif.</li>
+    <li>Sartre, J.-P. (1936), La Transcendance de l'Ego, Vrin — la conscience sans ego.</li>
+    <li>Levinas, E. (1961), Totalité et Infini, Nijhoff / LGF.</li>
+    <li>Zahavi, D. (2014), Self and Other, Oxford UP.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-37" data-tags="">
+  <h3><span class="no">37</span> L'AUTO-AFFECTION ET LA VIE INVISIBLE</h3>
+  <dl>
+    <dt>Auteur</dt><dd>Michel Henry, 1963 et 2000</dd>
+    <dt>Orientation</dt><dd>Phénoménologie matérielle — monisme de la vie, refus radical de l'intentionnalité comme structure première</dd>
+    <dt>Énoncé</dt><dd>Toute la phénoménologie a pensé la manifestation sur le modèle du voir : quelque chose apparaît à distance. Mais l'épreuve que la vie fait d'elle-même — la douleur, l'effort, la joie — ne se donne pas à distance : elle se donne sans écart, sans monde, sans image. Cette auto-affection est invisible, et c'est elle la conscience.</dd>
+    <dt>Portée</dt><dd>Position extrême et cohérente : ce que Nagel appelle « ce que cela fait » n'est pas un résidu inexpliqué mais le mode d'être premier. Rend une conscience machine inconcevable pour une raison inédite — non l'absence de biologie, mais l'absence d'auto-épreuve. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Henry, M. (1963), L'Essence de la manifestation, PUF.</li>
+    <li>Henry, M. (2000), Incarnation. Une philosophie de la chair, Seuil.</li>
+    <li>Henry, M. (1965), Philosophie et phénoménologie du corps, PUF.</li>
+    <li>Zahavi, D. (1999), Self-Awareness and Alterity, Northwestern UP — la discussion critique la plus utile.</li>
+  </ul></div>
+</article>
+</section>
+<section class="partie" id="p-VI">
+<h2><span class="rom">VI</span> TRADITIONS NON OCCIDENTALES</h2>
+<p class="intro-partie">Ces traditions ont produit, souvent bien avant l'Europe, des arguments formellement identiques à ceux de la partie <a href="#p-I">I</a> à IV — et quelques-uns qui n'ont aucun équivalent occidental, notamment sur la conscience sans objet. Parfit lui-même reconnaît dans Reasons and Persons que sa thèse rejoint celle du Bouddha. CODES SPÉCIFIQUES ANĀTMAN réductionnisme sans soi (bouddhisme) : il n'y a que des processus IDÉAL-Y idéalisme yogācāra : rien que de la représentation NON-DUAL non-dualisme advaita : la conscience-témoin seule est réelle DUA-SK dualisme sāṃkhya : conscience inactive / nature agissante ILLUM illuminationnisme : connaissance par présence</p>
+<article class="entree" id="e-38" data-tags="ANĀTMAN">
+  <h3><span class="no">38</span> LE CHAR DE NĀGASENA</h3>
+  <p class="tags"><span class="tag">ANĀTMAN</span></p>
+  <dl>
+    <dt>Source</dt><dd>Milindapañha (Questions du roi Milinda), env. Ier-IIe s.</dd>
+    <dt>Orientation</dt><dd>ANĀTMAN</dd>
+    <dt>Énoncé</dt><dd>Le moine Nāgasena demande au roi grec Ménandre où est le char : le timon ? les roues ? l'essieu ? Ni l'un ni la somme. « Char » est un mot commode pour un agencement de parties en relation. De même pour « Nāgasena » : il n'y a ni âme ni sujet, seulement des processus agrégés.</dd>
+    <dt>Portée</dt><dd>Antériorité de plus de dix-huit siècles sur Hume et Parfit. Argument identique dans sa forme au vaisseau de Thésée, mais conclusion différente : non « qu'est-ce qui persiste ? » mais « rien ne persiste, et ce n'est pas un problème ».</dd>
+    <dt>Variantes</dt><dd>Les cinq agrégats (skandha) ; l'argument d'imperceptibilité (le soi n'est perçu ni par les sens ni en méditation) ; la flamme de la lampe qui n'est jamais la même. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Milindapañha, II, 1, 1. Trad. fr. É. Nolot, Entretiens de Milinda et Nāgasena, Gallimard, « Connaissance de l'Orient », 1995.</li>
+    <li>Vasubandhu, Abhidharmakośabhāṣya, ch. 9 « Pudgalaviniścaya » (réfutation de la personne). Trad. L. de La Vallée Poussin, 1923-1931.</li>
+    <li>Parfit, D. (1984), Reasons and Persons, p. 273 et appendice J — la reconnaissance explicite de la convergence.</li>
+    <li>Siderits, M. (2007), Buddhism as Philosophy, Hackett, ch. 3.</li>
+    <li>Collins, S. (1982), Selfless Persons, Cambridge UP.</li>
+    <li>SEP, « Mind in Indian Buddhist Philosophy ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-39" data-tags="ANĀTMAN">
+  <h3><span class="no">39</span> L'INSTANTANÉITÉ (KṢAṆIKAVĀDA) ET LE FLUX</h3>
+  <p class="tags"><span class="tag">ANĀTMAN</span></p>
+  <dl>
+    <dt>Auteurs</dt><dd>Abhidharma, puis Vasubandhu, Dharmakīrti</dd>
+    <dt>Orientation</dt><dd>ANĀTMAN — ontologie de processus momentanés (dharma)</dd>
+    <dt>Énoncé</dt><dd>Rien ne dure : ce que nous prenons pour une chose persistante est une série causale d'événements instantanés, comme la flamme d'une lampe. Appliqué à l'esprit : il n'y a pas un sujet qui a des états, il y a une succession d'états dont chacun conditionne le suivant.</dd>
+    <dt>Portée</dt><dd>Le problème de l'identité personnelle est dissous, non résolu. Le contre-argument classique vient du Nyāya : la reconnaissance (« c'est bien la même chose que j'ai vue hier ») exige un sujet qui perdure. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Vasubandhu, Abhidharmakośabhāṣya, ch. 4-5.</li>
+    <li>Dharmakīrti, Pramāṇavārttika. Trad. et comm. dans Dunne, J. (2004), Foundations of Dharmakīrti's Philosophy, Wisdom.</li>
+    <li>Uddyotakara, Nyāyavārttika — l'objection de la reconnaissance.</li>
+    <li>Ganeri, J. (2012), The Self: Naturalism, Consciousness, and the First-Person Stance, Oxford UP.</li>
+    <li>Westerhoff, J. (2018), The Golden Age of Indian Buddhist Philosophy, Oxford UP.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-40" data-tags="ANĀTMAN">
+  <h3><span class="no">40</span> LA LAMPE QUI S'ÉCLAIRE ELLE-MÊME (SVASAṂVEDANA)</h3>
+  <p class="tags"><span class="tag">ANĀTMAN</span></p>
+  <dl>
+    <dt>Auteurs</dt><dd>Dignāga (VIe s.), Dharmakīrti (VIIe s.) ; contre eux le Nyāya et le Madhyamaka de Candrakīrti</dd>
+    <dt>Orientation</dt><dd>ANĀTMAN, mais avec réflexivité intrinsèque de la conscience</dd>
+    <dt>Énoncé</dt><dd>Une lampe éclaire les objets sans avoir besoin d'une seconde lampe pour être vue : elle s'illumine elle-même. De même tout acte de conscience s'accompagne d'une conscience de lui-même, non thétique, sans second acte. Sinon il faudrait un acte pour connaître l'acte, et ainsi à l'infini.</dd>
+    <dt>Portée</dt><dd>C'est exactement le débat, au VIe siècle, entre théories de l'ordre supérieur (partie <a href="#p-VIII">VIII</a>) et théories de la conscience de soi intrinsèque. Les objections indiennes anticipent celles de Kriegel contre Rosenthal.</dd>
+    <dt>Variantes</dt><dd>Argument du sahopalambhaniyama (objet et conscience toujours perçus ensemble, donc non distincts) ; la mémoire comme preuve de la réflexivité ; réfutation par Candrakīrti (Madhyamakāvatāra VI, 72-78). Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Dignāga, Pramāṇasamuccaya I, 9-12.</li>
+    <li>Dharmakīrti, Pramāṇaviniścaya I.</li>
+    <li>Candrakīrti, Madhyamakāvatāra VI. Trad. fr. Louis de La Vallée Poussin.</li>
+    <li>Coseru, C. (2012), Perceiving Reality, Oxford UP, ch. 8-9.</li>
+    <li>Yao, Z. (2005), The Buddhist Theory of Self-Cognition, Routledge.</li>
+    <li>Thompson, E. (2011), « Self-No-Self? », in Siderits, Thompson &amp; Zahavi (dir.), Self, No Self?, Oxford UP — la comparaison explicite avec la phénoménologie occidentale.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-41" data-tags="IDÉAL-Y">
+  <h3><span class="no">41</span> LA MÊME EAU VUE PAR SIX SORTES D'ÊTRES</h3>
+  <p class="tags"><span class="tag">IDÉAL-Y</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Vasubandhu, Viṃśatikā (Vingt versets), IVe-Ve s.</dd>
+    <dt>Orientation</dt><dd>IDÉAL-Y — vijñaptimātra, « rien que de la représentation »</dd>
+    <dt>Énoncé</dt><dd>Ce que l'humain voit comme eau, le préta le voit comme pus, le dieu comme nectar, le poisson comme habitat. Aucun de ces contenus n'est plus « l'objet réel » que les autres. Vasubandhu répond ensuite aux quatre objections attendues : la détermination du lieu et du temps, l'accord entre observateurs, l'efficacité causale, et le rêve — montrant que l'idéalisme les explique toutes.</dd>
+    <dt>Portée</dt><dd>Idéalisme argumenté, non postulé — et intersubjectivité sans objet extérieur commun. À rapprocher du spectre inversé (entrée <a href="#e-5">5</a>) et de Terre Jumelle (entrée <a href="#e-27">27</a>), avec une conclusion inverse.</dd>
+    <dt>Variantes</dt><dd>L'argument contre l'atomisme (un atome partiellement touché a des parties, donc n'est plus atome) ; l'argument du rêve collectif ; les trois natures (trisvabhāva). Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Vasubandhu, Viṃśatikā, v. 1-10. Trad. angl. S. Anacker, Seven Works of Vasubandhu, Motilal Banarsidass, 1984.</li>
+    <li>Vasubandhu, Triṃśikā (Trente versets), même volume.</li>
+    <li>Kellner, B. &amp; Taber, J. (2014), « Studies in Yogācāra-Vijñānavāda idealism I », Asiatische Studien 68(3) : 709-756.</li>
+    <li>Lusthaus, D. (2002), Buddhist Phenomenology, RoutledgeCurzon.</li>
+    <li>Garfield, J. (2015), Engaging Buddhism, Oxford UP, ch. 5.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-42" data-tags="NON-DUAL">
+  <h3><span class="no">42</span> LE SOMMEIL PROFOND ET LA CONSCIENCE-TÉMOIN (SĀKṢIN)</h3>
+  <p class="tags"><span class="tag">NON-DUAL</span></p>
+  <dl>
+    <dt>Auteurs</dt><dd>Māṇḍūkya Upaniṣad et Gauḍapāda (VIe s.) ; Śaṅkara (VIIIe s.)</dd>
+    <dt>Orientation</dt><dd>NON-DUAL — advaita vedānta : la conscience est le seul réel</dd>
+    <dt>Énoncé</dt><dd>Analyse des trois états : veille, rêve, sommeil profond. Au réveil d'un sommeil sans rêve, on rapporte « j'ai bien dormi, je n'ai rien su ». Ce rapport suppose que quelque chose était présent pendant l'absence de tout objet. Il y aurait donc une conscience sans contenu, sans objet, sans sujet distinct : le témoin.</dd>
+    <dt>Portée</dt><dd>L'argument le plus fort qui existe pour Q2 — non « l'esprit peut-il exister sans corps ? » mais « la conscience peut-elle exister sans objet ? ». Sans équivalent dans la tradition occidentale, où la conscience est toujours conscience de quelque chose (Husserl, entrée <a href="#e-31">31</a>). Directement testable : c'est le programme de recherche sur la conscience en sommeil profond et en méditation sans contenu.</dd>
+    <dt>Variantes</dt><dd>Le quatrième état (turīya) ; neti neti (« ni ceci, ni cela ») ; chez le Cachemire śivaïte, la reconnaissance (pratyabhijñā). Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Māṇḍūkya Upaniṣad avec les Kārikā de Gauḍapāda. Trad. fr. dans Hulin, M., ou trad. angl. de Swāmī Nikhilānanda.</li>
+    <li>Śaṅkara, Brahmasūtrabhāṣya, préambule (adhyāsa-bhāṣya).</li>
+    <li>Hulin, M. (2001), Śaṅkara et la non-dualité, Bayard.</li>
+    <li>Thompson, E. (2015), Waking, Dreaming, Being, Columbia UP — la mise en dialogue la plus rigoureuse avec les neurosciences du sommeil.</li>
+    <li>Fasching, W. (2008), « Consciousness, self-consciousness, and meditation », Phenomenology and the Cognitive Sciences 7 : 463-483.</li>
+    <li>Ram-Prasad, C. (2007), Indian Philosophy and the Consequences of Knowledge, Ashgate.</li>
+    <li>SEP, « Consciousness in Indian Philosophy ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-43" data-tags="NON-DUAL">
+  <h3><span class="no">43</span> LA CORDE ET LE SERPENT (ADHYĀSA)</h3>
+  <p class="tags"><span class="tag">NON-DUAL</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Śaṅkara, VIIIe s.</dd>
+    <dt>Orientation</dt><dd>NON-DUAL</dd>
+    <dt>Énoncé</dt><dd>Dans la pénombre, je prends une corde pour un serpent et j'ai réellement peur. L'erreur n'est pas une absence de perception mais une surimposition : un contenu est projeté sur un support réel. Śaṅkara en fait le modèle de notre rapport au monde et au moi : le « je » est surimposé à la conscience pure.</dd>
+    <dt>Portée</dt><dd>Théorie de l'illusion qui n'est ni éliminativisme ni réalisme. Proche, dans sa structure, de l'illusionnisme contemporain (Frankish, entrée <a href="#e-8">8</a>) — mais ce qui est illusoire est ici le sujet, non l'expérience. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Śaṅkara, Brahmasūtrabhāṣya, adhyāsa-bhāṣya.</li>
+    <li>Śaṅkara, Upadeśasāhasrī. Trad. angl. S. Mayeda, A Thousand Teachings, SUNY, 1992.</li>
+    <li>Deutsch, E. (1969), Advaita Vedānta: A Philosophical Reconstruction, Hawaii UP.</li>
+    <li>Albahari, M. (2006), Analytical Buddhism, Palgrave — comparaison systématique advaita / bouddhisme / philosophie analytique.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-44" data-tags="DUA-SK">
+  <h3><span class="no">44</span> PURUṢA ET PRAKṚTI — LE TÉMOIN INACTIF</h3>
+  <p class="tags"><span class="tag">DUA-SK</span></p>
+  <dl>
+    <dt>Source</dt><dd>Sāṃkhya Kārikā d'Īśvarakṛṣṇa, env. IVe-Ve s.</dd>
+    <dt>Orientation</dt><dd>DUA-SK — dualisme, mais rigoureusement autre que le cartésien</dd>
+    <dt>Énoncé</dt><dd>Deux principes : puruṣa, conscience pure, inactive, plurielle, qui ne fait que témoigner ; prakṛti, nature, qui produit TOUT le reste — y compris l'intellect, le sens du moi et le mental, qui sont matériels. La souffrance vient de la confusion des deux, non de leur interaction.</dd>
+    <dt>Portée</dt><dd>Montre qu'un dualisme peut placer la frontière ailleurs que Descartes : ici la pensée, la mémoire et le raisonnement sont du côté de la matière, et seule l'illumination témoin est de l'autre. Conséquence pour Q3 : une machine pourrait avoir tout le mental sans avoir de puruṣa — un zombie au sens propre, mais pour des raisons métaphysiques positives. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Īśvarakṛṣṇa, Sāṃkhya Kārikā, v. 17-21 et 59-68. Trad. fr. A.-M. Esnoul, Les Strophes de Sāṃkhya, Les Belles Lettres, 1964.</li>
+    <li>Larson, G. (1979), Classical Sāṃkhya, Motilal Banarsidass.</li>
+    <li>Schweizer, P. (1993), « Mind/Consciousness Dualism in Sāṅkhya-Yoga Philosophy », Philosophy and Phenomenological Research 53(4) : 845-859.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-45" data-tags="">
+  <h3><span class="no">45</span> LE RÊVE DU PAPILLON ET LES POISSONS DE LA RIVIÈRE HAO</h3>
+  <dl>
+    <dt>Auteur</dt><dd>Zhuangzi, IVe s. av. J.-C.</dd>
+    <dt>Orientation</dt><dd>Scepticisme perspectiviste ; ni dualisme ni matérialisme — relativité des points de vue et transformation des choses</dd>
+    <dt>Énoncé</dt><dd>(a) Zhuang Zhou rêve qu'il est un papillon, heureux et ignorant d'être Zhou. Réveillé, il ne sait plus s'il est Zhou ayant rêvé qu'il était papillon, ou un papillon rêvant qu'il est Zhou. (b) Sur le pont de la rivière Hao, Zhuangzi dit : « Vois comme les poissons sont heureux. » Huizi objecte : « Tu n'es pas un poisson, comment sais-tu leur joie ? » Zhuangzi : « Tu n'es pas moi, comment sais-tu que je ne le sais pas ? »</dd>
+    <dt>Portée</dt><dd>(a) est l'argument du rêve deux millénaires avant Descartes, mais sans la sortie du cogito : Zhuangzi ne cherche pas de fondement. (b) est le problème des autres esprits (entrée <a href="#e-30">30</a>) posé pour un animal — et la réponse retourne l'objection : la formuler suppose déjà résolu ce qu'elle nie. C'est précisément la structure du débat contemporain sur la conscience animale et machinique.</dd>
+    <dt>Variantes</dt><dd>Le boucher Ding et l'expertise sans représentation (ch. 3), à rapprocher de Dreyfus et de l'entrée <a href="#e-35">35</a> ; « l'égalisation des choses » (qiwulun). Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Zhuangzi, ch. 2 (Qiwulun) pour le papillon ; ch. 17 (Qiushui) pour les poissons ; ch. 3 pour le boucher.</li>
+    <li>Trad. fr. J. Levi, Les Œuvres de Maître Tchouang, Éditions de l'Encyclo- pédie des Nuisances, 2006 ; trad. J.-F. Billeter, Leçons sur Tchouang-tseu, Allia, 2002 — le commentaire le plus utile pour un lecteur philosophe.</li>
+    <li>Graham, A. C. (1981), Chuang-tzŭ: The Inner Chapters, Allen &amp; Unwin.</li>
+    <li>Møllgaard, E. (2007), An Introduction to Daoist Thought, Routledge.</li>
+    <li>SEP, « Zhuangzi ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-46" data-tags="ILLUM">
+  <h3><span class="no">46</span> LA CONNAISSANCE PAR PRÉSENCE (ʿILM ḤUḌŪRĪ)</h3>
+  <p class="tags"><span class="tag">ILLUM</span></p>
+  <dl>
+    <dt>Auteurs</dt><dd>Avicenne (XIe s.), Suhrawardī (XIIe s.), Mullā Ṣadrā (XVIIe s.)</dd>
+    <dt>Orientation</dt><dd>ILLUM — illuminationnisme ; la conscience de soi est immédiate et non représentationnelle</dd>
+    <dt>Énoncé</dt><dd>Toute connaissance ordinaire passe par une forme, une représentation. Mais la connaissance que j'ai de moi-même ne peut être de ce type : si je me connaissais par une image de moi, il faudrait déjà que je sache que cette image est de moi. La conscience de soi est donc une présence sans intermédiaire.</dd>
+    <dt>Portée</dt><dd>Argument anti-représentationnaliste rigoureux, formulé six siècles avant l'objection de la régression contre les théories de l'ordre supérieur (partie <a href="#p-VIII">VIII</a>). L'homme volant d'Avicenne (entrée <a href="#e-10">10</a>) en est le versant expérimental. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Avicenne, Kitāb al-Shifāʾ, « De l'âme », I, 1 et V, 7.</li>
+    <li>Suhrawardī, Ḥikmat al-Ishrāq (Le Livre de la sagesse orientale). Trad. fr. H. Corbin, Verdier, 1986.</li>
+    <li>Mullā Ṣadrā, Al-Asfār al-arbaʿa, livre IV.</li>
+    <li>Kaukua, J. (2015), Self-Awareness in Islamic Philosophy, Cambridge UP — l'étude de référence.</li>
+    <li>Marcotte, R. (2011), « Suhrawardī », SEP.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-47" data-tags="">
+  <h3><span class="no">47</span> L'EXPÉRIENCE PURE (JUNSUI KEIKEN)</h3>
+  <dl>
+    <dt>Auteur</dt><dd>Nishida Kitarō, 1911, école de Kyoto</dd>
+    <dt>Orientation</dt><dd>Monisme de l'expérience ; influence de James, du zen et de Husserl</dd>
+    <dt>Énoncé</dt><dd>Avant toute séparation entre le sujet qui perçoit et l'objet perçu, il y a l'expérience pure : entendre une note, non pas « moi entendant une note ». Sujet et objet sont des abstractions secondes, découpées dans un donné antérieur à leur distinction.</dd>
+    <dt>Portée</dt><dd>Reformule le problème corps-esprit en niant qu'il y ait deux termes à relier. Version orientale du monisme neutre de James et Russell (entrée <a href="#e-16">16</a>), avec laquelle Nishida est en dialogue direct.</dd>
+    <dt>Variantes</dt><dd>Le « lieu » (basho) et le néant absolu dans l'œuvre tardive ; chez Nishitani, la vacuité comme fondement. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Nishida, K. (1911), Zen no kenkyū. Trad. fr. Essai sur le bien, Osiris, 2006 ; trad. angl. An Inquiry into the Good, Yale UP, 1990.</li>
+    <li>Nishida, K. (1927), De ce qui agit à ce qui voit.</li>
+    <li>Heisig, J. (2001), Philosophers of Nothingness, Hawaii UP.</li>
+    <li>Maraldo, J., « Nishida Kitarō », SEP.</li>
+  </ul></div>
+</article>
+</section>
+<section class="partie" id="p-VII">
+<h2><span class="rom">VII</span> NEUROPHÉNOMÉNOLOGIE ET NATURALISATION</h2>
+<article class="entree" id="e-48" data-tags="ÉNACT">
+  <h3><span class="no">48</span> LA NEUROPHÉNOMÉNOLOGIE — LE « REMÈDE MÉTHODOLOGIQUE »</h3>
+  <p class="tags"><span class="tag">ÉNACT</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Francisco Varela, 1996</dd>
+    <dt>Orientation</dt><dd>ÉNACT — énactivisme, autopoïèse ; non-réductionnisme sans dualisme : ni éliminer le vécu, ni le poser comme mystère</dd>
+    <dt>Énoncé</dt><dd>Ce n'est pas une expérience de pensée mais une proposition de méthode, formulée contre l'impasse du problème difficile. Plutôt que d'attendre qu'une théorie physique explique le vécu, on recueille des descriptions à la première personne rigoureuses, obtenues par entraînement (inspiré de l'épochè husserlienne, entrée <a href="#e-31">31</a>), et on les fait valoir comme CONTRAINTES sur les modèles neurodynamiques — et réciproquement. Aucune des deux descriptions n'est réduite à l'autre : elles se contraignent mutuellement.</dd>
+    <dt>Portée</dt><dd>Seule proposition qui prenne au sérieux la première personne comme source de données. Testée empiriquement : Lutz et al. montrent que les rapports subjectifs de préparation attentionnelle prédisent les profils de synchronie gamma avant stimulus.</dd>
+    <dt>Variantes</dt><dd>- le « front-loading » de la phénoménologie dans le protocole expérimental (Gallagher 2003) ;</dd>
+    <dt>Objections</dt><dd>Bayne : le cercle est-il vertueux ou vicieux ? Les données de première personne ne sont-elles pas déjà théoriquement chargées ? Et la contrainte mutuelle referme-t-elle vraiment le fossé explicatif, ou l'élude-t-elle ? Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>l'entretien d'explicitation comme technique (Petitmengin) ;</li>
+    <li>la thèse forte : la vie et la cognition sont continues (Maturana &amp; Varela, Thompson).</li>
+    <li>Varela, F. (1996), « Neurophenomenology: A Methodological Remedy for the Hard Problem », Journal of Consciousness Studies 3(4) : 330-349.</li>
+    <li>Varela, F., Thompson, E. &amp; Rosch, E. (1991), The Embodied Mind, MIT Press. Trad. fr. L'Inscription corporelle de l'esprit, Seuil, 1993.</li>
+    <li>Lutz, A., Lachaux, J.-P., Martinerie, J. &amp; Varela, F. (2002), « Guiding the study of brain dynamics by using first-person data », PNAS 99(3) : 1586-1591.</li>
+    <li>Lutz, A. &amp; Thompson, E. (2003), « Neurophenomenology », JCS 10(9-10) : 31-52.</li>
+    <li>Petitot, J., Varela, F., Pachoud, B. &amp; Roy, J.-M. (dir.) (1999), Naturalizing Phenomenology, Stanford UP.</li>
+    <li>Petitmengin, C. (2006), « Describing one's subjective experience in the second person », Phenomenology and the Cognitive Sciences 5 : 229-269.</li>
+    <li>Thompson, E. (2007), Mind in Life, Harvard UP.</li>
+    <li>Bayne, T. (2004), « Closing the gap? Some questions for neurophenomenology », Phenomenology and the Cognitive Sciences 3 : 349-364.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-49" data-tags="ÉNACT">
+  <h3><span class="no">49</span> L'AUTOPOÏÈSE ET LA CONTINUITÉ VIE-ESPRIT</h3>
+  <p class="tags"><span class="tag">ÉNACT</span></p>
+  <dl>
+    <dt>Auteurs</dt><dd>Humberto Maturana &amp; Francisco Varela, 1980 ; Evan Thompson, 2007</dd>
+    <dt>Orientation</dt><dd>ÉNACT — thèse de la continuité forte : « la vie est cognition »</dd>
+    <dt>Énoncé</dt><dd>Un système autopoïétique se produit et se maintient lui-même en distinguant activement un intérieur d'un extérieur. Cette distinction n'est pas donnée par l'observateur : elle est faite par le système. Le sens (ce qui compte pour lui) émerge de cette clôture opérationnelle. La cognition n'est donc pas le traitement d'une information préexistante, mais l'apport d'un monde.</dd>
+    <dt>Portée</dt><dd>Réponse à Q3 par l'exclusion : un programme qui ne se produit pas lui-même, qui n'a rien à perdre, n'a pas de monde propre — donc pas de conscience. Argument entièrement distinct de Searle (biologie) et de Tononi (intégration). Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Maturana, H. &amp; Varela, F. (1980), Autopoiesis and Cognition, Reidel. Trad. fr. partielle : L'Arbre de la connaissance, Addison-Wesley, 1994.</li>
+    <li>Thompson, E. (2007), Mind in Life, Harvard UP, 1re et 3e parties.</li>
+    <li>Di Paolo, E. (2005), « Autopoiesis, adaptivity, teleology, agency », Phenomenology and the Cognitive Sciences 4 : 429-452.</li>
+    <li>Froese, T. &amp; Ziemke, T. (2009), « Enactive artificial intelligence », Artificial Intelligence 173 : 466-500 — les conséquences pour l'IA.</li>
+    <li>Seth, A. (2021), Being You — reprise contemporaine de l'argument du vivant contre le calcul.</li>
+  </ul></div>
+</article>
+</section>
+<section class="partie" id="p-VIII">
+<h2><span class="rom">VIII</span> THÉORIES DE L'ORDRE SUPÉRIEUR</h2>
+<article class="entree" id="e-50" data-tags="PHY-R">
+  <h3><span class="no">50</span> LA PENSÉE D'ORDRE SUPÉRIEUR (HOT) ET LE HOT VIDE</h3>
+  <p class="tags"><span class="tag">PHY-R</span></p>
+  <p class="libre">Références</p>
+  <dl>
+    <dt>Auteur</dt><dd>David Rosenthal, 1986 et 2005</dd>
+    <dt>Orientation</dt><dd>PHY-R — réductionnisme représentationnel : être conscient, c'est être représenté d'une certaine manière</dd>
+    <dt>Énoncé</dt><dd>Un état mental est conscient si et seulement s'il est accompagné d'une pensée d'ordre supérieur, non inférentielle, portant sur lui. Une douleur non accompagnée d'une telle pensée existe mais n'est pas ressentie consciemment. La conscience n'est donc pas une propriété intrinsèque des états : c'est une relation.</dd>
+    <dt>Expérience cruciale</dt><dd>Le HOT vide. Supposons une pensée d'ordre supérieur « j'éprouve du rouge » SANS aucun état de premier ordre correspondant — par stimulation directe. Le sujet est-il conscient de rouge ? Rosenthal répond OUI, et l'assume : ce qui compte est la représentation d'ordre supérieur. Ses adversaires y voient une réduction à l'absurde — la théorie rendrait l'état de premier ordre superflu, donc n'expliquerait plus rien.</dd>
+    <dt>Portée</dt><dd>Conséquence directe pour Q3 : si la conscience est une structure représentationnelle à deux étages, elle est implémentable. C'est l'une des théories les plus favorables à une conscience machine, et l'une des sources des propriétés-indicateurs de l'entrée <a href="#e-25">25</a>.</dd>
+    <dt>Variantes</dt><dd>- perception d'ordre supérieur, « sens interne » (Lycan) ;</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>HOT dispositionnelle (Carruthers) ;</li>
+    <li>auto-représentationnalisme : l'état se représente lui-même, sans second état (Kriegel) — retour, sous forme analytique, du svasaṃvedana de l'entrée <a href="#e-40">40</a> ;</li>
+    <li>théorie du raisonnement perceptif d'ordre supérieur (Lau).</li>
+    <li>Rosenthal, D. (1986), « Two Concepts of Consciousness », Philosophical Studies 49(3) : 329-359.</li>
+    <li>Rosenthal, D. (2005), Consciousness and Mind, Oxford UP.</li>
+    <li>Lycan, W. (1996), Consciousness and Experience, MIT Press.</li>
+    <li>Carruthers, P. (2000), Phenomenal Consciousness, Cambridge UP.</li>
+    <li>Kriegel, U. (2009), Subjective Consciousness, Oxford UP.</li>
+    <li>Neander, K. (1998), « The Division of Phenomenal Labor », Philosophical Perspectives 12 : 411-434 — l'objection du HOT vide.</li>
+    <li>Block, N. (2011), « The higher-order approach to consciousness is defunct », Analysis 71(3) : 419-431.</li>
+    <li>Lau, H. &amp; Rosenthal, D. (2011), « Empirical support for higher-order theories of conscious awareness », Trends in Cognitive Sciences 15(8) : 365-373.</li>
+    <li>Brown, R., Lau, H. &amp; LeDoux, J. (2019), « Understanding the Higher-Order Approach to Consciousness », TiCS 23(9) : 754-768.</li>
+    <li>SEP, « Higher-Order Theories of Consciousness ».</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-51" data-tags="">
+  <h3><span class="no">51</span> LA RÉGRESSION À L'INFINI ET LA RÉPONSE INTRINSÉQUISTE</h3>
+  <dl>
+    <dt>Auteurs</dt><dd>Objection classique ; réponses de Brentano (1874), Kriegel (2009)</dd>
+    <dt>Orientation</dt><dd>Brentano : conscience intrinsèquement réflexive. Kriegel : PHY, auto-représentationnalisme</dd>
+    <dt>Énoncé</dt><dd>Si un état n'est conscient que représenté par un autre état, qu'est-ce qui rend celui-là conscient ? Ou bien un troisième — et l'on régresse à l'infini — ou bien il est conscient de lui-même, et l'on a concédé qu'un état peut l'être intrinsèquement, ce qui ruine la théorie. Brentano coupe court : tout acte psychique a un objet primaire (ce qu'il vise) et un objet secondaire (lui-même), dans un seul et même acte.</dd>
+    <dt>Portée</dt><dd>Ce dilemme est le point de partage de toute la partie <a href="#p-VIII">VIII</a>. Il est identique, terme à terme, au débat indien de l'entrée <a href="#e-40">40</a> — lampe qui s'éclaire elle-même contre régression des actes — avec treize siècles d'avance. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Brentano, F. (1874), Psychologie du point de vue empirique, livre II, ch. 2-3. Trad. fr. M. de Gandillac, Vrin, 2008.</li>
+    <li>Kriegel, U. (2009), Subjective Consciousness, Oxford UP, ch. 4-6.</li>
+    <li>Kriegel, U. &amp; Williford, K. (dir.) (2006), Self-Representational Approaches to Consciousness, MIT Press.</li>
+    <li>Zahavi, D. (2004), « Back to Brentano? », JCS 11(10-11) : 66-87.</li>
+    <li>Gennaro, R. (2012), The Consciousness Paradox, MIT Press.</li>
+  </ul></div>
+</article>
+</section>
+<section class="partie" id="p-IX">
+<h2><span class="rom">IX</span> LES MODÈLES PRÉDICTIFS</h2>
+<p class="intro-partie">La piste la plus directement portante pour la question de la machine. Si percevoir c'est prédire, alors un système qui prédit très bien perçoit-il ? Les trois entrées suivantes posent le cadre (52), l'objection qui lui donne son mordant anti-machine (53), et le test qui le met en danger (54).</p>
+<article class="entree" id="e-52" data-tags="PRÉD">
+  <h3><span class="no">52</span> LE CERVEAU BAYÉSIEN ET LE PRINCIPE D'ÉNERGIE LIBRE</h3>
+  <p class="tags"><span class="tag">PRÉD</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Karl Friston, 2010 — racine : Helmholtz, 1867 (« inférence inconsciente »)</dd>
+    <dt>Orientation</dt><dd>PRÉD — physicalisme non réductionniste à base de mécanique statistique</dd>
+    <dt>Énoncé</dt><dd>Tout système qui persiste dans le temps doit minimiser sa « surprise » — l'écart entre ce qu'il prédit et ce qu'il reçoit. Le cerveau n'est donc pas un récepteur passif mais une machine à hypothèses : il émet sans cesse des prédictions descendantes, et seule l'ERREUR remonte. Percevoir, c'est deviner et corriger.</dd>
+    <dt>Portée</dt><dd>Renverse le sens du flux perceptif admis depuis le XIXe siècle. La conséquence pour le dossier est directe et à double tranchant : les grands modèles de langage sont LITTÉRALEMENT des machines à prédire. Si prédire suffit, la question est réglée par l'affirmative ; c'est précisément ce que l'entrée <a href="#e-53">53</a> conteste. Le cadre prédictif est donc à la fois l'argument le plus favorable et l'argument le plus défavorable à la conscience artificielle, selon ce qu'on exige de la prédiction.</dd>
+    <dt>Variantes</dt><dd>Le « codage prédictif » de Rao et Ballard (1999), établi sur le cortex visuel ; l'« inférence active », qui étend le principe à l'action — agir, c'est changer le monde pour qu'il confirme ses prédictions. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Friston, K. (2010), « The free-energy principle: a unified brain theory? », Nature Reviews Neuroscience 11(2) : 127-138.</li>
+    <li>Rao, R. P. N. et Ballard, D. H. (1999), « Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects », Nature Neuroscience 2(1) : 79-87.</li>
+    <li>Clark, A. (2013), « Whatever next? Predictive brains, situated agents, and the future of cognitive science », Behavioral and Brain Sciences 36(3) : 181-204.</li>
+    <li>Hohwy, J. (2013), The Predictive Mind, Oxford University Press.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-53" data-tags="PHY-NR BÊTE-M">
+  <h3><span class="no">53</span> LA BÊTE-MACHINE ET L'HALLUCINATION CONTRÔLÉE</h3>
+  <p class="tags"><span class="tag">PHY-NR</span><span class="tag">BÊTE-M</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Anil Seth, 2018 et 2021 — en réponse explicite à la bête-machine de Descartes</dd>
+    <dt>Orientation</dt><dd>BÊTE-M / PHY-NR — naturalisme biologique reformulé dans le cadre prédictif</dd>
+    <dt>Énoncé</dt><dd>Nous ne percevons pas le monde tel qu'il est, mais la meilleure hypothèse que le cerveau construit à son sujet : une « hallucination contrôlée » par les données sensorielles. Le soi n'échappe pas à la règle, il est lui aussi une prédiction. Mais surtout, ces prédictions ne sont pas neutres : elles servent la régulation du corps — la faim, la température, le rythme cardiaque —, c'est-à-dire à rester en vie. La conscience est enracinée dans le fait d'être un organisme.</dd>
+    <dt>Portée</dt><dd>L'argument anti-fonctionnaliste le plus direct de tout l'inventaire, et le plus récent à être formellement mis en débat : si l'expérience est indissociable de la régulation physiologique d'un vivant, alors aucun système sans corps à maintenir ne peut être conscient — les grands modèles de langage inclus, quelle que soit leur compétence. Seth retourne Descartes : l'animal n'est pas une machine ; c'est nous qui sommes des bêtes-machines, et c'est pour cela que nous sentons quelque chose.</dd>
+    <dt>Variantes</dt><dd>L'« hallucination contrôlée » (le monde perçu comme hypothèse la plus probable) ; le « soi bête-machine » (Seth et Tsakiris, 2018) ; la reprise du naturalisme biologique de Searle (entrée <a href="#e-17">17</a>) sur une base prédictive plutôt que sur la seule biochimie. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Seth, A. K. (2021), Being You: A New Science of Consciousness, Faber &amp; Faber / Dutton. Trad. fr. Être soi. Une nouvelle science de la conscience, trad. Michel Le Bellac, EDP Sciences, 2023.</li>
+    <li>Seth, A. K. et Tsakiris, M. (2018), « Being a Beast Machine: The Somatic Basis of Selfhood », Trends in Cognitive Sciences 22(11) : 969-981.</li>
+    <li>Seth, A. K., « Conscious artificial intelligence and biological naturalism », Behavioral and Brain Sciences, article cible avec appel à commentaires (préimpression OSF/PsyArXiv tz6an). https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/conscious-artificial-intelligence-and-biological-naturalism/C9912A5BE9D806012E3C8B3AF612E39A</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-54" data-tags="PRÉD">
+  <h3><span class="no">54</span> LA PIÈCE NOIRE (DARK ROOM PROBLEM)</h3>
+  <p class="tags"><span class="tag">PRÉD</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Objection classique au principe d'énergie libre ; formulée et discutée par Friston, Thornton et Clark, 2012 ; relancée par Sun et Firestone, 2020</dd>
+    <dt>Orientation</dt><dd>PRÉD — objection interne au cadre, pas réfutation externe</dd>
+    <dt>Énoncé</dt><dd>Si un organisme n'a d'autre impératif que de minimiser la surprise, la stratégie optimale est évidente : s'enfermer dans une pièce noire et silencieuse, où tout est parfaitement prévisible, et y rester jusqu'à la mort. Or aucun animal ne fait cela. Le principe semble donc prédire l'exact contraire de ce qu'on observe.</dd>
+    <dt>Portée</dt><dd>C'est le test de falsifiabilité du cadre prédictif — la seule vraie expérience de pensée de la partie <a href="#p-IX">IX</a>. Sa résolution est plus instructive que l'objection : un système ne minimise pas la surprise dans l'absolu, mais RELATIVEMENT à un modèle de ce qu'il doit être. Un organisme affamé est surpris par la pièce noire. La réponse déplace donc le problème vers les a priori de l'organisme, c'est-à-dire vers sa nature de vivant — et rejoint l'entrée <a href="#e-53">53</a> par un autre chemin. Transposé : une machine qui n'a rien à perdre n'a aucune raison d'explorer, donc aucune raison d'avoir un point de vue.</dd>
+    <dt>Variantes</dt><dd>Le « gel sombre » (dark freeze) ; la réponse par la curiosité comme a priori (« Curious Inferences ») et la réponse par l'optimisme contrôlé (« Controlled Optimism »), toutes deux publiées en réplique en 2020. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Friston, K., Thornton, C. et Clark, A. (2012), « Free-energy minimization and the dark-room problem », Frontiers in Psychology 3 : 130. https://www.frontiersin.org/articles/10.3389/fpsyg.2012.00130/full</li>
+    <li>Sun, Z. et Firestone, C. (2020), « The Dark Room Problem », Trends in Cognitive Sciences 24(5) : 346-348.</li>
+    <li>Klein, C. (2018), « What do predictive coders want? », Synthese 195(6) : 2541-2557.</li>
+  </ul></div>
+</article>
+</section>
+<section class="partie" id="p-X">
+<h2><span class="rom">X</span> LA CONSCIENCE ANIMALE</h2>
+<p class="intro-partie">Le seul domaine où l'humanité a déjà dû décider si un être qui ne peut pas le déclarer est conscient. Le problème du critère y a une histoire de cinquante ans, des erreurs documentées, et depuis 2024 une passerelle explicite vers les systèmes artificiels.</p>
+<article class="entree" id="e-55" data-tags="PHY-NR GRAD">
+  <h3><span class="no">55</span> LA QUESTION DE GRIFFIN : LES ANIMAUX ONT-ILS UNE VIE MENTALE ?</h3>
+  <p class="tags"><span class="tag">PHY-NR</span><span class="tag">GRAD</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Donald R. Griffin, 1976 puis 1992</dd>
+    <dt>Orientation</dt><dd>PHY-NR / GRAD — l'expérience animale comme objet scientifique légitime</dd>
+    <dt>Énoncé</dt><dd>Contre le béhaviorisme alors régnant, Griffin soutient que la question de l'expérience subjective animale est une question SCIENTIFIQUE, et non une projection anthropomorphique à écarter par principe. Il propose de traiter les comportements de communication comme des fenêtres — imparfaites, mais réelles — sur l'esprit animal, et fonde ainsi l'éthologie cognitive.</dd>
+    <dt>Portée</dt><dd>Pose le problème du CRITÈRE dans sa forme nue : à quoi reconnaît-on une conscience chez ce qui ne peut pas la déclarer ? C'est mot pour mot la question que pose une machine. Et l'histoire du champ livre un enseignement que le débat sur l'IA n'a pas encore intégré : le refus de la question — « on ne peut pas savoir, donc n'en parlons pas » — fut lui-même une POSITION, longtemps dominante, et tenue aujourd'hui pour fausse. L'abstention n'est pas la neutralité.</dd>
+    <dt>Variantes</dt><dd>Le renversement de la charge de la preuve : pourquoi présumer l'absence plutôt que la présence ? La distinction entre anthropomorphisme (prêter à l'animal ce qu'il n'a pas) et anthropodéni (lui refuser ce qu'il a). Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Griffin, D. R. (1976), The Question of Animal Awareness: Evolutionary Continuity of Mental Experience, Rockefeller University Press.</li>
+    <li>Griffin, D. R. (1992), Animal Minds, University of Chicago Press.</li>
+    <li>Stanford Encyclopedia of Philosophy, « Animal Consciousness ». 1er résultat du relevé « AI and consciousness » du 03/09/2026, non cité par le dossier et absent du fonds local. https://plato.stanford.edu/entries/consciousness-animal/</li>
+    <li>Stanford Encyclopedia of Philosophy, « Methods in Comparative Cognition ». 6e résultat du même relevé, non cité. https://plato.stanford.edu/entries/comparative-cognition/</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-56" data-tags="PHY-NR ÉMERG GRAD">
+  <h3><span class="no">56</span> LA PIEUVRE : UNE AUTRE FAÇON D'ÊTRE UN SUJET</h3>
+  <p class="tags"><span class="tag">PHY-NR</span><span class="tag">ÉMERG</span><span class="tag">GRAD</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Peter Godfrey-Smith, 2016 puis 2020</dd>
+    <dt>Orientation</dt><dd>PHY-NR / GRAD / ÉMERG</dd>
+    <dt>Énoncé</dt><dd>La lignée des céphalopodes a divergé de la nôtre il y a quelque six cents millions d'années. La pieuvre porte environ cinq cents millions de neurones, dont les deux tiers dans ses bras : chaque bras dispose d'une autonomie sensorimotrice, et l'animal ne sait probablement pas où sont ses propres membres. Si elle est consciente, c'est d'une conscience autrement organisée — peut-être distribuée, peut-être multiple, peut-être sans centre.</dd>
+    <dt>Portée</dt><dd>C'est la SECONDE ORIGINE : la seule expérience de conscience non humaine réellement indépendante disponible sur Terre, et non une variante de la nôtre. Elle brise le présupposé tacite de tout le débat sur l'IA — que la conscience, si elle apparaît ailleurs, ressemblera à la nôtre et se reconnaîtra à nos signes. Elle répond aussi à Nagel (entrée <a href="#e-3">3</a>) sur le mode empirique là où il raisonnait conceptuellement : il ne s'agit plus de savoir si nous pouvons imaginer l'expérience d'un autre, mais de constater qu'il en existe une bâtie sur un autre plan.</dd>
+    <dt>Variantes</dt><dd>L'hypothèse d'une conscience distribuée entre les bras plutôt que centralisée ; l'inscription des céphalopodes dans les législations sur le bien-être animal, conséquence pratique de l'argument. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Godfrey-Smith, P. (2016), Other Minds: The Octopus, the Sea, and the Deep Origins of Consciousness, Farrar, Straus and Giroux. Trad. fr. Le Prince des profondeurs. L'intelligence exceptionnelle des poulpes, trad. Sophie Lem, Flammarion, 2018.</li>
+    <li>Godfrey-Smith, P. (2020), Metazoa: Animal Life and the Birth of the Mind, Farrar, Straus and Giroux.</li>
+    <li>Mather, J. A. (2008), « Cephalopod consciousness: Behavioural evidence », Consciousness and Cognition 17(1) : 37-48.</li>
+    <li>Stanford Encyclopedia of Philosophy, « Animal Communication ». 67e résultat du relevé du 03/09/2026, non cité. https://plato.stanford.edu/entries/animal-communication/</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-57" data-tags="GRAD">
+  <h3><span class="no">57</span> LE CADRE DE BIRCH : DÉCIDER SANS SAVOIR</h3>
+  <p class="tags"><span class="tag">GRAD</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Jonathan Birch, 2017 puis 2024</dd>
+    <dt>Orientation</dt><dd>GRAD — approche dite « theory-light », délibérément sans théorie de la conscience</dd>
+    <dt>Énoncé</dt><dd>Puisqu'aucune théorie de la conscience ne fait consensus, aucune ne peut servir de critère : s'appuyer sur l'une d'elles, c'est présupposer la réponse. Birch propose donc de raisonner sous incertitude — dresser une liste d'indicateurs comportementaux et neuronaux, et appliquer un principe de précaution : dès qu'il existe une POSSIBILITÉ RÉALISTE de sentience, l'obligation morale s'active, avant et indépendamment de la certitude scientifique.</dd>
+    <dt>Portée</dt><dd>Déplace la question du dossier : non plus « la machine est-elle consciente ? », mais « que devons-nous faire tant que nous l'ignorons ? ». Birch étend explicitement son cadre aux systèmes d'intelligence artificielle — c'est la passerelle la plus récente, la plus argumentée et la plus accessible entre le débat animal et le débat machine, et elle est en accès libre. Pour une conférence, c'est la seule entrée de l'inventaire qui donne au public une prise pratique plutôt qu'une position à choisir.</dd>
+    <dt>Variantes</dt><dd>La « zone d'incertitude sentiente » ; le seuil de « possibilité réaliste » préféré à une probabilité chiffrée, précisément parce que le chiffre supposerait la théorie qui manque. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Birch, J. (2024), The Edge of Sentience: Risk and Precaution in Humans, Other Animals, and AI, Oxford University Press. Accès libre (CC BY-NC-ND 4.0), en ligne depuis le 19/07/2024. https://academic.oup.com/book/57949</li>
+    <li>Birch, J. (2017), « Animal sentience and the precautionary principle », Animal Sentience 16(1).</li>
+    <li>Butlin, P., Long, R. et al. (2023), « Consciousness in Artificial Intelligence: Insights from the Science of Consciousness », arXiv:2308.08708 — référence citée par la SEP à l'entrée « Ethics of Artificial Intelligence and Robotics ». https://arxiv.org/abs/2308.08708</li>
+    <li>Stanford Encyclopedia of Philosophy, « The Moral Status of Animals ». 54e résultat du relevé du 03/09/2026, non cité. https://plato.stanford.edu/entries/moral-animal/</li>
+  </ul></div>
+</article>
+</section>
+<section class="partie" id="p-XI">
+<h2><span class="rom">XI</span> LA PSYCHOLOGIE DU DÉVELOPPEMENT</h2>
+<p class="intro-partie">Ici la conscience n'est pas un donné mais un acquis daté : on peut observer le moment où un enfant accède au point de vue d'autrui. Deux des trois dispositifs ont été passés à des machines depuis 2023, ce qui rend la comparaison décidable — ou révèle ce que le test mesurait vraiment.</p>
+<article class="entree" id="e-58" data-tags="CONSTR">
+  <h3><span class="no">58</span> LA CONSERVATION ET LES TROIS MONTAGNES</h3>
+  <p class="tags"><span class="tag">CONSTR</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Jean Piaget, 1941 (conservation) ; Piaget et Bärbel Inhelder, 1948 (trois montagnes)</dd>
+    <dt>Orientation</dt><dd>CONSTR — les structures de la connaissance ne sont ni innées ni données, elles se construisent</dd>
+    <dt>Énoncé</dt><dd>Deux dispositifs. ① On verse devant un enfant de quatre ans le contenu d'un verre large dans un verre étroit : il affirme qu'il y a maintenant PLUS de liquide. Vers sept ans, il répond que c'est pareil, et s'étonne qu'on demande. ② Devant une maquette de trois montagnes, on demande à l'enfant ce que voit une poupée placée en face de lui : avant six ou sept ans, il décrit ce que LUI voit.</dd>
+    <dt>Portée</dt><dd>Le « point de vue » — ce que Nagel (entrée <a href="#e-3">3</a>) traite comme la donnée première de toute conscience — n'est pas donné : il se construit, et l'on peut dater sa construction à l'année près. Décentrer, comprendre qu'un autre voit autre chose depuis une autre place, est un acquis tardif et coûteux. D'où la question, qui n'a pas de réponse établie : un système entraîné sur des descriptions de points de vue, mais qui n'a jamais eu à décentrer parce qu'il n'a jamais occupé une place, a-t-il un point de vue — ou seulement des représentations de points de vue ?</dd>
+    <dt>Variantes</dt><dd>Conservation du nombre, de la substance, du poids puis du volume, échelonnées de six-sept à onze-douze ans ; les répliques de Margaret Donaldson (1978), qui montrent que l'enfant réussit bien plus tôt dès que la consigne fait sens humain pour lui — objection majeure, car elle suggère que le test mesurait la compréhension de la QUESTION autant que la structure mentale. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Piaget, J. et Szeminska, A. (1941), La Genèse du nombre chez l'enfant, Delachaux et Niestlé.</li>
+    <li>Piaget, J. et Inhelder, B. (1948), La Représentation de l'espace chez l'enfant, Presses universitaires de France.</li>
+    <li>Donaldson, M. (1978), Children's Minds, Fontana / Croom Helm — l'objection contextuelle.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-59" data-tags="FONC CONSTR">
+  <h3><span class="no">59</span> LA FAUSSE CROYANCE : MAXI ET LE CHOCOLAT, SALLY ET ANNE</h3>
+  <p class="tags"><span class="tag">FONC</span><span class="tag">CONSTR</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Heinz Wimmer et Josef Perner, 1983 ; version Sally-Anne : Simon Baron-Cohen, Alan Leslie et Uta Frith, 1985</dd>
+    <dt>Orientation</dt><dd>FONC / CONSTR — attribuer un état mental est une compétence datable</dd>
+    <dt>Énoncé</dt><dd>Maxi range son chocolat dans le placard bleu, puis sort. En son absence, sa mère le déplace dans le placard vert. Où Maxi le cherchera-t-il en rentrant ? Avant quatre ans environ, l'enfant répond « dans le vert » — là où le chocolat EST. Après, il répond « dans le bleu » : il attribue à autrui une croyance qu'il sait fausse, et prédit une conduite à partir d'elle.</dd>
+    <dt>Portée</dt><dd>C'est le test opératoire de la théorie de l'esprit, et depuis 2023 il a été LITTÉRALEMENT passé à des grands modèles de langage — avec des résultats contestés : réussite au test classique, échecs sur les variantes conçues pour déjouer la mémorisation (transparence du contenant, absence d'observateur). Le débat rejoue exactement la chambre chinoise (entrée <a href="#e-17">17</a>), mais sur un matériel expérimental — ce qui le rend décidable, ou bien révèle que le test mesurait la compétence verbale plus que l'attribution mentale. Dans les deux cas, l'inventaire y gagne un point de contact empirique avec l'actualité de 2026.</dd>
+    <dt>Variantes</dt><dd>Sally-Anne (1985), version imagée devenue standard clinique ; les tâches non verbales à violation d'attente d'Onishi et Baillargeon (2005), qui font descendre l'âge à quinze mois et menacent l'interprétation développementale ; les variantes adverses de Ullman (2023) pour les modèles de langage. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Wimmer, H. et Perner, J. (1983), « Beliefs about beliefs: Representation and constraining function of wrong beliefs in young children's understanding of deception », Cognition 13(1) : 103-128.</li>
+    <li>Baron-Cohen, S., Leslie, A. M. et Frith, U. (1985), « Does the autistic child have a “theory of mind”? », Cognition 21(1) : 37-46.</li>
+    <li>Onishi, K. H. et Baillargeon, R. (2005), « Do 15-month-old infants understand false beliefs? », Science 308(5719) : 255-258.</li>
+    <li>Kosinski, M. (2024), « Evaluating large language models in theory of mind tasks », PNAS 121(45) : e2405460121 (DOI 10.1073/pnas.2405460121). https://pubmed.ncbi.nlm.nih.gov/39471222/</li>
+    <li>Ullman, T. (2023), « Large Language Models Fail on Trivial Alterations to Theory-of-Mind Tasks », arXiv:2302.08399 — la réplique adverse. https://arxiv.org/abs/2302.08399</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-60" data-tags="FONC GRAD">
+  <h3><span class="no">60</span> LE MIROIR ET LA TACHE ROUGE</h3>
+  <p class="tags"><span class="tag">FONC</span><span class="tag">GRAD</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Gordon G. Gallup Jr., 1970 ; version enfantine : Beulah Amsterdam, 1972</dd>
+    <dt>Orientation</dt><dd>FONC / GRAD</dd>
+    <dt>Énoncé</dt><dd>On marque discrètement le front d'un sujet endormi ou distrait, puis on le place devant un miroir. S'il porte la main à la marque SUR LUI — et non sur le reflet —, on conclut qu'il se reconnaît. Les chimpanzés réussissent, la plupart des singes échouent ; l'enfant humain réussit entre dix-huit et vingt-quatre mois.</dd>
+    <dt>Portée</dt><dd>Le plus ancien test opératoire de conscience de soi, et le plus instructif par ses ÉCHECS. Les gorilles échouent, les éléphants et les pies réussissent, les chiens échouent au miroir mais réussissent une version olfactive. Le test fait donc une démonstration involontaire, et c'est la plus utile de la partie <a href="#p-XI">XI</a> : un test de conscience mesure ce que sa modalité sensorielle lui permet de mesurer, et rien d'autre. Une machine qui passe un test n'a rien prouvé au-delà de ce que le test mesure — avertissement directement transposable aux évaluations de « conscience de soi » des systèmes actuels, et à toute démonstration publique qu'on pourrait citer en conférence.</dd>
+    <dt>Variantes</dt><dd>La réussite de la pie (Prior, Schwarz et Güntürkün, 2008), premier oiseau ; le miroir OLFACTIF de Horowitz (2017) chez le chien, qui réhabilite une espèce que le dispositif visuel disqualifiait ; les robots passant des versions du test depuis les années 2010. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Gallup, G. G. Jr. (1970), « Chimpanzees: self-recognition », Science 167(3914) : 86-87.</li>
+    <li>Amsterdam, B. (1972), « Mirror self-image reactions before age two », Developmental Psychobiology 5(4) : 297-305.</li>
+    <li>Prior, H., Schwarz, A. et Güntürkün, O. (2008), « Mirror-induced behavior in the magpie (Pica pica): evidence of self-recognition », PLoS Biology 6(8) : e202.</li>
+    <li>Horowitz, A. (2017), « Smelling themselves: Dogs investigate their own odours longer when modified in an “olfactory mirror” test », Behavioural Processes 143 : 17-24.</li>
+  </ul></div>
+</article>
+</section>
+<section class="partie" id="p-XII">
+<h2><span class="rom">XII</span> L'HISTOIRE LONGUE DE LA NOTION</h2>
+<p class="intro-partie">La partie réflexive, et la seule qui retourne l'inventaire contre lui-même. Elle demande à la question « une machine peut-elle être consciente ? » d'où elle vient, et rappelle que le concept de conscience qu'elle mobilise a une date de naissance.</p>
+<article class="entree" id="e-61" data-tags="NOMIN">
+  <h3><span class="no">61</span> LA CONSCIENCE A-T-ELLE UNE DATE DE NAISSANCE ?</h3>
+  <p class="tags"><span class="tag">NOMIN</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Question de l'historiographie des sciences de l'esprit ; formulation forte : Fernando Vidal, 2009 et 2017</dd>
+    <dt>Orientation</dt><dd>NOMIN — historicité des catégories mentales</dd>
+    <dt>Énoncé</dt><dd>Le mot « conscience » au sens moderne — le théâtre intérieur d'un sujet, accessible à lui seul et à personne d'autre — n'existe pas avant le XVIIe siècle. Le latin conscientia désigne d'abord un savoir PARTAGÉ, puis la conscience morale ; c'est chez Descartes, Locke et leurs traducteurs que la conscience devient l'objet d'un regard intérieur. Si le concept a une date, le « problème difficile » qu'il engendre en a une aussi.</dd>
+    <dt>Portée</dt><dd>Relativise l'objet même du dossier, et pas superficiellement. Si la conscience-théâtre est un artefact historique daté, alors demander « une machine peut-elle l'avoir ? » pourrait revenir à demander si une machine peut avoir un tempérament bilieux. Vidal ajoute un tour de vis : nous sommes devenus des « sujets cérébraux », des êtres qui s'identifient à leur cerveau — et cette identification, qui structure tout le débat contemporain sur l'IA, est elle-même datée, située, et loin d'être universelle.</dd>
+    <dt>Variantes</dt><dd>La thèse radicale de Julian Jaynes (1976) sur la « conscience bicamérale » apparue vers -1200, largement rejetée mais utile comme cas limite ; l'archéologie du sens interne chez Heller-Roazen ; l'histoire comparée du mot dans les langues européennes. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Vidal, F. (2009), « Brainhood, anthropological figure of modernity », History of the Human Sciences 22(1) : 5-36 (DOI 10.1177/0952695108099133). https://pubmed.ncbi.nlm.nih.gov/19860032/</li>
+    <li>Vidal, F. et Ortega, F. (2017), Being Brains: Making the Cerebral Subject, Fordham University Press.</li>
+    <li>Heller-Roazen, D. (2007), The Inner Touch: Archaeology of a Sensation, Zone Books.</li>
+    <li>Jaynes, J. (1976), The Origin of Consciousness in the Breakdown of the Bicameral Mind, Houghton Mifflin — cas limite, thèse minoritaire, citée comme telle et non endossée.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-62" data-tags="NOMIN">
+  <h3><span class="no">62</span> FAIRE ADVENIR LES GENS, ET L'EFFET DE BOUCLE</h3>
+  <p class="tags"><span class="tag">NOMIN</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Ian Hacking, 1986, 1995 puis 1999</dd>
+    <dt>Orientation</dt><dd>NOMIN — nominalisme dynamique</dd>
+    <dt>Énoncé</dt><dd>Les catégories que les sciences humaines inventent ne se contentent pas de décrire des personnes : elles en FONT ADVENIR. Nommer un type — la personnalité multiple, le fugueur, l'autiste — offre aux gens une manière d'être qui n'existait pas sous cette forme ; ils s'y conforment ou s'en écartent, et la catégorie doit alors être révisée, ce qui modifie encore les personnes. Hacking nomme « effet de boucle » cette rétroaction entre la classe et ses membres, et distingue les genres INTERACTIFS, qui rétroagissent, des genres INDIFFÉRENTS — le quark ne se soucie pas d'être appelé quark.</dd>
+    <dt>Portée</dt><dd>L'angle mort le plus complet du débat sur l'IA. Si « conscient » est un genre interactif, alors le seul fait de disputer publiquement de la conscience des machines MODIFIE la chose disputée : ce que le public attend d'un système, ce que les constructeurs cherchent à produire, ce que les systèmes finissent par manifester parce qu'on les entraîne sur nos disputes à leur sujet. La question de savoir de quel côté tombe la conscience artificielle — genre interactif ou genre indifférent — est entièrement ouverte, et une conférence de café philo en est, très littéralement, un moment.</dd>
+    <dt>Variantes</dt><dd>La distinction genres interactifs / genres indifférents (1999) ; les « maladies mentales transitoires » et la niche écologique qui les rend possibles (1998). Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Hacking, I. (1986), « Making Up People », dans Heller, T. C., Sosna, M. et Wellbery, D. E. (dir.), Reconstructing Individualism, Stanford University Press : 222-236.</li>
+    <li>Hacking, I. (1995), Rewriting the Soul: Multiple Personality and the Sciences of Memory, Princeton University Press. Trad. fr. L'Âme réécrite, Les Empêcheurs de penser en rond, 1998.</li>
+    <li>Hacking, I. (1999), The Social Construction of What?, Harvard University Press, chap. 4. Trad. fr. Entre science et réalité. La construction sociale de quoi ?, La Découverte, 2001.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-63" data-tags="NOMIN">
+  <h3><span class="no">63</span> LE PROBLÈME DIFFICILE A-T-IL TOUJOURS EXISTÉ ?</h3>
+  <p class="tags"><span class="tag">NOMIN</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Question posée au problème lui-même ; formulation du problème : David Chalmers, 1995 ; critique historique : P. M. S. Hacker, 2012</dd>
+    <dt>Orientation</dt><dd>NOMIN — appliqué au débat plutôt qu'à son objet</dd>
+    <dt>Énoncé</dt><dd>Chalmers nomme en 1995 le « problème difficile » : expliquer pourquoi le traitement de l'information s'accompagne d'expérience vécue. Mais on peut demander à ce problème ce qu'il demande à la conscience — d'où vient-il ? Il tient pour acquis ① que la conscience est une propriété unifiée, ② que le physique est intégralement descriptible sans elle, ③ que l'écart entre les deux appelle une explication d'un genre particulier. Chacune de ces trois prémisses a une histoire, et aucune n'est universelle.</dd>
+    <dt>Portée</dt><dd>Clôt l'inventaire par une réflexivité. Le dossier entier suppose une question stable à laquelle des époques et des traditions apporteraient des réponses différentes ; l'histoire longue suggère l'inverse — la question s'est déplacée, et plusieurs traditions recensées aux parties VI et VII ne répondaient pas du tout à la même. Hacker va plus loin et tient le vocabulaire contemporain de la conscience pour une confusion conceptuelle héritée. Usage en conférence : c'est l'entrée qui rend au public la liberté de REFUSER la question, plutôt que d'en choisir la réponse — une sortie qu'un débat sur l'IA offre rarement.</dd>
+    <dt>Variantes</dt><dd>Le « méta-problème de la conscience » de Chalmers lui-même (2018) : expliquer non pas la conscience, mais pourquoi nous la CROYONS problématique ; l'illusionnisme (code ILLU de l'inventaire) comme réponse à ce méta-problème. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Chalmers, D. J. (1995), « Facing Up to the Problem of Consciousness », Journal of Consciousness Studies 2(3) : 200-219.</li>
+    <li>Chalmers, D. J. (2018), « The Meta-Problem of Consciousness », Journal of Consciousness Studies 25(9-10) : 6-61.</li>
+    <li>Hacker, P. M. S. (2012), « The Sad and Sorry History of Consciousness: being, among other things, a Challenge to the “Consciousness-studies Community” », Royal Institute of Philosophy Supplement 70 : 1-20. https://info.sjc.ox.ac.uk/scr/hacker/docs/ConsciousnessAChallenge.pdf</li>
+    <li>Stanford Encyclopedia of Philosophy, « Thought Experiments ». 72e résultat du relevé du 03/09/2026, non cité par le dossier — sur le statut épistémique du genre entier auquel l'inventaire appartient. https://plato.stanford.edu/entries/thought-experiment/</li>
+  </ul></div>
+</article>
+</section>
+<section class="partie" id="p-XIII">
+<h2><span class="rom">XIII</span> COMPLÉMENTS DU CROISEMENT NOTEBOOKLM (7 SEPTEMBRE 2026)</h2>
+<p class="intro-partie">Trois expériences de pensée réelles, absentes des parties I à XII, repérées par le croisement de l'inventaire avec une table générée par NotebookLM (BKL-CNF-014, 06/09/2026 : 54 lignes, 11 absentes, 3 seulement appuyées sur une source académique ou encyclopédique). Elles sont ajoutées ici, sur gate AH du 07/09/2026, au format des 63, avec des références vérifiées par le greffe ; leur place thématique naturelle est indiquée dans chaque Portée (parties I à III), la numérotation continue interdisant l'insertion.</p>
+<article class="entree" id="e-64" data-tags="ÉMERG">
+  <h3><span class="no">64</span> L'ARCHANGE MATHÉMATICIEN ET L'ODEUR DE L'AMMONIAC</h3>
+  <p class="tags"><span class="tag">ÉMERG</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>C. D. Broad, 1925</dd>
+    <dt>Orientation</dt><dd>ÉMERG — émergentisme : les qualités secondes ne se déduisent pas de la structure</dd>
+    <dt>Énoncé</dt><dd>Imaginons un archange mathématicien, doté d'un savoir illimité et du pouvoir de percevoir la structure microscopique des atomes. Il connaîtrait exactement la structure de l'ammoniac et prédirait tout ce qui se passe dans la muqueuse et les nerfs olfactifs ; mais il serait totalement incapable de prédire qu'une substance de cette structure SENT ce que sent l'ammoniac quand elle entre dans un nez humain.</dd>
+    <dt>Portée</dt><dd>Ancêtre direct de l'argument de la connaissance (entrée <a href="#e-4">4</a>, Marie) et du fossé explicatif, avec cinquante-sept ans d'avance : la connaissance structurale complète laisse la qualité vécue imprévisible. Place naturelle : partie <a href="#p-I">I</a>, entre l'entrée <a href="#e-2">2</a> (moulin de Leibniz) et l'entrée <a href="#e-4">4</a>. Pour le dossier : un modèle qui possède toute la structure d'une odeur ne la sent pas davantage que l'archange — à moins que sentir ne soit qu'une structure de plus, ce que Broad nie.</dd>
+    <dt>Variantes</dt><dd>Le même archange appliqué à la vie (l'émergence des propriétés vitales) dans le même chapitre ; repris par Jackson (entrée <a href="#e-4">4</a>) et discuté comme précurseur dans la littérature sur les qualia. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Broad, C. D. (1925), The Mind and Its Place in Nature, Kegan Paul, Trench, Trubner ; rééd. Routledge, 2014 — ch. II, p. 70-71 (le passage de l'archange).</li>
+    <li>SEP, « Qualia: The Knowledge Argument » (Nida-Rümelin &amp; O Conaill), §1 — Broad cité comme précurseur.</li>
+    <li>Van Cleve, J. (2001), « C. D. Broad », dans A Companion to Analytic Philosophy, Blackwell.</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-65" data-tags="PHY-R">
+  <h3><span class="no">65</span> LE MARTIEN SANS SENTIMENTS</h3>
+  <p class="tags"><span class="tag">PHY-R</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>Herbert Feigl, 1958 (une version voisine chez B. A. Farrell, 1950)</dd>
+    <dt>Orientation</dt><dd>PHY-R — théorie de l'identité psychophysique : le vécu (« raw feels ») EST un processus neuronal, connu par deux voies</dd>
+    <dt>Énoncé</dt><dd>Un Martien dépourvu d'émotions et de sentiments étudie les humains : il peut décrire et prédire leur comportement et leur physiologie dans le détail, mais il ne connaîtra jamais PAR ACQUAINTANCE ce que sont la douleur, la joie ou la vue du rouge, faute de les avoir. La connaissance par description et la connaissance par acquaintance sont deux voies vers le même événement, non deux événements.</dd>
+    <dt>Portée</dt><dd>Feigl est physicaliste : il concède le fossé épistémique du Martien et le tient pour compatible avec l'identité du mental et du physique — c'est la réponse que l'entrée <a href="#e-4">4</a> (Marie) et l'entrée <a href="#e-3">3</a> (Nagel) rejoueront, dans les deux sens. Place naturelle : partie <a href="#p-I">I</a> ou II, à côté des entrées <a href="#e-3">3</a>, 4 et 30. Pour le dossier : la question de savoir si un système qui décrit parfaitement l'émotion la connaît est posée ici en 1958, et tranchée par un physicaliste contre la réduction épistémique.</dd>
+    <dt>Variantes</dt><dd>Le Martien de Farrell (1950), où ce sont les humains qui ignorent ce que cela fait d'exercer les sens du Martien — la chauve-souris de Nagel (entrée <a href="#e-3">3</a>) en hérite ; l'« autocérébroscope » de Feigl, qui observe son propre cerveau pendant qu'il sent. Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>Feigl, H. (1958), « The “Mental” and the “Physical” », Minnesota Studies in the Philosophy of Science 2 : 370-497 ; rééd. avec postscript, University of Minnesota Press, 1967.</li>
+    <li>Farrell, B. A. (1950), « Experience », Mind 59(234) : 170-198.</li>
+    <li>SEP, « Herbert Feigl » ; SEP, « Qualia: The Knowledge Argument », §1 (Feigl et Farrell comme précurseurs).</li>
+  </ul></div>
+</article>
+<article class="entree" id="e-66" data-tags="FONC">
+  <h3><span class="no">66</span> LE CONSTRUCTEUR UNIVERSEL</h3>
+  <p class="tags"><span class="tag">FONC</span></p>
+  <dl>
+    <dt>Auteur</dt><dd>John von Neumann, 1948 (conférence Hixon, publiée 1951) ; ouvrage posthume édité par A. W. Burks, 1966</dd>
+    <dt>Orientation</dt><dd>FONC — la reproduction (et, par extension, la vie) comme organisation logique indépendante du support</dd>
+    <dt>Énoncé</dt><dd>Concevons un automate qui lit une description de lui-même et, avec elle, construit une copie de lui-même, puis recopie la description dans la copie. Von Neumann montre, avant la découverte de la structure de l'ADN, qu'un tel constructeur universel est logiquement possible et qu'il doit séparer la description (le « ruban ») de la machine qui l'exécute — la machine de Turing incarnée dans un automate cellulaire.</dd>
+    <dt>Portée</dt><dd>La seule entrée de l'inventaire qui porte sur la VIE plutôt que sur la conscience, et c'est ce qui la rend utile : si l'auto-reproduction est un fait de logique indépendant du substrat, l'argument « la conscience exige le vivant » (entrées <a href="#e-17">17</a> et <a href="#e-53">53</a>) doit dire ce que le vivant a de plus que l'auto-reproduction — la régulation d'un corps, répond Seth. Place naturelle : partie <a href="#p-III">III</a>, avant l'entrée <a href="#e-17">17</a>. Pour le dossier : le lien entre « machine qui se copie » et « machine qui sent » n'est pas établi, et l'objection biologique (le substrat mouillé compte) reste ouverte.</dd>
+    <dt>Variantes</dt><dd>L'automate cellulaire à 29 états de von Neumann ; les boucles de Langton (1984) ; les réplicateurs de Conway (jeu de la vie) ; la vie artificielle comme programme de recherche (Langton, 1989). Références</dd>
+  </dl>
+  <div class="refs"><h4>Références</h4><ul>
+    <li>von Neumann, J. (1951), « The General and Logical Theory of Automata », dans Jeffress, L. A. (dir.), Cerebral Mechanisms in Behavior: The Hixon Symposium, Wiley : 1-41 (conférence de 1948).</li>
+    <li>von Neumann, J. (1966), Theory of Self-Reproducing Automata, éd. A. W. Burks, University of Illinois Press.</li>
+    <li>Burks, A. W. (1970), Essays on Cellular Automata, University of Illinois Press.</li>
+    <li>SEP, « Cellular Automata », §2 (le constructeur universel).</li>
+  </ul></div>
+</article>
+</section>
+
+
+<section id="annexes">
+<h2><span class="rom">§</span> Annexes et note de méthode</h2>
+<pre class="brut">ANNEXE A — SOURCES GÉNÉRALES ET OUVRAGES DE RÉFÉRENCE
+================================================================================
+
+  ENCYCLOPÉDIES ET ÉTATS DE L'ART
+    - Stanford Encyclopedia of Philosophy (plato.stanford.edu) — entrées
+      « Consciousness », « Zombies », « The Chinese Room Argument », « Qualia:
+      The Knowledge Argument », « Inverted Qualia », « Dualism », « Panpsychism »,
+      « Personal Identity », « The Turing Test », « Other Minds ». Référence
+      première, révisée par les spécialistes du domaine.
+    - Internet Encyclopedia of Philosophy (iep.utm.edu).
+    - MIT Open Encyclopedia of Cognitive Science (oecs.mit.edu) — récente,
+      entrée « Consciousness and AI ».
+    - PhilPapers (philpapers.org) — bibliographie exhaustive, textes en accès.
+
+  ANTHOLOGIES
+    - Hofstadter, D. &amp; Dennett, D. (dir.) (1981), The Mind's I / Vues de
+      l'esprit. La porte d'entrée : réunit Nagel, Searle, Turing, Dennett.
+    - Chalmers, D. (dir.) (2002), Philosophy of Mind: Classical and Contemporary
+      Readings, Oxford UP. L'anthologie universitaire standard.
+    - Block, N., Flanagan, O. &amp; Güzeldere, G. (dir.) (1997), The Nature of
+      Consciousness, MIT Press.
+    - Ludlow, Nagasawa &amp; Stoljar (dir.) (2004), There's Something About Mary,
+      MIT Press.
+    - Preston, J. &amp; Bishop, M. (dir.) (2002), Views into the Chinese Room,
+      Oxford UP.
+
+  MANUELS ET SYNTHÈSES
+    - Kim, J. (2011), Philosophy of Mind, 3e éd., Westview. Le manuel de
+      référence, très clair sur les positions métaphysiques.
+    - Chalmers, D. (1996), The Conscious Mind / L'Esprit conscient.
+    - Dennett, D. (1991), Consciousness Explained / La Conscience expliquée.
+    - Seth, A. (2021), Being You / Être vous-même.
+    - Frankish, K. (dir.) (2017), Illusionism as a Theory of Consciousness,
+      Imprint Academic.
+    - Engel, P. (1994), Introduction à la philosophie de l'esprit, La Découverte
+      — en français.
+
+  PHÉNOMÉNOLOGIE ET SCIENCES COGNITIVES
+    - Gallagher, S. &amp; Zahavi, D. (2008), The Phenomenological Mind, Routledge.
+      La passerelle standard entre les deux traditions.
+    - Zahavi, D. (2005), Subjectivity and Selfhood, MIT Press.
+    - Petitot, Varela, Pachoud &amp; Roy (dir.) (1999), Naturalizing Phenomenology,
+      Stanford UP.
+    - Depraz, N., Varela, F. &amp; Vermersch, P. (2003), On Becoming Aware,
+      Benjamins — la pratique de la réduction comme méthode d'enquête.
+    - Barbaras, R. (2008), Introduction à la philosophie de Husserl, Chatou.
+    - SEP, « Phenomenology », « Edmund Husserl », « Maurice Merleau-Ponty »,
+      « Jean-Paul Sartre », « Martin Heidegger ».
+
+  PHILOSOPHIES NON OCCIDENTALES DE L'ESPRIT
+    - Siderits, M., Thompson, E. &amp; Zahavi, D. (dir.) (2011), Self, No Self?
+      Perspectives from Analytical, Phenomenological, and Indian Traditions,
+      Oxford UP. Le volume de dialogue à trois voix — point d'entrée idéal.
+    - Ganeri, J. (2012), The Self, Oxford UP.
+    - Thompson, E. (2015), Waking, Dreaming, Being, Columbia UP.
+    - Garfield, J. (2015), Engaging Buddhism, Oxford UP.
+    - Coseru, C. (2012), Perceiving Reality, Oxford UP.
+    - Kaukua, J. (2015), Self-Awareness in Islamic Philosophy, Cambridge UP.
+    - Billeter, J.-F. (2002), Leçons sur Tchouang-tseu, Allia — en français.
+    - Hulin, M. (2001), Śaṅkara et la non-dualité, Bayard — en français.
+    - SEP, « Mind in Indian Buddhist Philosophy », « Consciousness in Indian
+      Philosophy », « Zhuangzi », « Śaṅkara », « Suhrawardī », « Nishida Kitarō ».
+
+================================================================================
+ANNEXE B — TABLEAU DE SYNTHÈSE DES ORIENTATIONS
+================================================================================
+
+  DUALISME DES SUBSTANCES     Descartes, Avicenne
+  DUALISME DES PROPRIÉTÉS     Chalmers, Jackson (1982-1998), Kirk (1974)
+  PHYSICALISME RÉDUCTIONNISTE Jackson (après 1998), Dennett, Graziano, Lewis
+  PHYSICALISME NON RÉDUCTIF   Nagel (1974), Block, Levine
+  FONCTIONNALISME             Putnam (1960-1975), Shoemaker, Lycan, Turing (impl.)
+  ANTI-FONCTIONNALISME        Block (qualia), Searle, Putnam (après 1988)
+  NATURALISME BIOLOGIQUE      Searle
+  MONISME ANOMAL              Davidson
+  MONISME NEUTRE / RUSSELLIEN Russell, Strawson, Goff, Chalmers (tardif)
+  PANPSYCHISME                James (discuté), Seager, Goff, Tononi, Koch
+  IDÉALISME / MONDE DES IDÉES Platon, Leibniz (monadologie)
+  ÉMERGENTISME                Broad (1925), Sperry, O'Connor
+  ILLUSIONNISME               Frankish, Dennett (tardif), Graziano
+  EXTERNALISME                Putnam (1975), Burge, Clark &amp; Chalmers, Davidson
+  PHÉNOMÉNOLOGIE              Husserl, Merleau-Ponty, Sartre, Heidegger, Henry
+  ÉNACTIVISME / AUTOPOÏÈSE    Varela, Maturana, Thompson, Di Paolo, Seth
+  ORDRE SUPÉRIEUR             Rosenthal, Lycan, Carruthers, Lau, Brown
+  AUTO-REPRÉSENTATIONNALISME  Brentano, Kriegel, Williford
+  SANS SOI (ANĀTMAN)          Nāgasena, Vasubandhu, Dharmakīrti ; cf. Parfit
+  IDÉALISME YOGĀCĀRA          Vasubandhu, Sthiramati, Xuanzang
+  NON-DUALISME ADVAITA        Gauḍapāda, Śaṅkara ; repris par Thompson (2015)
+  DUALISME SĀṂKHYA            Īśvarakṛṣṇa
+  ILLUMINATIONNISME           Avicenne, Suhrawardī, Mullā Ṣadrā
+  PERSPECTIVISME DAOÏSTE      Zhuangzi
+  MONISME DE L'EXPÉRIENCE     Nishida, école de Kyoto ; cf. James, Russell
+  TRAITEMENT PRÉDICTIF        Friston, Rao &amp; Ballard, Clark, Hohwy
+  BÊTE-MACHINE                Seth, Tsakiris ; cf. Searle
+  GRADUALISME                 Griffin, Godfrey-Smith, Birch, Gallup
+  CONSTRUCTIVISME GÉNÉTIQUE   Piaget, Inhelder ; Wimmer &amp; Perner
+  NOMINALISME DYNAMIQUE       Hacking, Vidal ; cf. Hacker
+
+  Trois trajectoires à connaître, car elles montrent que ces étiquettes sont
+  des positions et non des identités :
+    - Frank Jackson défend l'argument de Marie en 1982 contre le physicalisme,
+      puis le réfute en 1998 en devenant physicaliste.
+    - Robert Kirk introduit les zombies en 1974, puis démontre en 2005 leur
+      inconcevabilité.
+    - Hilary Putnam invente le fonctionnalisme dans les années 1960 et le
+      démolit en 1988.
+
+================================================================================
+NOTE DE MÉTHODE
+================================================================================
+  Les références de revues portent volume, numéro et pagination pour permettre
+  la vérification. Les traductions françaises sont indiquées lorsqu'elles
+  existent et font autorité.
+
+  Deux réserves honnêtes :
+  1. Les orientations métaphysiques sont des étiquettes commodes. Searle refuse
+     d'être dit dualiste ET matérialiste ; Chalmers se dit « dualiste
+     naturaliste », ce qui n'est pas le dualisme cartésien ; Nagel n'a jamais
+     endossé le dualisme qu'on lui prête souvent. La colonne signale une
+     tendance, pas une appartenance.
+  2. Les entrées 23 et 25 portent sur des travaux vivants, dont l'évaluation
+     n'est pas stabilisée — notamment l'objection d'Aaronson à la théorie de
+     l'information intégrée, et l'ensemble du débat sur les grands modèles de
+     langage, ouvert depuis 2023.
+
+  3. Les parties V à VIII ont été ajoutées après coup, à la demande d'AH. Une
+     réserve les concerne toutes : les traditions phénoménologique et indienne
+     ne se donnent pas pour objectif de produire des « expériences de pensée »
+     au sens analytique. Les présenter dans ce format les rend comparables,
+     au prix d'un certain forçage. Les entrées 31, 48 et 50 sont d'ailleurs des
+     méthodes ou des théories, pas des expériences de pensée — c'est signalé
+     dans chaque énoncé.
+
+  4. Les parties IX à XII ont été ajoutées le 6 septembre 2026 (BKL-CNF-009,
+     temps B, axe d ; fusion sur gate AH), à partir du complément
+     temps-B\inventaire-complement-2026-09-06.html, dont la note de méthode pose
+     trois réserves :
+     ① Les entrées 52, 53, 55 et 57 ne sont pas des expériences de pensée au
+       sens strict : ce sont un principe (Friston), une thèse (Seth), un
+       programme de recherche (Griffin) et un cadre de décision (Birch).
+       L'inventaire d'origine connaissait déjà ce problème et le signalait pour
+       ses entrées 31, 48 et 50. Le format les rend comparables au prix du même
+       forçage, et c'est dit ici comme là. Les seules VRAIES expériences de
+       pensée du complément sont les entrées 54, 56, 58, 59, 60 et 63.
+     ② La partie IX porte sur des travaux vivants et non stabilisés : l'article
+       de Seth était en 2026 un article cible avec appel à commentaires,
+       c'est-à-dire une position en cours de contestation organisée, non un
+       acquis. Même réserve que celle que l'inventaire pose sur ses entrées 23
+       et 25.
+     ③ Les entrées 59 et 60 touchent au débat sur les grands modèles de langage
+       ouvert depuis 2023, dont l'évaluation change vite. Les résultats cités
+       (Kosinski 2024, Ullman 2023) sont donnés comme un état contradictoire,
+       pas comme une conclusion.
+
+  5. La partie XIII (entrées 64-66) a été ajoutée le 7 septembre 2026 par le
+     greffe, sur gate AH, à partir des trois candidats proposés par le
+     croisement BKL-CNF-014 (table NotebookLM × inventaire : 14 identiques, 10
+     variantes, 19 concepts, 11 absents dont 3 appuyés sur une source académique
+     ou encyclopédique). Références vérifiées par le greffe (Broad 1925 p.
+     70-71 ; Feigl 1958 ; von Neumann 1951/1966). Les huit autres « absents » de
+     la table reposent sur des forums ou des blogs et ne sont pas repris.
+
+  QUATRE CONVERGENCES ENTRE TRADITIONS, À NE PAS MANQUER
+    - Entrée 40 (svasaṃvedana, VIe s.) et entrée 51 (régression de l'ordre
+      supérieur) : le même dilemme, à treize siècles d'écart, avec les mêmes
+      deux issues.
+    - Entrée 38 (le char de Nāgasena) et entrée 13 (Parfit) : Parfit reconnaît
+      lui-même la convergence dans Reasons and Persons.
+    - Entrée 32 (l'anéantissement du monde) et entrée 11 (le cerveau dans la
+      cuve) : dispositif identique, conclusions opposées.
+    - Entrée 42 (le sommeil profond) : le seul argument de tout l'inventaire
+      pour une conscience SANS OBJET — ce que la phénoménologie husserlienne
+      (entrée 31) tient précisément pour impossible.
+
+  CINQ CROISEMENTS DU COMPLÉMENT AVEC L'INVENTAIRE (6 septembre 2026)
+    - Entrée 53 (bête-machine) et entrée 17 (chambre chinoise / naturalisme
+      biologique de Searle) : même conclusion — la syntaxe ne suffit pas —, mais
+      Seth remplace la biochimie de Searle par la régulation physiologique, ce
+      qui rend l'argument testable.
+    - Entrée 56 (la pieuvre) et entrée 3 (Nagel, la chauve-souris) : Nagel
+      raisonne, Godfrey-Smith observe. La pieuvre est le cas que Nagel appelait
+      de ses vœux sans en disposer.
+    - Entrée 58 (les trois montagnes) et entrée 3 (le point de vue) : Nagel
+      tient le point de vue pour la donnée première ; Piaget montre qu'il est un
+      acquis daté. La tension n'est pas résolue dans la littérature — elle est
+      signalée ici, pas tranchée.
+    - Entrée 59 (fausse croyance) et entrée 17 (chambre chinoise) : le même
+      désaccord, transporté d'un argument conceptuel vers un protocole
+      expérimental.
+    - Entrée 63 (le problème difficile a-t-il toujours existé ?) et TOUTE la
+      partie VI (traditions non occidentales) : si la question a une histoire,
+      alors les traditions de la partie VI ne répondaient pas nécessairement à
+      la même — ce qui affaiblit rétroactivement la comparabilité que la partie
+      VI supposait, et que sa propre note de méthode reconnaissait déjà comme un
+      forçage.
+
+  Les quatre pistes laissées ouvertes le 30 août — la psychologie du
+  développement (Piaget, la théorie de l'esprit chez l'enfant), la conscience
+  animale (Griffin, Godfrey-Smith sur la pieuvre), les modèles prédictifs
+  (Friston, Clark, Seth), l'histoire longue de la notion de conscience (Hacking,
+  Vidal) — sont couvertes depuis le 6 septembre 2026 par les parties XI, X, IX
+  et XII respectivement.
+
+================================================================================
+FIN — 66 expériences de pensée, 13 parties, 2 annexes
+================================================================================</pre>
+</section>
+
+<p class="vide" id="vide" hidden>Aucune entrée ne correspond.</p>
+
+<footer>Source : experiences-pensee-conscience_2026-08-30.txt. Le fichier texte
+reste la version de référence ; cette page en est la mise en forme. Les annexes
+et la note de méthode sont reproduites telles quelles.</footer>
+
+</div>
+<script>
+(function(){
+  const arts=[...document.querySelectorAll('.entree')];
+  const q=document.getElementById('q'), f=document.getElementById('f-tag');
+  const n=document.getElementById('n'), vide=document.getElementById('vide');
+  function appliquer(){
+    const t=q.value.trim().toLowerCase(), tag=f.value; let c=0;
+    for(const a of arts){
+      let ok=true;
+      if(tag) ok=(a.dataset.tags||'').split(' ').includes(tag);
+      if(ok&&t) ok=a.textContent.toLowerCase().includes(t);
+      a.classList.toggle('masque',!ok); if(ok)c++;
+    }
+    for(const s of document.querySelectorAll('section.partie')){
+      const reste=[...s.querySelectorAll('.entree')].some(a=>!a.classList.contains('masque'));
+      s.style.display=reste?'':'none';
+    }
+    n.textContent=c; vide.hidden=c>0;
+  }
+  q.addEventListener('input',appliquer);
+  f.addEventListener('change',appliquer);
+  document.getElementById('raz').addEventListener('click',()=>{q.value='';f.value='';appliquer();});
+  appliquer();
+})();
+</script>
+</body>
+</html>

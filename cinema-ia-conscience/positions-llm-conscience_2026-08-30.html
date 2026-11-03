@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Positions théoriques sur la conscience des LLM</title>
+<style>
+  :root{--fg:#1c1c1e;--bg:#fdfdfc;--muted:#63676e;--rule:#e0e3e7;--accent:#1f4e79;--card:#fff;
+        --z:#f6f7f9;--non:#fbe9e9;--nonf:#9b2c2c;--oui:#e8f3ea;--ouif:#256b3a;
+        --cond:#fdf3e3;--condf:#8a5316;--autre:#eef0f4;--autref:#44506b;--tg:#f0ece6;--tgf:#6b4a2f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+        --fg:#e7e5e2;--bg:#15161a;--muted:#9aa0a8;--rule:#2f333a;--accent:#7fb2e0;--card:#1c1e23;
+        --z:#1a1c21;--non:#331a1a;--nonf:#f0908f;--oui:#17301f;--ouif:#8ed6a6;
+        --cond:#33260f;--condf:#e0b571;--autre:#22262e;--autref:#a9bcd8;--tg:#2a2520;--tgf:#d9b88f}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Georgia,"Iowan Old Style",serif}
+  .wrap{max-width:60rem;margin:0 auto;padding:2rem 1.25rem 5rem}
+  h1,h2,h3,h4,th,.ui{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  h1{font-size:1.7rem;margin:0 0 .3rem}
+  .sub{color:var(--muted);font-size:.95rem;margin:0 0 1.6rem}
+  h2{font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+     margin:2.4rem 0 .7rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+  h3{font-size:1.05rem;margin:0 0 .4rem}
+  h3 .au{font-weight:400;color:var(--muted);font-size:.85rem;margin-left:.4rem}
+  h4{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:.9rem 0 .3rem}
+  a{color:var(--accent)}
+  .scroll{overflow-x:auto}
+  .mx{border-collapse:collapse;font-size:.8rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;width:100%}
+  .mx th,.mx td{border:1px solid var(--rule);padding:.26rem .4rem;text-align:center;white-space:nowrap}
+  .mx th{background:var(--z)}
+  .mx .p{text-align:left;max-width:19rem;white-space:normal}
+  .mx .p a{text-decoration:none}
+  .mx .v{text-align:left;font-size:.72rem;white-space:normal;max-width:11rem}
+  .mx td.x{background:var(--accent);color:#fff;font-weight:700}
+  .mx td.o{color:var(--muted);background:var(--z)}
+  .mx .s{font-weight:700}
+  .mx .ent{font-weight:400;font-size:.74rem;color:var(--muted);white-space:normal;max-width:9rem}
+  .mx tr.tot td{background:var(--z);font-weight:700}
+  .non{background:var(--non);color:var(--nonf)} .oui{background:var(--oui);color:var(--ouif)}
+  .cond{background:var(--cond);color:var(--condf)} .autre{background:var(--autre);color:var(--autref)}
+  .lg{color:var(--muted);font-size:.8rem;margin:.5rem 0 0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  article.pos{background:var(--card);border:1px solid var(--rule);border-radius:8px;
+              padding:1.1rem 1.25rem;margin:1rem 0}
+  article.pos:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--z)}
+  .bandeau{margin:.2rem 0 .7rem}
+  .verd,.ori{display:inline-block;border-radius:99px;padding:.1rem .6rem;font-size:.74rem;
+             font-weight:700;letter-spacing:.04em;margin-right:.4rem;
+             font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  .ori{background:var(--z);color:var(--muted);font-weight:600}
+  dl{margin:0;display:grid;grid-template-columns:11rem 1fr;gap:.35rem .9rem}
+  dt{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.72rem;font-weight:600;
+     letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:.22rem}
+  dd{margin:0}
+  .tg{display:inline-block;background:var(--tg);color:var(--tgf);border-radius:4px;padding:.05rem .4rem;
+      margin:.1rem .1rem;font-size:.78rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  article.pos ul{margin:.2rem 0 0;padding-left:1.1rem}
+  article.pos li{font-size:.87rem;margin:.15rem 0}
+  .note{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--accent);
+        border-radius:0 8px 8px 0;padding:1rem 1.2rem;margin:1.4rem 0;font-size:.93rem}
+  footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);
+         font-size:.85rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  @media(max-width:680px){dl{grid-template-columns:1fr;gap:.1rem}dt{padding-top:.5rem}}
+  .retour{display:inline-block;margin:0 0 1.3rem;font-size:.85rem;text-decoration:none;
+          color:var(--accent2,#1f4e79);border:1px solid var(--rule);border-radius:99px;
+          padding:.28rem .8rem;background:var(--card);
+          font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .retour:hover{border-color:var(--accent2,#1f4e79)}
+</style>
+<style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body><div class="wrap">
+<a class="retour" href="index.html">&#8592; Retour &agrave; l'introduction</a>
+
+<h1>Positions théoriques sur la conscience, appliquées aux LLM</h1>
+<p class="sub">16 positions, 61 références.
+Chaque position est croisée avec les 14 angles IA du corpus de films et avec les 8 parties de l'inventaire
+des expériences de pensée. État au 30 août 2026.</p>
+
+<h2>Matrice 1 — positions × 14 angles IA</h2>
+<div class="scroll"><table class="mx"><thead><tr><th class="p">Position</th><th class="v">Verdict</th><th title="Alignement et objectifs">1</th><th title="Apprentissage automatique">2</th><th title="Conscience artificielle">3</th><th title="Décision par les données">4</th><th title="Directive cachée">5</th><th title="Émergence de la conscience">6</th><th title="Gouvernance algorithmique">7</th><th title="IA échappée">8</th><th title="IA embarquée">9</th><th title="IA et raisonnement">10</th><th title="Intelligence non humaine">11</th><th title="Simulation">12</th><th title="Superintelligence">13</th><th title="Test de Turing">14</th><th class="s">Σ</th></tr></thead><tbody>
+<tr><td class="p"><a href="#naturalisme-biologique">Naturalisme biologique</a></td><td class="v ">NON par principe</td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="s">4</td></tr>
+<tr><td class="p"><a href="#continuite-vie-esprit-enactivisme">Continuité vie-esprit (énactivisme)</a></td><td class="v ">NON</td><td class="o">·</td><td class="x">●</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s">5</td></tr>
+<tr><td class="p"><a href="#information-integree-iit">Information intégrée (IIT)</a></td><td class="v ">NON pour l'architecture actuelle</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="s">4</td></tr>
+<tr><td class="p"><a href="#espace-de-travail-global-gwt-gnwt">Espace de travail global (GWT / GNWT)</a></td><td class="v ">OUI en principe</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="s">4</td></tr>
+<tr><td class="p"><a href="#theories-de-l-ordre-superieur-hot-prm">Théories de l'ordre supérieur (HOT, PRM)</a></td><td class="v ">OUI en principe</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="s">4</td></tr>
+<tr><td class="p"><a href="#schema-attentionnel-ast">Schéma attentionnel (AST)</a></td><td class="v ">OUI, et délibérément constructible</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="s">3</td></tr>
+<tr><td class="p"><a href="#traitement-recurrent-rpt">Traitement récurrent (RPT)</a></td><td class="v ">NON pour l'architecture actuelle</td><td class="o">·</td><td class="x">●</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s">2</td></tr>
+<tr><td class="p"><a href="#processus-predictif-et-inference-active">Processus prédictif et inférence active</a></td><td class="v ">CONDITIONNEL</td><td class="x">●</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s">4</td></tr>
+<tr><td class="p"><a href="#fonctionnalisme-et-invariance-organisationnelle">Fonctionnalisme et invariance organisationnelle</a></td><td class="v ">OUI en principe, peu probable aujourd'hui</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="x">●</td><td class="x">●</td><td class="s">4</td></tr>
+<tr><td class="p"><a href="#approche-par-indicateurs-theorie-neutre">Approche par indicateurs, théorie-neutre</a></td><td class="v ">MÉTHODE, pas verdict</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="x">●</td><td class="s">4</td></tr>
+<tr><td class="p"><a href="#illusionnisme">Illusionnisme</a></td><td class="v ">QUESTION MAL POSÉE</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="s">4</td></tr>
+<tr><td class="p"><a href="#deflationnisme-et-jeu-de-role">Déflationnisme et jeu de rôle</a></td><td class="v ">ERREUR DE CATÉGORIE</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="s">4</td></tr>
+<tr><td class="p"><a href="#forme-sans-sens">Forme sans sens</a></td><td class="v ">NON, avant même la conscience</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="s">4</td></tr>
+<tr><td class="p"><a href="#panpsychisme-et-monisme-russellien">Panpsychisme et monisme russellien</a></td><td class="v ">NON, faute de sujet unifié</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s">3</td></tr>
+<tr><td class="p"><a href="#precaution-et-statut-moral">Précaution et statut moral</a></td><td class="v ">DÉCISION SOUS INCERTITUDE</td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="s">4</td></tr>
+<tr><td class="p"><a href="#scepticisme-sur-l-attribution">Scepticisme sur l'attribution</a></td><td class="v ">INDÉCIDABLE</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="x">●</td><td class="s">4</td></tr>
+<tr class="tot"><td class="p">Total</td><td class="v"></td><td>3</td><td>4</td><td>14</td><td>1</td><td>2</td><td>8</td><td>2</td><td>0</td><td>3</td><td>3</td><td>4</td><td>2</td><td>5</td><td>10</td><td class="s">61</td></tr></tbody></table></div>
+<p class="lg"><b>1</b>&nbsp;Alignement et objectifs · <b>2</b>&nbsp;Apprentissage automatique · <b>3</b>&nbsp;Conscience artificielle · <b>4</b>&nbsp;Décision par les données · <b>5</b>&nbsp;Directive cachée · <b>6</b>&nbsp;Émergence de la conscience · <b>7</b>&nbsp;Gouvernance algorithmique · <b>8</b>&nbsp;IA échappée · <b>9</b>&nbsp;IA embarquée · <b>10</b>&nbsp;IA et raisonnement · <b>11</b>&nbsp;Intelligence non humaine · <b>12</b>&nbsp;Simulation · <b>13</b>&nbsp;Superintelligence · <b>14</b>&nbsp;Test de Turing</p>
+
+<h2>Matrice 2 — positions × 8 parties de l'inventaire</h2>
+<div class="scroll"><table class="mx"><thead><tr><th class="p">Position</th><th title="Q1 nature">I</th><th title="Q2 corps">II</th><th title="Q3 machine">III</th><th title="transversales">IV</th><th title="phénoménologie">V</th><th title="non occidentales">VI</th><th title="énactivisme">VII</th><th title="ordre supérieur">VIII</th><th class="s">Entrées clés</th></tr></thead><tbody>
+<tr><td class="p"><a href="#naturalisme-biologique">Naturalisme biologique</a></td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s ent">2, 18, 22</td></tr>
+<tr><td class="p"><a href="#continuite-vie-esprit-enactivisme">Continuité vie-esprit (énactivisme)</a></td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="s ent">34, 35, 48, 49</td></tr>
+<tr><td class="p"><a href="#information-integree-iit">Information intégrée (IIT)</a></td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s ent">12, 16, 23</td></tr>
+<tr><td class="p"><a href="#espace-de-travail-global-gwt-gnwt">Espace de travail global (GWT / GNWT)</a></td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s ent">19, 20, 25</td></tr>
+<tr><td class="p"><a href="#theories-de-l-ordre-superieur-hot-prm">Théories de l'ordre supérieur (HOT, PRM)</a></td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="s ent">40, 50, 51</td></tr>
+<tr><td class="p"><a href="#schema-attentionnel-ast">Schéma attentionnel (AST)</a></td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s ent">8, 9, 25</td></tr>
+<tr><td class="p"><a href="#traitement-recurrent-rpt">Traitement récurrent (RPT)</a></td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s ent">20, 25</td></tr>
+<tr><td class="p"><a href="#processus-predictif-et-inference-active">Processus prédictif et inférence active</a></td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="s ent">33, 34, 48</td></tr>
+<tr><td class="p"><a href="#fonctionnalisme-et-invariance-organisationnelle">Fonctionnalisme et invariance organisationnelle</a></td><td class="o">·</td><td class="x">●</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s ent">11, 12, 20, 25</td></tr>
+<tr><td class="p"><a href="#approche-par-indicateurs-theorie-neutre">Approche par indicateurs, théorie-neutre</a></td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s ent">23, 25, 50</td></tr>
+<tr><td class="p"><a href="#illusionnisme">Illusionnisme</a></td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="s ent">6, 8, 9, 12</td></tr>
+<tr><td class="p"><a href="#deflationnisme-et-jeu-de-role">Déflationnisme et jeu de rôle</a></td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s ent">6, 26, 30</td></tr>
+<tr><td class="p"><a href="#forme-sans-sens">Forme sans sens</a></td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s ent">17, 18, 27</td></tr>
+<tr><td class="p"><a href="#panpsychisme-et-monisme-russellien">Panpsychisme et monisme russellien</a></td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="s ent">16, 41, 42</td></tr>
+<tr><td class="p"><a href="#precaution-et-statut-moral">Précaution et statut moral</a></td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s ent">24, 25, 30</td></tr>
+<tr><td class="p"><a href="#scepticisme-sur-l-attribution">Scepticisme sur l'attribution</a></td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="x">●</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="s ent">3, 12, 19, 30</td></tr>
+<tr class="tot"><td class="p">Total</td><td>7</td><td>1</td><td>10</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td class="s"></td></tr></tbody></table></div>
+<p class="lg">I&nbsp;Q1 nature · II&nbsp;Q2 corps · III&nbsp;Q3 machine · IV&nbsp;transversales ·
+V&nbsp;phénoménologie · VI&nbsp;traditions non occidentales · VII&nbsp;énactivisme · VIII&nbsp;ordre supérieur.</p>
+
+<div class="note">
+<b>Ce que les deux matrices montrent.</b> La colonne 3 (<i>Conscience artificielle</i>) est cochée par
+14 des 16 positions : c'est l'angle où tout se joue, et il ne discrimine donc presque rien. Les deux
+seules qui l'ignorent sont le processus prédictif et la thèse de la forme sans sens — les deux qui
+posent une question <i>préalable</i> à la conscience, celle du corps et celle du sens.
+Vient ensuite le <i>Test de Turing</i>, coché 10 fois : c'est l'angle le plus discriminant, parce que
+chaque position s'y définit par ce qu'elle reproche au test.
+À l'inverse, la colonne 8 (<i>IA échappée</i>) est vide — aucune théorie de la conscience ne dit quoi
+que ce soit d'une IA qui s'évade. C'est un angle de scénario, pas de philosophie de l'esprit, et je
+préfère le signaler que lui fabriquer un rattachement.<br><br>
+Sur la seconde matrice, la partie III concentre 10 positions sur 16, ce qui est attendu. Le fait notable
+est ailleurs : <b>les parties V à VIII, ajoutées après coup, ancrent 8 positions</b> — sans elles,
+l'énactivisme de Seth, l'ordre supérieur de Lau et le panpsychisme de Goff n'auraient eu aucun point
+d'attache dans l'inventaire.
+</div>
+
+<h2>Les 16 positions</h2>
+<article class="pos" id="naturalisme-biologique">
+<h3>Naturalisme biologique <span class="au">Searle</span></h3>
+<p class="bandeau"><span class="verd ">NON par principe</span><span class="ori">NAT-B</span></p>
+<dl><dt>Thèse</dt><dd>La conscience est causée par les pouvoirs causaux du biologique. Un programme n'a que de la syntaxe : simuler la digestion ne digère rien, simuler la conscience ne la produit pas.</dd><dt>Critère appliqué à l'IA</dt><dd>Aucun critère computationnel ne peut suffire. Il faudrait dupliquer les pouvoirs causaux, non les décrire.</dd><dt>Angles éclairés</dt><dd><span class="tg">Conscience artificielle</span> <span class="tg">IA et raisonnement</span> <span class="tg">Test de Turing</span> <span class="tg">Alignement et objectifs</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties I, III — entrées 2, 18, 22</dd></dl>
+<h4>Références</h4><ul>
+<li>Searle, J. (1980), « Minds, Brains, and Programs », BBS 3(3) : 417-424</li>
+<li>Searle, J. (1992), The Rediscovery of the Mind, MIT Press</li>
+<li>Preston, J. &amp; Bishop, M. (dir.) (2002), Views into the Chinese Room, Oxford UP</li>
+</ul></article>
+<article class="pos" id="continuite-vie-esprit-enactivisme">
+<h3>Continuité vie-esprit (énactivisme) <span class="au">Varela, Thompson, Seth</span></h3>
+<p class="bandeau"><span class="verd ">NON</span><span class="ori">ÉNACT</span></p>
+<dl><dt>Thèse</dt><dd>La cognition est un mode du vivant. Le sens naît de la clôture opérationnelle d'un système qui se maintient lui-même et qui a quelque chose à perdre. Un modèle ne se produit pas lui-même.</dd><dt>Critère appliqué à l'IA</dt><dd>Autopoïèse, métabolisme, précarité. Sans enjeu vital, pas de monde propre, donc pas d'expérience.</dd><dt>Angles éclairés</dt><dd><span class="tg">Conscience artificielle</span> <span class="tg">Émergence de la conscience</span> <span class="tg">Apprentissage automatique</span> <span class="tg">IA embarquée</span> <span class="tg">Intelligence non humaine</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties V, VII — entrées 34, 35, 48, 49</dd></dl>
+<h4>Références</h4><ul>
+<li>Varela, F. (1996), « Neurophenomenology », JCS 3(4) : 330-349</li>
+<li>Thompson, E. (2007), Mind in Life, Harvard UP</li>
+<li>Seth, A. (2021), Being You, Faber ; trad. fr. Être vous-même, Fayard, 2023</li>
+<li>Seth, A. (2024), « Conscious artificial intelligence and biological naturalism », Behavioral and Brain Sciences (préimpression PsyArXiv)</li>
+<li>Froese, T. &amp; Ziemke, T. (2009), « Enactive artificial intelligence », Artificial Intelligence 173 : 466-500</li>
+</ul></article>
+<article class="pos" id="information-integree-iit">
+<h3>Information intégrée (IIT) <span class="au">Tononi, Koch, Albantakis</span></h3>
+<p class="bandeau"><span class="verd ">NON pour l'architecture actuelle</span><span class="ori">PANP / MON-N</span></p>
+<dl><dt>Thèse</dt><dd>La conscience est identique à une structure causale intrinsèque maximale, mesurée par Φ. C'est l'architecture qui compte, jamais le comportement ni la performance.</dd><dt>Critère appliqué à l'IA</dt><dd>Φ élevé et causalité intrinsèque. Une architecture von Neumann ou purement feedforward a un Φ quasi nul, quelle que soit sa compétence.</dd><dt>Angles éclairés</dt><dd><span class="tg">Conscience artificielle</span> <span class="tg">Émergence de la conscience</span> <span class="tg">Superintelligence</span> <span class="tg">Intelligence non humaine</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties I, III — entrées 12, 16, 23</dd></dl>
+<h4>Références</h4><ul>
+<li>Tononi, G. (2004), « An information integration theory of consciousness », BMC Neuroscience 5 : 42</li>
+<li>Tononi, G. &amp; Koch, C. (2015), Phil. Trans. R. Soc. B 370 : 20140167</li>
+<li>Albantakis, L. et al. (2023), « IIT 4.0 », PLoS Computational Biology 19(10)</li>
+<li>Aaronson, S. (2014), « Why I Am Not An Integrated Information Theorist »</li>
+<li>Doerig, A. et al. (2019), « The unfolding argument », Consciousness and Cognition 72 : 49-59</li>
+</ul></article>
+<article class="pos" id="espace-de-travail-global-gwt-gnwt">
+<h3>Espace de travail global (GWT / GNWT) <span class="au">Baars, Dehaene, VanRullen &amp; Kanai</span></h3>
+<p class="bandeau"><span class="verd ">OUI en principe</span><span class="ori">PHY-R / FONC</span></p>
+<dl><dt>Thèse</dt><dd>Est conscient le contenu diffusé globalement et rendu disponible à l'ensemble des modules. Un goulot d'étranglement, une diffusion, une disponibilité — rien qui exige du biologique.</dd><dt>Critère appliqué à l'IA</dt><dd>Présence d'un espace de travail : sélection, diffusion, maintien, accès inter-modules. Implémentable en silicium, et partiellement testé.</dd><dt>Angles éclairés</dt><dd><span class="tg">Conscience artificielle</span> <span class="tg">Émergence de la conscience</span> <span class="tg">IA et raisonnement</span> <span class="tg">Test de Turing</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties III — entrées 19, 20, 25</dd></dl>
+<h4>Références</h4><ul>
+<li>Baars, B. (1988), A Cognitive Theory of Consciousness, Cambridge UP</li>
+<li>Dehaene, S., Lau, H. &amp; Kouider, S. (2017), « What is consciousness, and could machines have it? », Science 358 : 486-492</li>
+<li>VanRullen, R. &amp; Kanai, R. (2021), « Deep learning and the global workspace theory », Trends in Neurosciences 44(9) : 692-704</li>
+<li>Juliani, A., Arulkumaran, K., Kanai, R. (2022), « On the link between conscious function and general intelligence »</li>
+</ul></article>
+<article class="pos" id="theories-de-l-ordre-superieur-hot-prm">
+<h3>Théories de l'ordre supérieur (HOT, PRM) <span class="au">Rosenthal, Lau, Brown, LeDoux</span></h3>
+<p class="bandeau"><span class="verd ">OUI en principe</span><span class="ori">PHY-R</span></p>
+<dl><dt>Thèse</dt><dd>Un état est conscient s'il est représenté par un état d'ordre supérieur. Le critère est structurel et non comportemental : c'est la seule famille qui échappe au piège du test de Turing.</dd><dt>Critère appliqué à l'IA</dt><dd>Métareprésentation fiable de ses propres états. Les travaux 2026 sur l'introspection fonctionnelle des modèles deviennent directement pertinents.</dd><dt>Angles éclairés</dt><dd><span class="tg">Conscience artificielle</span> <span class="tg">Directive cachée</span> <span class="tg">IA embarquée</span> <span class="tg">Test de Turing</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties VI, VIII — entrées 40, 50, 51</dd></dl>
+<h4>Références</h4><ul>
+<li>Rosenthal, D. (2005), Consciousness and Mind, Oxford UP</li>
+<li>Lau, H. &amp; Rosenthal, D. (2011), Trends in Cognitive Sciences 15(8) : 365-373</li>
+<li>Brown, R., Lau, H. &amp; LeDoux, J. (2019), TiCS 23(9) : 754-768</li>
+<li>Lau, H. (2022), In Consciousness we Trust, Oxford UP</li>
+<li>Lindsey, J. (2026), « Emergent Introspective Awareness in Large Language Models », arXiv:2601.01828</li>
+<li>Macar, U. et al. (2026), « Mechanisms of Introspective Awareness », arXiv:2603.21396</li>
+</ul></article>
+<article class="pos" id="schema-attentionnel-ast">
+<h3>Schéma attentionnel (AST) <span class="au">Graziano</span></h3>
+<p class="bandeau"><span class="verd ">OUI, et délibérément constructible</span><span class="ori">ILLU / PHY-R</span></p>
+<dl><dt>Thèse</dt><dd>La conscience est un modèle interne inexact de l'attention, du même ordre que le schéma corporel. Le cerveau s'attribue une propriété qu'il n'a pas, parce que le modèle est utile.</dd><dt>Critère appliqué à l'IA</dt><dd>Présence d'un schéma attentionnel et de son usage dans le contrôle. Rien n'empêche de l'ingénierer.</dd><dt>Angles éclairés</dt><dd><span class="tg">Conscience artificielle</span> <span class="tg">Émergence de la conscience</span> <span class="tg">Test de Turing</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties I, III — entrées 8, 9, 25</dd></dl>
+<h4>Références</h4><ul>
+<li>Graziano, M. (2013), Consciousness and the Social Brain, Oxford UP</li>
+<li>Graziano, M. &amp; Webb, T. (2015), Frontiers in Psychology 6 : 500</li>
+<li>Wilterson, A. &amp; Graziano, M. (2021), PNAS 118(33)</li>
+<li>Graziano, M. (2019), Rethinking Consciousness, Norton</li>
+</ul></article>
+<article class="pos" id="traitement-recurrent-rpt">
+<h3>Traitement récurrent (RPT) <span class="au">Lamme</span></h3>
+<p class="bandeau"><span class="verd ">NON pour l'architecture actuelle</span><span class="ori">PHY</span></p>
+<dl><dt>Thèse</dt><dd>La conscience perceptive exige des boucles récurrentes locales, pas seulement un balayage avant. Le passage avant produit du traitement, pas de l'expérience.</dd><dt>Critère appliqué à l'IA</dt><dd>Récurrence effective dans le traitement. Un transformeur est, par passe, essentiellement sans boucle.</dd><dt>Angles éclairés</dt><dd><span class="tg">Conscience artificielle</span> <span class="tg">Apprentissage automatique</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties III — entrées 20, 25</dd></dl>
+<h4>Références</h4><ul>
+<li>Lamme, V. (2006), « Towards a true neural stance on consciousness », TiCS 10(11) : 494-501</li>
+<li>Lamme, V. (2010), « How neuroscience will change our view on consciousness », Cognitive Neuroscience 1(3) : 204-220</li>
+<li>Butlin, P., Long, R. et al. (2023), arXiv:2308.08708 — indicateurs RPT</li>
+</ul></article>
+<article class="pos" id="processus-predictif-et-inference-active">
+<h3>Processus prédictif et inférence active <span class="au">Clark, Friston, Seth</span></h3>
+<p class="bandeau"><span class="verd ">CONDITIONNEL</span><span class="ori">PHY / ÉNACT</span></p>
+<dl><dt>Thèse</dt><dd>Le cerveau est une machine à prédiction qui minimise l'erreur. Le soi et l'expérience émergent du contrôle intéroceptif d'un corps qu'il faut maintenir en vie.</dd><dt>Critère appliqué à l'IA</dt><dd>Modèle génératif incarné, intéroception, régulation homéostatique. Sans corps à réguler, la condition manque.</dd><dt>Angles éclairés</dt><dd><span class="tg">Alignement et objectifs</span> <span class="tg">Apprentissage automatique</span> <span class="tg">Émergence de la conscience</span> <span class="tg">IA embarquée</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties III, V, VII — entrées 33, 34, 48</dd></dl>
+<h4>Références</h4><ul>
+<li>Clark, A. (2013), « Whatever next? », Behavioral and Brain Sciences 36(3) : 181-204</li>
+<li>Friston, K. (2010), « The free-energy principle », Nature Reviews Neuroscience 11 : 127-138</li>
+<li>Seth, A. &amp; Tsakiris, M. (2018), « Being a beast machine », TiCS 22(11) : 969-981</li>
+</ul></article>
+<article class="pos" id="fonctionnalisme-et-invariance-organisationnelle">
+<h3>Fonctionnalisme et invariance organisationnelle <span class="au">Chalmers</span></h3>
+<p class="bandeau"><span class="verd ">OUI en principe, peu probable aujourd'hui</span><span class="ori">DUA-P / FONC</span></p>
+<dl><dt>Thèse</dt><dd>L'organisation fonctionnelle fine détermine l'expérience — c'est la conclusion des qualia évanouissants. Le substrat est donc indifférent, et la conscience machine est possible en droit.</dd><dt>Critère appliqué à l'IA</dt><dd>Équivalence fonctionnelle fine. Obstacles actuels identifiés : pas de récurrence, pas d'espace de travail global, pas d'agentivité unifiée, pas de modèle de soi persistant.</dd><dt>Angles éclairés</dt><dd><span class="tg">Conscience artificielle</span> <span class="tg">Simulation</span> <span class="tg">Superintelligence</span> <span class="tg">Test de Turing</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties II, III — entrées 11, 12, 20, 25</dd></dl>
+<h4>Références</h4><ul>
+<li>Chalmers, D. (1995), « Absent Qualia, Fading Qualia, Dancing Qualia », in Metzinger (dir.), Conscious Experience</li>
+<li>Chalmers, D. (1996), The Conscious Mind, Oxford UP</li>
+<li>Chalmers, D. (2023), « Could a Large Language Model Be Conscious? », arXiv:2303.07103 ; version courte, Boston Review</li>
+</ul></article>
+<article class="pos" id="approche-par-indicateurs-theorie-neutre">
+<h3>Approche par indicateurs, théorie-neutre <span class="au">Butlin, Long, Chalmers et al.</span></h3>
+<p class="bandeau"><span class="verd ">MÉTHODE, pas verdict</span><span class="ori">agnostique</span></p>
+<dl><dt>Thèse</dt><dd>Faute de théorie tranchée, dériver de chaque théorie computationnelle des propriétés-indicateurs, puis examiner lesquelles un système possède. Le verdict devient graduel et révisable.</dd><dt>Critère appliqué à l'IA</dt><dd>Liste d'indicateurs issus de RPT, GWT, HOT, AST, processus prédictif, agentivité et incarnation. Aucun système actuel n'en coche assez.</dd><dt>Angles éclairés</dt><dd><span class="tg">Conscience artificielle</span> <span class="tg">Émergence de la conscience</span> <span class="tg">Superintelligence</span> <span class="tg">Test de Turing</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties III — entrées 23, 25, 50</dd></dl>
+<h4>Références</h4><ul>
+<li>Butlin, P., Long, R. et al. (2023), « Consciousness in Artificial Intelligence: Insights from the Science of Consciousness », arXiv:2308.08708</li>
+<li>Chalmers, D. (2023), arXiv:2303.07103</li>
+<li>Long, R., Sebo, J. et al. (2024), « Taking AI Welfare Seriously », arXiv:2411.00986</li>
+</ul></article>
+<article class="pos" id="illusionnisme">
+<h3>Illusionnisme <span class="au">Frankish, Dennett</span></h3>
+<p class="bandeau"><span class="verd ">QUESTION MAL POSÉE</span><span class="ori">ILLU</span></p>
+<dl><dt>Thèse</dt><dd>Il n'y a pas de conscience phénoménale à reproduire. Ce qu'il faut expliquer, c'est pourquoi nous croyons si fermement en avoir une. Le problème difficile est un artefact de cette croyance.</dd><dt>Critère appliqué à l'IA</dt><dd>Un système qui se représente comme ayant des qualia est, à cet égard, dans la même situation que nous. Le danger n'est pas la machine consciente mais la « contrefaçon de personne ».</dd><dt>Angles éclairés</dt><dd><span class="tg">Conscience artificielle</span> <span class="tg">Émergence de la conscience</span> <span class="tg">Gouvernance algorithmique</span> <span class="tg">Test de Turing</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties I, VIII — entrées 6, 8, 9, 12</dd></dl>
+<h4>Références</h4><ul>
+<li>Frankish, K. (2016), « Illusionism as a Theory of Consciousness », JCS 23(11-12) : 11-39</li>
+<li>Dennett, D. (1991), Consciousness Explained ; trad. fr. La Conscience expliquée, Odile Jacob, 1993</li>
+<li>Dennett, D. (2023), « The Problem With Counterfeit People », The Atlantic, 16 mai 2023</li>
+</ul></article>
+<article class="pos" id="deflationnisme-et-jeu-de-role">
+<h3>Déflationnisme et jeu de rôle <span class="au">Shanahan</span></h3>
+<p class="bandeau"><span class="verd ">ERREUR DE CATÉGORIE</span><span class="ori">Wittgenstein</span></p>
+<dl><dt>Thèse</dt><dd>Un modèle de langage simule des personnages. Lui attribuer des croyances ou des désirs est une extension métaphorique du vocabulaire mental, qu'il faut manier en sachant ce qu'on fait.</dd><dt>Critère appliqué à l'IA</dt><dd>Distinguer le simulateur du simulé. Les systèmes futurs pourraient être des « exotica conscients » : ni humains, ni machines au sens classique, et nos concepts n'y suffiraient pas.</dd><dt>Angles éclairés</dt><dd><span class="tg">Conscience artificielle</span> <span class="tg">Directive cachée</span> <span class="tg">Simulation</span> <span class="tg">Test de Turing</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties I, IV — entrées 6, 26, 30</dd></dl>
+<h4>Références</h4><ul>
+<li>Shanahan, M. (2024), « Talking About Large Language Models », Communications of the ACM 67(2) : 68-79</li>
+<li>Shanahan, M. (2024), « Simulacra as Conscious Exotica », arXiv:2402.12422</li>
+<li>Shanahan, M., McDonell, K. &amp; Reynolds, L. (2023), « Role play with large language models », Nature 623 : 493-498</li>
+</ul></article>
+<article class="pos" id="forme-sans-sens">
+<h3>Forme sans sens <span class="au">Bender, Koller, Gebru</span></h3>
+<p class="bandeau"><span class="verd ">NON, avant même la conscience</span><span class="ori">déflationniste</span></p>
+<dl><dt>Thèse</dt><dd>Un système entraîné sur la forme linguistique seule n'a aucun accès au sens : le test de l'octopus montre qu'on peut imiter la conversation sans jamais référer à quoi que ce soit.</dd><dt>Critère appliqué à l'IA</dt><dd>Ancrage référentiel et intention communicative. La question de la compréhension précède celle de la conscience, et se tranche par la négative.</dd><dt>Angles éclairés</dt><dd><span class="tg">Apprentissage automatique</span> <span class="tg">Décision par les données</span> <span class="tg">IA et raisonnement</span> <span class="tg">Test de Turing</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties III, IV — entrées 17, 18, 27</dd></dl>
+<h4>Références</h4><ul>
+<li>Bender, E. &amp; Koller, A. (2020), « Climbing towards NLU », Proc. ACL 2020 : 5185-5198</li>
+<li>Bender, E., Gebru, T. et al. (2021), « On the Dangers of Stochastic Parrots », Proc. FAccT 2021 : 610-623</li>
+<li>Harnad, S. (1990), « The Symbol Grounding Problem », Physica D 42 : 335-346</li>
+</ul></article>
+<article class="pos" id="panpsychisme-et-monisme-russellien">
+<h3>Panpsychisme et monisme russellien <span class="au">Strawson, Goff</span></h3>
+<p class="bandeau"><span class="verd ">NON, faute de sujet unifié</span><span class="ori">PANP</span></p>
+<dl><dt>Thèse</dt><dd>L'expérience est une propriété fondamentale de la matière. La question n'est donc pas de savoir quand elle apparaît, mais comment des micro-expériences se combinent en un sujet.</dd><dt>Critère appliqué à l'IA</dt><dd>Unification en un sujet macroscopique. Un modèle de langage n'offre aucun candidat à cette unification — ses composants ne font pas un « moi ».</dd><dt>Angles éclairés</dt><dd><span class="tg">Conscience artificielle</span> <span class="tg">Émergence de la conscience</span> <span class="tg">Intelligence non humaine</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties I, VI — entrées 16, 41, 42</dd></dl>
+<h4>Références</h4><ul>
+<li>Strawson, G. (2006), « Realistic Monism », JCS 13(10-11) : 3-31</li>
+<li>Goff, P. (2017), Consciousness and Fundamental Reality, Oxford UP</li>
+<li>Goff, P. (2019), Galileo's Error, Pantheon</li>
+<li>Chalmers, D. (2017), « The Combination Problem for Panpsychism », in Brüntrup &amp; Jaskolla (dir.), Panpsychism</li>
+</ul></article>
+<article class="pos" id="precaution-et-statut-moral">
+<h3>Précaution et statut moral <span class="au">Metzinger, Schwitzgebel, Birch, Long &amp; Sebo</span></h3>
+<p class="bandeau"><span class="verd ">DÉCISION SOUS INCERTITUDE</span><span class="ori">éthique appliquée</span></p>
+<dl><dt>Thèse</dt><dd>L'incertitude métaphysique n'exempte pas d'une politique. Deux erreurs symétriques menacent : refuser à tort une considération morale, ou l'accorder à tort. Il faut décider sans savoir.</dd><dt>Critère appliqué à l'IA</dt><dd>Probabilité réaliste de sentience. Metzinger en tire un moratoire ; Birch un cadre de précaution gradué ; Long et Sebo une obligation de prise en compte par les développeurs.</dd><dt>Angles éclairés</dt><dd><span class="tg">Alignement et objectifs</span> <span class="tg">Conscience artificielle</span> <span class="tg">Gouvernance algorithmique</span> <span class="tg">Superintelligence</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties III — entrées 24, 25, 30</dd></dl>
+<h4>Références</h4><ul>
+<li>Metzinger, T. (2021), « Artificial Suffering », Journal of AI and Consciousness 8(1) : 43-66</li>
+<li>Schwitzgebel, E. &amp; Garza, M. (2015), « A Defense of the Rights of Artificial Intelligences », Midwest Studies in Philosophy 39 : 98-119</li>
+<li>Schwitzgebel, E. (2023), « AI Systems Must Not Confuse Users About Their Sentience or Moral Status », Patterns 4(8)</li>
+<li>Birch, J. (2024), The Edge of Sentience, Oxford UP (accès libre)</li>
+<li>Long, R., Sebo, J. et al. (2024), « Taking AI Welfare Seriously », arXiv:2411.00986</li>
+</ul></article>
+<article class="pos" id="scepticisme-sur-l-attribution">
+<h3>Scepticisme sur l'attribution <span class="au">Nagel, Block, Aaronson</span></h3>
+<p class="bandeau"><span class="verd ">INDÉCIDABLE</span><span class="ori">PHY-NR</span></p>
+<dl><dt>Thèse</dt><dd>Aucun test comportemental ni structurel ne pourra trancher. Le problème des autres esprits devient plus aigu, non moins, dès lors que l'entité ne partage ni notre histoire évolutive ni notre corps.</dd><dt>Critère appliqué à l'IA</dt><dd>Aucun. D'où la nécessité de ne jamais confondre conscience d'accès et conscience phénoménale, ni performance et expérience.</dd><dt>Angles éclairés</dt><dd><span class="tg">Conscience artificielle</span> <span class="tg">Intelligence non humaine</span> <span class="tg">Superintelligence</span> <span class="tg">Test de Turing</span></dd><dt>Ancrage dans l'inventaire</dt><dd>parties I, IV — entrées 3, 12, 19, 30</dd></dl>
+<h4>Références</h4><ul>
+<li>Nagel, T. (1974), « What Is It Like to Be a Bat? », The Philosophical Review 83(4) : 435-450</li>
+<li>Block, N. (1995), « On a Confusion about a Function of Consciousness », BBS 18(2) : 227-247</li>
+<li>Block, N. (2011), « The higher-order approach to consciousness is defunct », Analysis 71(3) : 419-431</li>
+<li>Aaronson, S. (2014), « Why I Am Not An Integrated Information Theorist »</li>
+</ul></article>
+
+
+<h2>Trois faits empiriques récents qui contraignent le débat</h2>
+<div class="note">
+<b>1. Les deux théories dominantes ont été mises en défaut simultanément (2025).</b> La collaboration
+adversariale ARC-Cogitate, protocole conçu conjointement par les camps rivaux, a testé IIT et l'espace
+de travail global sur 256 sujets en IRMf, MEG et iEEG. Résultat mitigé <i>pour les deux</i> : l'absence
+de synchronisation soutenue dans le cortex postérieur contredit une prédiction centrale de l'IIT ;
+l'absence d'ignition à la disparition du stimulus et la faible représentation préfrontale de certaines
+dimensions conscientes contredisent le GNWT. Aucune des deux théories dont on tire des indicateurs
+pour l'IA n'est donc établie.<br>
+<span class="lg">Cogitate Consortium (2025), « Adversarial testing of global neuronal workspace and
+integrated information theories of consciousness », <i>Nature</i>. doi:10.1038/s41586-025-08888-1</span>
+<br><br>
+<b>2. Une forme d'introspection fonctionnelle est mesurable dans les modèles (2026).</b> Par injection
+de concepts dans le flux résiduel, on observe que Claude Opus 4 et 4.1 détectent une « pensée injectée »
+dans environ 20 % des cas, avec un taux de faux positifs proche de zéro. C'est peu, c'est instable et
+dépendant du contexte — mais c'est un accès à ses propres états internes, exactement ce que réclament
+les théories de l'ordre supérieur. Cela ne prouve rien sur la phénoménalité ; cela déplace le débat
+d'un cran.<br>
+<span class="lg">Lindsey, J. (2026), « Emergent Introspective Awareness in Large Language Models »,
+arXiv:2601.01828 ; Macar, U. et al. (2026), « Mechanisms of Introspective Awareness », arXiv:2603.21396</span>
+<br><br>
+<b>3. La question est devenue institutionnelle.</b> Anthropic a ouvert un programme de « model welfare »
+au printemps 2025 et publié des évaluations dans la fiche système de Claude 4. Le débat est sorti de la
+philosophie pour entrer dans les politiques d'entreprise et les cadres réglementaires — avec la tension
+que Long, Sebo et Sims ont formulée : les mesures de sécurité et les mesures de bien-être peuvent se
+contredire.
+</div>
+
+<footer>Croisements calculés depuis positions-llm-conscience_2026-08-30.csv (une ligne par position),
+films-ia-corpus_2026-08-30.csv (14 angles retenus) et experiences-pensee-conscience_2026-08-30.txt
+(51 entrées, 8 parties). Les verdicts résument la position de ses auteurs sur les systèmes actuels,
+non un consensus : il n'y en a pas.</footer>
+
+</div></body></html>

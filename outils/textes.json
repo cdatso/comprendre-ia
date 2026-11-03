@@ -56,7 +56,16 @@
     "_pourquoi": "Deux cas où un lien n'est PAS retiré mais renvoyé vers une page neuve de l'export. (a) Le fonds SEP : décision 6 d'AH (« la porte Fonds demeure ») + élicitation q.10 du 22/09. (b) La lecture critique Jansma : décision 4 d'AH, le .md entre CONVERTI en HTML — le lien pointe donc la page convertie.",
     "CAFE-PHILO-II/SEP/index.html": "fonds-sep.html",
     "CAFE-PHILO-II/SEP/recherche-ai-and-consciousness.html": "fonds-sep.html",
-    "CAFE-PHILO-I/cafephilo-lecture-jansma/LECTURE-CRITIQUE-JANSMA-v1.md": "concepts/cafephilo-lecture-jansma/lecture-critique-jansma.html"
+    "CAFE-PHILO-I/cafephilo-lecture-jansma/LECTURE-CRITIQUE-JANSMA-v1.md": "concepts/cafephilo-lecture-jansma/lecture-critique-jansma.html",
+    "_mini_site": "Ajout du 03/11/2026 (mini-site NDBI admis, 7 pages HTML). Le mini-site a été déplacé le 18/10/2026 de CAFE-PHILO-II\\NDBI conférence IA 1er décembre 2026\\ vers NDBI conférence IA 3 décembre 2026\\ ; ses liens relatifs n'ont pas suivi. Depuis mini-site\\, « ../../../index.html » se résout en « ../index.html » (le portail), « ../../SEP/x » en « SEP/x », « ../../IA-RAG…/site/x » en « IA-RAG…/site/x » : ces clés les renvoient vers leurs pages d'export.",
+    "../index.html": "index.html",
+    "SEP/index.html": "fonds-sep.html",
+    "SEP/recherche-ai-and-consciousness.html": "fonds-sep.html",
+    "IA-RAG Agents  Cognitive Science  Philosophy of Mind/site/index.html": "ia-rag-cognition-philosophie-esprit/index.html",
+    "IA-RAG Agents  Cognitive Science  Philosophy of Mind/site/oeuvres.html": "ia-rag-cognition-philosophie-esprit/oeuvres.html",
+    "IA-RAG Agents  Cognitive Science  Philosophy of Mind/site/debats.html": "ia-rag-cognition-philosophie-esprit/debats.html",
+    "IA-RAG Agents  Cognitive Science  Philosophy of Mind/site/bibliographie.html": "ia-rag-cognition-philosophie-esprit/bibliographie.html",
+    "IA-RAG Agents  Cognitive Science  Philosophy of Mind/site/philosophie-esprit.html": "ia-rag-cognition-philosophie-esprit/philosophie-esprit.html"
   },
 
   "fonds_sep": {

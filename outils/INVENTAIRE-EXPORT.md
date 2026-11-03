@@ -6,12 +6,12 @@
 
 | | |
 |---|---:|
-| Fichiers copies depuis la source | 140 |
+| Fichiers copies depuis la source | 147 |
 | Pages neuves ecrites par la session | 3 |
-| Liens internes reecrits | 1097 |
-| Liens renvoyes vers `fonds-sep.html` | 7 |
+| Liens internes reecrits | 1118 |
+| Liens renvoyes vers `fonds-sep.html` | 15 |
 | Attributs `href` RETIRES (texte conserve) | 39 |
-| Poids des fichiers copies | 6757712 octets |
+| Poids des fichiers copies | 7305286 octets |
 
 ## 2. Liens retires -- page, texte du lien, cible exclue
 
@@ -19,28 +19,19 @@
 
 | Page de l'export | Lien d'origine | Cible exclue |
 |---|---|---|
-| `index.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/index.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/index.html` |
 | `index.html` | `conference-sensibilisation-ia/html/index.html` | `conference-sensibilisation-ia/html/index.html` |
 | `index.html` | `conference-sensibilisation-ia/html/presentation.html` | `conference-sensibilisation-ia/html/presentation.html` |
 | `index.html` | `conference-sensibilisation-ia/quiz/index.html` | `conference-sensibilisation-ia/quiz/index.html` |
 | `index.html` | `conference-sensibilisation-ia/quiz/dispositif.html` | `conference-sensibilisation-ia/quiz/dispositif.html` |
-| `index.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/index.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/index.html` |
 | `index.html` | `conference-sensibilisation-ia/html/index.html` | `conference-sensibilisation-ia/html/index.html` |
 | `index.html` | `conference-sensibilisation-ia/html/presentation.html` | `conference-sensibilisation-ia/html/presentation.html` |
 | `index.html` | `conference-sensibilisation-ia/quiz/index.html` | `conference-sensibilisation-ia/quiz/index.html` |
 | `index.html` | `conference-sensibilisation-ia/quiz/dispositif.html` | `conference-sensibilisation-ia/quiz/dispositif.html` |
-| `index.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/films-ia-corpus_2026-08-30.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/films-ia-corpus_2026-08-30.html` |
-| `index.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/bibliographie_2026-08-30.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/bibliographie_2026-08-30.html` |
 | `index.html` | `../CDC/John R. Searle's book/SYNTHESE-MYSTERY-OF-CONSCIOUSNESS-2026-09-09.html` | `../CDC/John R. Searle's book/SYNTHESE-MYSTERY-OF-CONSCIOUSNESS-2026-09-09.html` |
 | `index.html` | `IA/NotebookLM/index.html` | `IA/NotebookLM/index.html` |
 | `index.html` | `conference-afrofuturisme/site/index.html` | `conference-afrofuturisme/site/index.html` |
-| `pieces-recurrentes.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/films-ia-corpus_2026-08-30.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/films-ia-corpus_2026-08-30.html` |
-| `pieces-recurrentes.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/bibliographie_2026-08-30.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/bibliographie_2026-08-30.html` |
-| `provenance-licences.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/index.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/index.html` |
 | `provenance-licences.html` | `conference-sensibilisation-ia/html/index.html` | `conference-sensibilisation-ia/html/index.html` |
 | `provenance-licences.html` | `conference-afrofuturisme/site/index.html` | `conference-afrofuturisme/site/index.html` |
-| `top-5-experiences-de-pensee.html` | `../CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/experiences-pensee-conscience_2026-08-30.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/experiences-pensee-conscience_2026-08-30.html` |
-| `top-5-experiences-de-pensee.html` | `../CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/positions-llm-conscience_2026-08-30.html` | `CAFE-PHILO-II/NDBI conférence IA 1er décembre 2026/mini-site/positions-llm-conscience_2026-08-30.html` |
 | `concepts/concept-01-tokens.html` | `demos-complementaires/demo-tokens.py` | `CAFE-PHILO-I/demos-complementaires/demo-tokens.py` |
 | `concepts/concept-01-tokens.html` | `demos-complementaires/resultat-tokens.txt` | `CAFE-PHILO-I/demos-complementaires/resultat-tokens.txt` |
 | `concepts/concept-02-vecteurs.html` | `cafephilo-demo-vecteurs/demo-vecteurs-pur.py` | `CAFE-PHILO-I/cafephilo-demo-vecteurs/demo-vecteurs-pur.py` |
@@ -58,6 +49,15 @@
 | `concepts/support-conference.html` | `cafephilo-slides/build.py` | `CAFE-PHILO-I/cafephilo-slides/build.py` |
 | `concepts/support-conference.html` | `cafephilo-slides/export_previews.py` | `CAFE-PHILO-I/cafephilo-slides/export_previews.py` |
 | `conference-reduiste-2025-01-10/index.html` | `PROPOSITION-CONVERSION-HTML-2026-09-03.md` | `IA/export de la conférence Reduiste du 10 janvier 2025/PROPOSITION-CONVERSION-HTML-2026-09-03.md` |
+| `cinema-ia-conscience/index.html` | `../temps-D/deroule-conference-2026-09-06.html` | `NDBI conférence IA 3 décembre 2026/temps-D/deroule-conference-2026-09-06.html` |
+| `cinema-ia-conscience/index.html` | `donnees/senscritique-films-ia_2026-08-30.csv` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/senscritique-films-ia_2026-08-30.csv` |
+| `cinema-ia-conscience/index.html` | `donnees/films-ia-complement_2026-08-30.csv` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/films-ia-complement_2026-08-30.csv` |
+| `cinema-ia-conscience/index.html` | `donnees/films-ia-corpus_2026-08-30.csv` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/films-ia-corpus_2026-08-30.csv` |
+| `cinema-ia-conscience/index.html` | `donnees/films-ia-corpus_2026-08-30.xlsx` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/films-ia-corpus_2026-08-30.xlsx` |
+| `cinema-ia-conscience/index.html` | `donnees/experiences-pensee-conscience_2026-08-30.txt` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/experiences-pensee-conscience_2026-08-30.txt` |
+| `cinema-ia-conscience/index.html` | `donnees/films-ia-x-conscience_2026-08-30.csv` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/films-ia-x-conscience_2026-08-30.csv` |
+| `cinema-ia-conscience/index.html` | `donnees/positions-llm-conscience_2026-08-30.csv` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/positions-llm-conscience_2026-08-30.csv` |
+| `cinema-ia-conscience/index.html` | `donnees/positions-x-films_2026-08-30.csv` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/positions-x-films_2026-08-30.csv` |
 
 ## 3. Pages neuves
 
@@ -69,10 +69,10 @@
 
 | Source (sous `CNF\`) | Export | Octets | SHA-256 |
 |---|---|---:|---|
-| `index.html` | `index.html` | 26485 | `7c4cd16873dfde761ad315f2c7c5a5bdfd31e4280947ab21f8d2a11840d0ccba` |
-| `pieces-recurrentes.html` | `pieces-recurrentes.html` | 18419 | `be52eead965490e4b1a27c5fb35fda5f3d2847927bf207dd80df721479be2f8d` |
-| `provenance-licences.html` | `provenance-licences.html` | 16673 | `eac1d597614729d437bfebbcc9e3a9ef97cfdb9ab19970a0e07f22155c0b65f8` |
-| `IA/top-5-experiences-de-pensee.html` | `top-5-experiences-de-pensee.html` | 49322 | `c7e014f387906e967d53887a15a6959f7bf998c6ca931e5ce91825e9c6c92c2d` |
+| `index.html` | `index.html` | 26681 | `7aa8c7b09e6e9e6e5716f3accd08f8f0fd83820acccb68760fb502631d29f0d3` |
+| `pieces-recurrentes.html` | `pieces-recurrentes.html` | 18537 | `910636c1dec2bfee2bc7df7253b7ceb4b8053223a323d3489bad801f58ef38ef` |
+| `provenance-licences.html` | `provenance-licences.html` | 16712 | `5e860bb53122d664589c6b8e9e095be676b2d0307852fe132450ea061e397d53` |
+| `IA/top-5-experiences-de-pensee.html` | `top-5-experiences-de-pensee.html` | 49465 | `31970047749345ff2e493f44dfbb4b13e470d0ef5cde0624614a1623bd8b4587` |
 | `CAFE-PHILO-I/concept-01-tokens.html` | `concepts/concept-01-tokens.html` | 14741 | `1f0cd6794d46515be155ba819aff755d3bc69a15f654f9d3d2feafcde90780d4` |
 | `CAFE-PHILO-I/concept-02-vecteurs.html` | `concepts/concept-02-vecteurs.html` | 18397 | `6b313758aebf43a19cfc0a1aed85e7a4a547570747a702dbf3f6a35f933f7c1d` |
 | `CAFE-PHILO-I/concept-03-neurone-poids.html` | `concepts/concept-03-neurone-poids.html` | 13710 | `00444174c2072a16259a01a9c6fce8bdebfdee0786031862511d7fcb1979fc32` |
@@ -209,4 +209,11 @@
 | `IA/Philosophy of AI/note-lecture-mitchell-ghosh-passi-2026-09-07.html` | `philosophy-of-ai/note-lecture-mitchell-ghosh-passi-2026-09-07.html` | 12844 | `6ab8cddec28b813762962bd544fe040d6ae797ddf6b38d83f2f6742e72deb7a7` |
 | `IA/Philosophy of AI/reading-note-mitchell-ghosh-passi-2026-09-07-EN.html` | `philosophy-of-ai/reading-note-mitchell-ghosh-passi-2026-09-07-EN.html` | 12095 | `789fec15822f4f9c0ed6ae14fc711cff7948c6dcc38ac8a306791ec5456a8115` |
 | `IA/Philosophy of AI/resume-entretien-vergauwen-2026-09-06.html` | `philosophy-of-ai/resume-entretien-vergauwen-2026-09-06.html` | 17235 | `d52b51f8a4790f54df81ff90f1a6480a08d5c50aaf248759ed3593afb04fd85d` |
+| `NDBI conférence IA 3 décembre 2026/mini-site/bibliographie_2026-08-30.html` | `cinema-ia-conscience/bibliographie_2026-08-30.html` | 56863 | `f765276e56cf79fcba7c3f529bcf04470f61cc470f84c95dc0dd9b9951a454bf` |
+| `NDBI conférence IA 3 décembre 2026/mini-site/experiences-pensee-conscience_2026-08-30.html` | `cinema-ia-conscience/experiences-pensee-conscience_2026-08-30.html` | 149401 | `581046e5e30fabc51d8cd73f625ce36d78347b03ff5193bde4b92fa27e52315e` |
+| `NDBI conférence IA 3 décembre 2026/mini-site/films-ia-corpus_2026-08-30.html` | `cinema-ia-conscience/films-ia-corpus_2026-08-30.html` | 176838 | `5641d84011d52b51533d2c2b578ef39fad8ffe558e89604bb895e3ad83bbb5eb` |
+| `NDBI conférence IA 3 décembre 2026/mini-site/films-ia-x-conscience_2026-08-30.html` | `cinema-ia-conscience/films-ia-x-conscience_2026-08-30.html` | 41230 | `6ec31c4d36ed0d304cbc11f9777fc7c3c6bbf96c367b20e360436edec99dbcc5` |
+| `NDBI conférence IA 3 décembre 2026/mini-site/index.html` | `cinema-ia-conscience/index.html` | 23796 | `f6c75b7bf61173718612d28ae04a4f8a7264098e8b06080bb5713c19daa91397` |
+| `NDBI conférence IA 3 décembre 2026/mini-site/positions-llm-conscience_2026-08-30.html` | `cinema-ia-conscience/positions-llm-conscience_2026-08-30.html` | 45383 | `3fb65d06635a404d31577ee031a3235bc6e2c0f7ab3da62083661a0f633b3e1f` |
+| `NDBI conférence IA 3 décembre 2026/mini-site/positions-x-films_2026-08-30.html` | `cinema-ia-conscience/positions-x-films_2026-08-30.html` | 53567 | `8f266b6f71ce710bec7ccc5bd461ce77319a51305cb86e9a32c457b208db7b24` |
 

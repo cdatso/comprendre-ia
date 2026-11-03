@@ -15,8 +15,9 @@
 #   - architecture-portail-cnf-2026-09-06.html (q.8 : cartographie l'atelier prive)
 #   - TINAD_diagonals.png, figure de tiers (q.5)
 #
-# N'ENTRENT PAS, et le rappeler est le but de ce fichier : le fonds SEP, NotebookLM, le
-# mini-site NDBI « Cinema, IA et conscience », la conference de sensibilisation et son quiz,
+# N'ENTRENT PAS, et le rappeler est le but de ce fichier : le fonds SEP, NotebookLM, les
+# donnees et les PDF du mini-site NDBI « Cinema, IA et conscience » (ses 7 pages HTML entrent
+# depuis le 03/11/2026, voir la fin du fichier), la conference de sensibilisation et son quiz,
 # l'afrofuturisme, les transcriptions (.srt), le livre de Searle (hors CNF\), et tout
 # .pdf .mp4 .m4a .pptx .docx .xlsx .py .txt .md non converti.
 #
@@ -163,3 +164,14 @@ IA/Philosophy of AI/fiche-trois-livres-philosophie-ia-2026-09-06.html  ->  philo
 IA/Philosophy of AI/note-lecture-mitchell-ghosh-passi-2026-09-07.html  ->  philosophy-of-ai/note-lecture-mitchell-ghosh-passi-2026-09-07.html
 IA/Philosophy of AI/reading-note-mitchell-ghosh-passi-2026-09-07-EN.html  ->  philosophy-of-ai/reading-note-mitchell-ghosh-passi-2026-09-07-EN.html
 IA/Philosophy of AI/resume-entretien-vergauwen-2026-09-06.html  ->  philosophy-of-ai/resume-entretien-vergauwen-2026-09-06.html
+
+# Mini-site NDBI « Cinema, IA et conscience » : 7 pages HTML, ajoutees le 03/11/2026 sur
+# demande d'AH (BKL-CNF-016 anticipe). N'entrent pas : donnees\ (CSV, XLSX, TXT, dont
+# SensCritique) et pdf\ (borne v1 : extension exclue).
+NDBI conférence IA 3 décembre 2026/mini-site/bibliographie_2026-08-30.html  ->  cinema-ia-conscience/bibliographie_2026-08-30.html
+NDBI conférence IA 3 décembre 2026/mini-site/experiences-pensee-conscience_2026-08-30.html  ->  cinema-ia-conscience/experiences-pensee-conscience_2026-08-30.html
+NDBI conférence IA 3 décembre 2026/mini-site/films-ia-corpus_2026-08-30.html  ->  cinema-ia-conscience/films-ia-corpus_2026-08-30.html
+NDBI conférence IA 3 décembre 2026/mini-site/films-ia-x-conscience_2026-08-30.html  ->  cinema-ia-conscience/films-ia-x-conscience_2026-08-30.html
+NDBI conférence IA 3 décembre 2026/mini-site/index.html  ->  cinema-ia-conscience/index.html
+NDBI conférence IA 3 décembre 2026/mini-site/positions-llm-conscience_2026-08-30.html  ->  cinema-ia-conscience/positions-llm-conscience_2026-08-30.html
+NDBI conférence IA 3 décembre 2026/mini-site/positions-x-films_2026-08-30.html  ->  cinema-ia-conscience/positions-x-films_2026-08-30.html

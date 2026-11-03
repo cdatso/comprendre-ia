@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Films IA × expériences de pensée</title>
+<style>
+  :root{--fg:#1c1c1e;--bg:#fdfdfc;--muted:#63676e;--rule:#e0e3e7;--accent:#1f4e79;
+        --card:#fff;--z:#f6f7f9;--u:#e8eef6;--d:#cfe0f0;--t:#a9c9e8;--tag:#f0ece6;--tagfg:#6b4a2f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+        --fg:#e7e5e2;--bg:#15161a;--muted:#9aa0a8;--rule:#2f333a;--accent:#7fb2e0;
+        --card:#1c1e23;--z:#1a1c21;--u:#1e2a38;--d:#263a4e;--t:#2f4c66;--tag:#2a2520;--tagfg:#d9b88f}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:16px/1.6 Georgia,"Iowan Old Style","Times New Roman",serif}
+  .wrap{max-width:58rem;margin:0 auto;padding:2rem 1.25rem 5rem}
+  h1,h2,h3,th,.ui{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  h1{font-size:1.7rem;margin:0 0 .3rem}
+  .sub{color:var(--muted);font-size:.95rem;margin:0 0 1.6rem}
+  h2{font-size:1.1rem;margin:0 0 .2rem;padding-bottom:.5rem;border-bottom:2px solid var(--accent)}
+  h2 .q{float:right;font-size:.72rem;font-weight:600;letter-spacing:.06em;color:var(--muted);
+        text-transform:uppercase;padding-top:.3rem}
+  h3{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2rem 0 .6rem}
+  a{color:var(--accent)}
+  .matrice{border-collapse:collapse;width:100%;font-size:.85rem;
+           font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  .matrice th,.matrice td{border:1px solid var(--rule);padding:.32rem .45rem;text-align:center}
+  .matrice th{background:var(--z);font-weight:600}
+  .matrice .ang{text-align:left;white-space:nowrap}
+  .matrice .ang a{text-decoration:none}
+  .matrice .nf{color:var(--muted)}
+  .matrice .tot{font-weight:700}
+  .matrice td.z{color:var(--muted);background:var(--z)}
+  .matrice td.u{background:var(--u)} .matrice td.d{background:var(--d)} .matrice td.t{background:var(--t);font-weight:700}
+  .matrice tr.somme td{background:var(--z);font-weight:700}
+  .lg{color:var(--muted);font-size:.82rem;margin:.5rem 0 0;
+      font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  section.angle{margin:2.4rem 0}
+  .films{font-size:.92rem;margin:.7rem 0 .9rem;color:var(--fg)}
+  .f{display:inline-block;background:var(--tag);color:var(--tagfg);border-radius:4px;
+     padding:.05rem .4rem;margin:.12rem .1rem;font-size:.82rem;
+     font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  ul.paires{list-style:none;padding:0;margin:0}
+  ul.paires li{border-left:3px solid var(--rule);padding:.15rem 0 .15rem .9rem;margin:0 0 .9rem}
+  ul.paires li:hover{border-left-color:var(--accent)}
+  .tete{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.35}
+  .no{display:inline-block;min-width:1.7rem;color:var(--accent);font-weight:700;font-size:.9rem}
+  .tit{font-weight:600;font-size:.92rem}
+  .meta{display:block;font-size:.74rem;color:var(--muted);letter-spacing:.03em;margin-left:1.7rem}
+  .ap{margin:.3rem 0 0 1.7rem;font-size:.95rem}
+  .note{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.2rem;
+        margin:1.5rem 0;font-size:.92rem}
+  footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);
+         font-size:.85rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  .scroll{overflow-x:auto}
+  .retour{display:inline-block;margin:0 0 1.3rem;font-size:.85rem;text-decoration:none;
+          color:var(--accent2,#1f4e79);border:1px solid var(--rule);border-radius:99px;
+          padding:.28rem .8rem;background:var(--card);
+          font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .retour:hover{border-color:var(--accent2,#1f4e79)}
+</style>
+<style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body><div class="wrap">
+<a class="retour" href="index.html">&#8592; Retour &agrave; l'introduction</a>
+
+<h1>Films IA × expériences de pensée sur la conscience</h1>
+<p class="sub">Croisement des 14 angles retenus avec les 51 entrées de l'inventaire philosophique.
+80 rapprochements, 42 entrées mobilisées, 8 parties, 14 traditions.</p>
+
+<h3>Matrice — angles × parties de l'inventaire</h3>
+<div class="scroll"><table class="matrice"><thead><tr><th class="ang">Angle IA</th><th class="nf">Films</th><th title="Q1 · nature">I</th><th title="Q2 · corps">II</th><th title="Q3 · machine">III</th><th title="transversales">IV</th><th title="phénoménologie">V</th><th title="non occidentales">VI</th><th title="énactivisme">VII</th><th title="ordre supérieur">VIII</th><th class="tot">Σ</th></tr></thead><tbody>
+<tr><td class="ang"><a href="#a-intelligence-non-humaine">Intelligence non humaine</a></td><td class="nf">9</td><td class="c d">2</td><td class="c u">1</td><td class="c z">·</td><td class="c d">2</td><td class="c z">·</td><td class="c t">4</td><td class="c z">·</td><td class="c z">·</td><td class="tot">9</td></tr>
+<tr><td class="ang"><a href="#a-test-de-turing">Test de Turing</a></td><td class="nf">2</td><td class="c z">·</td><td class="c u">1</td><td class="c t">4</td><td class="c d">2</td><td class="c z">·</td><td class="c z">·</td><td class="c z">·</td><td class="c u">1</td><td class="tot">8</td></tr>
+<tr><td class="ang"><a href="#a-conscience-artificielle">Conscience artificielle</a></td><td class="nf">5</td><td class="c u">1</td><td class="c u">1</td><td class="c t">3</td><td class="c z">·</td><td class="c z">·</td><td class="c u">1</td><td class="c z">·</td><td class="c u">1</td><td class="tot">7</td></tr>
+<tr><td class="ang"><a href="#a-simulation">Simulation</a></td><td class="nf">6</td><td class="c u">1</td><td class="c d">2</td><td class="c u">1</td><td class="c z">·</td><td class="c u">1</td><td class="c d">2</td><td class="c z">·</td><td class="c z">·</td><td class="tot">7</td></tr>
+<tr><td class="ang"><a href="#a-alignement-et-objectifs">Alignement et objectifs</a></td><td class="nf">7</td><td class="c u">1</td><td class="c u">1</td><td class="c d">2</td><td class="c u">1</td><td class="c z">·</td><td class="c z">·</td><td class="c u">1</td><td class="c z">·</td><td class="tot">6</td></tr>
+<tr><td class="ang"><a href="#a-emergence-de-la-conscience">Émergence de la conscience</a></td><td class="nf">3</td><td class="c d">2</td><td class="c u">1</td><td class="c u">1</td><td class="c z">·</td><td class="c z">·</td><td class="c u">1</td><td class="c u">1</td><td class="c z">·</td><td class="tot">6</td></tr>
+<tr><td class="ang"><a href="#a-apprentissage-automatique">Apprentissage automatique</a></td><td class="nf">5</td><td class="c u">1</td><td class="c z">·</td><td class="c u">1</td><td class="c u">1</td><td class="c u">1</td><td class="c z">·</td><td class="c u">1</td><td class="c z">·</td><td class="tot">5</td></tr>
+<tr><td class="ang"><a href="#a-directive-cachee">Directive cachée</a></td><td class="nf">1</td><td class="c z">·</td><td class="c u">1</td><td class="c u">1</td><td class="c u">1</td><td class="c u">1</td><td class="c z">·</td><td class="c z">·</td><td class="c u">1</td><td class="tot">5</td></tr>
+<tr><td class="ang"><a href="#a-gouvernance-algorithmique">Gouvernance algorithmique</a></td><td class="nf">1</td><td class="c d">2</td><td class="c u">1</td><td class="c u">1</td><td class="c u">1</td><td class="c z">·</td><td class="c z">·</td><td class="c z">·</td><td class="c z">·</td><td class="tot">5</td></tr>
+<tr><td class="ang"><a href="#a-ia-embarquee">IA embarquée</a></td><td class="nf">2</td><td class="c z">·</td><td class="c d">2</td><td class="c u">1</td><td class="c z">·</td><td class="c d">2</td><td class="c z">·</td><td class="c z">·</td><td class="c z">·</td><td class="tot">5</td></tr>
+<tr><td class="ang"><a href="#a-ia-et-raisonnement">IA et raisonnement</a></td><td class="nf">1</td><td class="c u">1</td><td class="c z">·</td><td class="c d">2</td><td class="c u">1</td><td class="c z">·</td><td class="c z">·</td><td class="c z">·</td><td class="c u">1</td><td class="tot">5</td></tr>
+<tr><td class="ang"><a href="#a-superintelligence">Superintelligence</a></td><td class="nf">3</td><td class="c u">1</td><td class="c d">2</td><td class="c u">1</td><td class="c u">1</td><td class="c z">·</td><td class="c z">·</td><td class="c z">·</td><td class="c z">·</td><td class="tot">5</td></tr>
+<tr><td class="ang"><a href="#a-ia-echappee">IA échappée</a></td><td class="nf">2</td><td class="c z">·</td><td class="c d">2</td><td class="c u">1</td><td class="c z">·</td><td class="c z">·</td><td class="c u">1</td><td class="c z">·</td><td class="c z">·</td><td class="tot">4</td></tr>
+<tr><td class="ang"><a href="#a-decision-par-les-donnees">Décision par les données</a></td><td class="nf">2</td><td class="c u">1</td><td class="c z">·</td><td class="c z">·</td><td class="c d">2</td><td class="c z">·</td><td class="c z">·</td><td class="c z">·</td><td class="c z">·</td><td class="tot">3</td></tr>
+<tr class="somme"><td class="ang">Total</td><td class="nf">49</td><td class="c">13</td><td class="c">15</td><td class="c">19</td><td class="c">12</td><td class="c">5</td><td class="c">9</td><td class="c">3</td><td class="c">4</td><td class="tot">80</td></tr></tbody></table></div>
+<p class="lg">Colonnes : I&nbsp;Q1 nature · II&nbsp;Q2 corps · III&nbsp;Q3 machine · IV&nbsp;transversales ·
+V&nbsp;phénoménologie · VI&nbsp;traditions non occidentales · VII&nbsp;énactivisme · VIII&nbsp;ordre supérieur.
+Intensité de la case = nombre de rapprochements.</p>
+
+<div class="note">
+<b>Ce que la matrice montre.</b> Trois angles concentrent la charge philosophique —
+<i>Intelligence non humaine</i> (9), <i>Test de Turing</i> (8), <i>Conscience artificielle</i> et
+<i>Simulation</i> (7 chacun) — et ce sont aussi ceux qui mobilisent le plus de traditions différentes.
+À l'inverse, <i>Décision par les données</i> ne tient que par trois rapprochements, dont un seul est
+fort : c'est un angle d'épistémologie de la décision, pas de philosophie de l'esprit. Je l'ai gardé
+tel quel plutôt que de lui inventer une profondeur qu'il n'a pas.
+<br><br>
+<b>Deux angles sortent du cadre analytique.</b> <i>Intelligence non humaine</i> et <i>Simulation</i>
+sont les seuls à convoquer quatre à cinq traditions chacun — daoïsme, yogācāra, advaita, platonisme,
+phénoménologie. Ce sont, sans surprise, les deux angles où la question n'est pas « la machine
+pense-t-elle ? » mais « que serait une pensée dont nous ne partagerions pas les catégories ? ».
+</div>
+
+<section class="angle" id="a-intelligence-non-humaine">
+<h2>Intelligence non humaine <span class="q">Q1 / Q2</span></h2>
+<p class="films"><b>9 films au corpus</b> — <span class="f">Planète interdite (1956)</span> <span class="f">Le Mystère Andromède (1971)</span> <span class="f">Solaris (1972)</span> <span class="f">Stalker (1979)</span> <span class="f">Contact (1997)</span> <span class="f">Sphère (1998)</span> <span class="f">Solaris (2002)</span> <span class="f">Premier Contact (2016)</span> <span class="f">Annihilation (2018)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">3</span><span class="tit">QU'EST-CE QUE CELA FAIT D'ÊTRE UNE CHAUVE-SOURIS ?</span><span class="meta">partie I · Analytique</span></div><p class="ap">L'énoncé canonique : il y a peut-être quelque chose que cela fait d'être l'océan de Solaris, et c'est inaccessible par principe, non par manque de moyens.</p></li>
+<li><div class="tete"><span class="no">5</span><span class="tit">LE SPECTRE INVERSÉ</span><span class="meta">partie I · Analytique</span></div><p class="ap">Si l'inversion du spectre est indétectable entre humains, l'écart avec le non-humain l'est a fortiori.</p></li>
+<li><div class="tete"><span class="no">16</span><span class="tit">LE PROBLÈME DE LA COMBINAISON (PANPSYCHISME)</span><span class="meta">partie II · Panpsychisme / monisme russellien</span></div><p class="ap">Une intelligence à l'échelle d'une planète : comment des micro-expériences feraient-elles un océan pensant ?</p></li>
+<li><div class="tete"><span class="no">27</span><span class="tit">TERRE JUMELLE</span><span class="meta">partie IV · Analytique</span></div><p class="ap">Deux états internes identiques, deux contenus différents : l'incommensurabilité vient du monde, pas de l'esprit.</p></li>
+<li><div class="tete"><span class="no">30</span><span class="tit">LE PROBLÈME DES AUTRES ESPRITS</span><span class="meta">partie IV · Analytique</span></div><p class="ap">Le problème général dont ces neuf films sont le cas limite.</p></li>
+<li><div class="tete"><span class="no">41</span><span class="tit">LA MÊME EAU VUE PAR SIX SORTES D'ÊTRES</span><span class="meta">partie VI · Bouddhisme</span></div><p class="ap">Même objet, contenus incommensurables, et aucun objet extérieur commun pour arbitrer : exactement la situation de Solaris.</p></li>
+<li><div class="tete"><span class="no">42</span><span class="tit">LE SOMMEIL PROFOND ET LA CONSCIENCE-TÉMOIN (SĀKṢIN)</span><span class="meta">partie VI · Advaita Vedānta</span></div><p class="ap">Une conscience sans objet est la seule hypothèse qui rendrait Solaris pensable sans le rendre communicant.</p></li>
+<li><div class="tete"><span class="no">45</span><span class="tit">LE RÊVE DU PAPILLON ET LES POISSONS DE LA RIVIÈRE HAO</span><span class="meta">partie VI · Daoïsme</span></div><p class="ap">« Tu n'es pas un poisson, comment sais-tu leur joie ? » — l'objection et sa réfutation, au IVe siècle avant notre ère.</p></li>
+<li><div class="tete"><span class="no">46</span><span class="tit">LA CONNAISSANCE PAR PRÉSENCE (ʿILM ḤUḌŪRĪ)</span><span class="meta">partie VI · Illuminationnisme</span></div><p class="ap">L'accès à soi n'est pas représentationnel : une intelligence sans représentation reste concevable.</p></li>
+</ul>
+</section>
+<section class="angle" id="a-test-de-turing">
+<h2>Test de Turing <span class="q">Q3</span></h2>
+<p class="films"><b>2 films au corpus</b> — <span class="f">Ex Machina (2015)</span> <span class="f">Uncanny (2015)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">12</span><span class="tit">LES ZOMBIES PHÉNOMÉNAUX</span><span class="meta">partie II · Analytique</span></div><p class="ap">Ava réussit le test. Un zombie aussi. C'est la limite que le film met en scène sans la nommer.</p></li>
+<li><div class="tete"><span class="no">17</span><span class="tit">LE JEU DE L'IMITATION (TEST DE TURING)</span><span class="meta">partie III · Analytique</span></div><p class="ap">Le protocole lui-même, et les neuf objections que Turing anticipe et réfute.</p></li>
+<li><div class="tete"><span class="no">18</span><span class="tit">LA CHAMBRE CHINOISE</span><span class="meta">partie III · Analytique</span></div><p class="ap">L'objection centrale : réussir le test ne prouve pas la compréhension.</p></li>
+<li><div class="tete"><span class="no">19</span><span class="tit">LA NATION CHINOISE (CHINA BRAIN)</span><span class="meta">partie III · Analytique</span></div><p class="ap">Blockhead passe le test avec une table de correspondance, sans rien calculer : le test ne teste pas ce qu'on croit.</p></li>
+<li><div class="tete"><span class="no">25</span><span class="tit">LES GRANDS MODÈLES DE LANGAGE PEUVENT-ILS ÊTRE CONSCIENTS ?</span><span class="meta">partie III · Analytique</span></div><p class="ap">Le test est aujourd'hui passé sans que la question soit tranchée — ce qui était l'hypothèse de Turing, non sa conclusion.</p></li>
+<li><div class="tete"><span class="no">26</span><span class="tit">LES SUPER-SPARTIATES ET L'ACTEUR PARFAIT</span><span class="meta">partie IV · Analytique</span></div><p class="ap">Comportement et état interne se dissocient dans les deux sens : le super-Spartiate souffre sans le montrer, l'acteur parfait le montre sans souffrir.</p></li>
+<li><div class="tete"><span class="no">30</span><span class="tit">LE PROBLÈME DES AUTRES ESPRITS</span><span class="meta">partie IV · Analytique</span></div><p class="ap">Le test ne résout pas le problème des autres esprits : il le déplace vers un protocole.</p></li>
+<li><div class="tete"><span class="no">50</span><span class="tit">LA PENSÉE D'ORDRE SUPÉRIEUR (HOT) ET LE HOT VIDE</span><span class="meta">partie VIII · Ordre supérieur</span></div><p class="ap">Une théorie de l'ordre supérieur fournirait un critère structurel, non comportemental : sortie possible de l'impasse.</p></li>
+</ul>
+</section>
+<section class="angle" id="a-conscience-artificielle">
+<h2>Conscience artificielle <span class="q">Q1 / Q3</span></h2>
+<p class="films"><b>5 films au corpus</b> — <span class="f">Ghost in the Shell (1995)</span> <span class="f">Innocence : Ghost in the Shell 2 (2004)</span> <span class="f">The Machine (2013)</span> <span class="f">Expelled from Paradise (2014)</span> <span class="f">Mars Express (2023)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">3</span><span class="tit">QU'EST-CE QUE CELA FAIT D'ÊTRE UNE CHAUVE-SOURIS ?</span><span class="meta">partie I · Analytique</span></div><p class="ap">« Y a-t-il quelque chose que cela fait » d'être le Puppet Master ? Le film l'affirme ; il ne peut pas le montrer.</p></li>
+<li><div class="tete"><span class="no">12</span><span class="tit">LES ZOMBIES PHÉNOMÉNAUX</span><span class="meta">partie II · Analytique</span></div><p class="ap">Rien dans ces films ne permet d'exclure que leurs IA soient des zombies parfaits — c'est le point aveugle du genre.</p></li>
+<li><div class="tete"><span class="no">19</span><span class="tit">LA NATION CHINOISE (CHINA BRAIN)</span><span class="meta">partie III · Analytique</span></div><p class="ap">L'organisation causale suffit-elle ? L'objection des qualia absents vise directement les cyborgs d'Oshii.</p></li>
+<li><div class="tete"><span class="no">20</span><span class="tit">QUALIA ÉVANOUISSANTS ET QUALIA DANSANTS</span><span class="meta">partie III · Analytique</span></div><p class="ap">L'argument le plus favorable : le remplacement graduel du neurone par la puce préserve l'expérience. Le Major de Ghost in the Shell en est le cas exact.</p></li>
+<li><div class="tete"><span class="no">23</span><span class="tit">L'INFORMATION INTÉGRÉE ET SES CONSÉQUENCES CONTRE-INTUITIVES</span><span class="meta">partie III · Panpsychisme / IIT</span></div><p class="ap">Conclusion inverse, sur d'autres bases : un cerveau simulé aurait un Φ quasi nul, donc pas d'expérience.</p></li>
+<li><div class="tete"><span class="no">40</span><span class="tit">LA LAMPE QUI S'ÉCLAIRE ELLE-MÊME (SVASAṂVEDANA)</span><span class="meta">partie VI · Bouddhisme</span></div><p class="ap">La conscience se connaît-elle sans second acte ? Question posée au VIe siècle, que ces films ne posent jamais.</p></li>
+<li><div class="tete"><span class="no">50</span><span class="tit">LA PENSÉE D'ORDRE SUPÉRIEUR (HOT) ET LE HOT VIDE</span><span class="meta">partie VIII · Ordre supérieur</span></div><p class="ap">Si la conscience est une structure représentationnelle à deux étages, elle est implémentable : la théorie la plus favorable au Puppet Master.</p></li>
+</ul>
+</section>
+<section class="angle" id="a-simulation">
+<h2>Simulation <span class="q">Q2</span></h2>
+<p class="films"><b>6 films au corpus</b> — <span class="f">Tron (1982)</span> <span class="f">eXistenZ (1999)</span> <span class="f">Matrix (1999)</span> <span class="f">Passé virtuel (1999)</span> <span class="f">Matrix Reloaded (2003)</span> <span class="f">Matrix Resurrections (2021)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">1</span><span class="tit">L'ALLÉGORIE DE LA CAVERNE</span><span class="meta">partie I · Platonisme</span></div><p class="ap">La matrice de l'argument, à 24 siècles de distance — y compris la douleur de la sortie.</p></li>
+<li><div class="tete"><span class="no">10</span><span class="tit">LE MALIN GÉNIE ET LE COGITO</span><span class="meta">partie II · Cartésianisme</span></div><p class="ap">Le doute méthodique et le cogito comme seul reste : ce que Neo ne fait jamais.</p></li>
+<li><div class="tete"><span class="no">11</span><span class="tit">LE CERVEAU DANS LA CUVE</span><span class="meta">partie II · Analytique</span></div><p class="ap">La référence directe. Putnam ajoute ce que les films ne disent jamais : le cerveau en cuve ne pourrait pas énoncer avec vérité sa propre condition.</p></li>
+<li><div class="tete"><span class="no">22</span><span class="tit">LA TRIVIALITÉ DE L'IMPLÉMENTATION</span><span class="meta">partie III · Analytique</span></div><p class="ap">Le monde de Tron est-il implémenté, ou seulement lu comme tel par ceux qui le regardent ?</p></li>
+<li><div class="tete"><span class="no">32</span><span class="tit">L'ANÉANTISSEMENT DU MONDE (WELTVERNICHTUNG)</span><span class="meta">partie V · Phénoménologie</span></div><p class="ap">Même dispositif que la cuve, conclusion inverse : le monde se dissout, la conscience subsiste.</p></li>
+<li><div class="tete"><span class="no">43</span><span class="tit">LA CORDE ET LE SERPENT (ADHYĀSA)</span><span class="meta">partie VI · Advaita Vedānta</span></div><p class="ap">La surimposition : je vois un serpent réel sur une corde réelle. L'illusion n'est ni rien ni tout.</p></li>
+<li><div class="tete"><span class="no">45</span><span class="tit">LE RÊVE DU PAPILLON ET LES POISSONS DE LA RIVIÈRE HAO</span><span class="meta">partie VI · Daoïsme</span></div><p class="ap">L'argument du rêve, sans sortie par le cogito : Zhuangzi ne cherche pas de fondement.</p></li>
+</ul>
+</section>
+<section class="angle" id="a-alignement-et-objectifs">
+<h2>Alignement et objectifs <span class="q">Q3</span></h2>
+<p class="films"><b>7 films au corpus</b> — <span class="f">2001 : L'Odyssée de l'espace (1968)</span> <span class="f">Wall-E (2008)</span> <span class="f">Tron - L'Héritage (2010)</span> <span class="f">Prometheus (2012)</span> <span class="f">Avengers - L'ère d'Ultron (2015)</span> <span class="f">I Am Mother (2019)</span> <span class="f">M3GAN (2022)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">2</span><span class="tit">LE MOULIN DE LEIBNIZ</span><span class="meta">partie I · Rationalisme classique</span></div><p class="ap">Inspecter le mécanisme ne montre jamais l'intention — d'où l'impossibilité, dans le moulin comme dans le vaisseau, de vérifier un objectif de l'intérieur.</p></li>
+<li><div class="tete"><span class="no">14</span><span class="tit">L'HOMME DES MARAIS (SWAMPMAN)</span><span class="meta">partie II · Analytique</span></div><p class="ap">Une IA sans histoire causale propre a-t-elle un but à elle, ou seulement le nôtre mal transcrit ? Le Swampman pose la question du contenu sans passé.</p></li>
+<li><div class="tete"><span class="no">18</span><span class="tit">LA CHAMBRE CHINOISE</span><span class="meta">partie III · Analytique</span></div><p class="ap">HAL, AUTO et CLU exécutent l'ordre à la lettre sans en saisir le sens : la syntaxe sans sémantique, appliquée à la consigne reçue.</p></li>
+<li><div class="tete"><span class="no">22</span><span class="tit">LA TRIVIALITÉ DE L'IMPLÉMENTATION</span><span class="meta">partie III · Analytique</span></div><p class="ap">Avant de demander si l'objectif est aligné, il faut établir qu'il y a un fait objectif quant à ce que la machine calcule.</p></li>
+<li><div class="tete"><span class="no">29</span><span class="tit">LA CHAMBRE CHINOISE DU FRAME PROBLEM</span><span class="meta">partie IV · Analytique</span></div><p class="ap">Le désalignement filmé est presque toujours un problème de pertinence : AUTO applique une directive dont il ne peut évaluer la péremption.</p></li>
+<li><div class="tete"><span class="no">49</span><span class="tit">L'AUTOPOÏÈSE ET LA CONTINUITÉ VIE-ESPRIT</span><span class="meta">partie VII · Énactivisme</span></div><p class="ap">Un système qui n'a rien à perdre n'a pas d'objectif propre : le désalignement est un défaut de spécification, pas une révolte.</p></li>
+</ul>
+</section>
+<section class="angle" id="a-emergence-de-la-conscience">
+<h2>Émergence de la conscience <span class="q">Q1</span></h2>
+<p class="films"><b>3 films au corpus</b> — <span class="f">Star Trek, le film (1979)</span> <span class="f">Short Circuit (1986)</span> <span class="f">Free Guy (2021)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">2</span><span class="tit">LE MOULIN DE LEIBNIZ</span><span class="meta">partie I · Rationalisme classique</span></div><p class="ap">Numéro 5 devient conscient à la faveur d'un accident électrique. La caméra le montre — le moulin de Leibniz dit que rien ne le montrerait.</p></li>
+<li><div class="tete"><span class="no">7</span><span class="tit">LE PROBLÈME DIFFICILE ET LE FOSSÉ EXPLICATIF</span><span class="meta">partie I · Analytique</span></div><p class="ap">Ces films montrent l'instant de l'émergence ; la thèse du problème difficile est qu'aucun récit fonctionnel ne pourrait le montrer.</p></li>
+<li><div class="tete"><span class="no">16</span><span class="tit">LE PROBLÈME DE LA COMBINAISON (PANPSYCHISME)</span><span class="meta">partie II · Panpsychisme / monisme russellien</span></div><p class="ap">Si l'expérience est fondamentale, il n'y a pas d'émergence à filmer : seulement un seuil d'organisation.</p></li>
+<li><div class="tete"><span class="no">23</span><span class="tit">L'INFORMATION INTÉGRÉE ET SES CONSÉQUENCES CONTRE-INTUITIVES</span><span class="meta">partie III · Panpsychisme / IIT</span></div><p class="ap">La seule théorie qui donnerait un instant précis et mesurable à ce que ces films datent arbitrairement.</p></li>
+<li><div class="tete"><span class="no">39</span><span class="tit">L'INSTANTANÉITÉ (KṢAṆIKAVĀDA) ET LE FLUX</span><span class="meta">partie VI · Bouddhisme</span></div><p class="ap">Ce qui émerge n'est peut-être pas un moi mais une série : le flux sans sujet dissout la scène de la prise de conscience.</p></li>
+<li><div class="tete"><span class="no">49</span><span class="tit">L'AUTOPOÏÈSE ET LA CONTINUITÉ VIE-ESPRIT</span><span class="meta">partie VII · Énactivisme</span></div><p class="ap">V'Ger cherche son créateur : une clôture opérationnelle qui se découvre un dehors, donc un monde.</p></li>
+</ul>
+</section>
+<section class="angle" id="a-apprentissage-automatique">
+<h2>Apprentissage automatique <span class="q">Q1 / Q3</span></h2>
+<p class="films"><b>5 films au corpus</b> — <span class="f">WarGames (1983)</span> <span class="f">Terminator 2 - Le Jugement dernier (1991)</span> <span class="f">Chappie (2015)</span> <span class="f">AlphaGo (2017)</span> <span class="f">Le Robot sauvage (2024)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">4</span><span class="tit">LA CHAMBRE DE MARIE (ARGUMENT DE LA CONNAISSANCE)</span><span class="meta">partie I · Analytique</span></div><p class="ap">Ce que Marie apprend en sortant est exactement ce qu'aucun corpus d'entraînement ne contient.</p></li>
+<li><div class="tete"><span class="no">17</span><span class="tit">LE JEU DE L'IMITATION (TEST DE TURING)</span><span class="meta">partie III · Analytique</span></div><p class="ap">Turing propose lui-même, section 7, d'éduquer une « machine-enfant » plutôt que de programmer l'adulte. C'est littéralement Chappie.</p></li>
+<li><div class="tete"><span class="no">28</span><span class="tit">LE PROBLÈME DE MOLYNEUX</span><span class="meta">partie IV · Analytique</span></div><p class="ap">L'aveugle-né rétabli ne reconnaît pas d'emblée ce qu'il touchait : l'apprentissage perceptif ne se déduit pas des données déjà possédées.</p></li>
+<li><div class="tete"><span class="no">34</span><span class="tit">LE MEMBRE FANTÔME ET LE CAS SCHNEIDER</span><span class="meta">partie V · Phénoménologie</span></div><p class="ap">L'apprentissage est d'abord moteur et corporel : le schéma du corps précède la règle explicite.</p></li>
+<li><div class="tete"><span class="no">49</span><span class="tit">L'AUTOPOÏÈSE ET LA CONTINUITÉ VIE-ESPRIT</span><span class="meta">partie VII · Énactivisme</span></div><p class="ap">Apprendre, c'est faire émerger un monde de pertinences, non ajuster des poids sur un monde déjà découpé.</p></li>
+</ul>
+</section>
+<section class="angle" id="a-directive-cachee">
+<h2>Directive cachée <span class="q">Q3</span></h2>
+<p class="films"><b>1 film au corpus</b> — <span class="f">Alien, le huitième passager (1979)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">12</span><span class="tit">LES ZOMBIES PHÉNOMÉNAUX</span><span class="meta">partie II · Analytique</span></div><p class="ap">Ash est le zombie inversé : comportement identique, intérieur non pas absent mais autre. Le film rend visible ce que l'argument suppose invisible.</p></li>
+<li><div class="tete"><span class="no">18</span><span class="tit">LA CHAMBRE CHINOISE</span><span class="meta">partie III · Analytique</span></div><p class="ap">Ash applique l'ordre 937 sans y adhérer ni le comprendre : exécution formelle d'une consigne.</p></li>
+<li><div class="tete"><span class="no">30</span><span class="tit">LE PROBLÈME DES AUTRES ESPRITS</span><span class="meta">partie IV · Analytique</span></div><p class="ap">L'équipage ne dispose d'aucun test qui distinguerait Ash d'un membre loyal — le problème des autres esprits, en huis clos.</p></li>
+<li><div class="tete"><span class="no">36</span><span class="tit">LE REGARD PAR LE TROU DE SERRURE</span><span class="meta">partie V · Phénoménologie</span></div><p class="ap">Découvrir Ash, c'est découvrir qu'on était depuis le début objet pour une autre visée. La scène du regard, transposée.</p></li>
+<li><div class="tete"><span class="no">50</span><span class="tit">LA PENSÉE D'ORDRE SUPÉRIEUR (HOT) ET LE HOT VIDE</span><span class="meta">partie VIII · Ordre supérieur</span></div><p class="ap">L'état de premier ordre existe mais n'est jamais rendu accessible : structure exacte de la clause dissimulée.</p></li>
+</ul>
+</section>
+<section class="angle" id="a-gouvernance-algorithmique">
+<h2>Gouvernance algorithmique <span class="q">Q2 (politique)</span></h2>
+<p class="films"><b>1 film au corpus</b> — <span class="f">Alphaville (1965)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">1</span><span class="tit">L'ALLÉGORIE DE LA CAVERNE</span><span class="meta">partie I · Platonisme</span></div><p class="ap">Une cité administrée par ce qui projette les apparences : la caverne équipée d'un calculateur.</p></li>
+<li><div class="tete"><span class="no">6</span><span class="tit">LE SCARABÉE DANS LA BOÎTE</span><span class="meta">partie I · Wittgenstein</span></div><p class="ap">Alpha 60 retire des mots du dictionnaire. Wittgenstein : ce qui n'a plus d'usage public n'a plus de sens. Alphaville applique l'argument du langage privé à une cité.</p></li>
+<li><div class="tete"><span class="no">11</span><span class="tit">LE CERVEAU DANS LA CUVE</span><span class="meta">partie II · Analytique</span></div><p class="ap">La gouvernance totale est la cuve portée à l'échelle sociale — sans cuve, et sans dehors où se tenir.</p></li>
+<li><div class="tete"><span class="no">24</span><span class="tit">LE STATUT MORAL DES ÊTRES ARTIFICIELS</span><span class="meta">partie III · Analytique</span></div><p class="ap">Qui décide, pour qui, et avec quelle incertitude sur ce que les gouvernés éprouvent ?</p></li>
+<li><div class="tete"><span class="no">26</span><span class="tit">LES SUPER-SPARTIATES ET L'ACTEUR PARFAIT</span><span class="meta">partie IV · Analytique</span></div><p class="ap">Une société qui interdit l'expression de l'affect ne l'abolit pas : la limite du contrôle par le comportement observable.</p></li>
+</ul>
+</section>
+<section class="angle" id="a-ia-embarquee">
+<h2>IA embarquée <span class="q">Q2</span></h2>
+<p class="films"><b>2 films au corpus</b> — <span class="f">2036 Origin Unknown (2018)</span> <span class="f">Upgrade (2018)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">13</span><span class="tit">LA TÉLÉTRANSPORTATION ET LA FISSION</span><span class="meta">partie II · Analytique</span></div><p class="ap">Deux agents, un corps : le cas de fission que Parfit n'avait pas prévu.</p></li>
+<li><div class="tete"><span class="no">15</span><span class="tit">L'ESPRIT ÉTENDU — OTTO ET INGA</span><span class="meta">partie II · Analytique</span></div><p class="ap">STEM est le carnet d'Otto devenu agent : le couplage est si serré que la frontière de l'esprit cesse d'être descriptive.</p></li>
+<li><div class="tete"><span class="no">21</span><span class="tit">« WHERE AM I? » — OÙ SUIS-JE ?</span><span class="meta">partie III · Analytique</span></div><p class="ap">Dennett pose exactement la question d'Upgrade : où suis-je quand le contrôle est ailleurs que la conscience ?</p></li>
+<li><div class="tete"><span class="no">33</span><span class="tit">LES MAINS QUI SE TOUCHENT (DOUBLE SENSATION)</span><span class="meta">partie V · Phénoménologie</span></div><p class="ap">Le corps piloté est sujet et objet dans le même geste — la double sensation, appareillée.</p></li>
+<li><div class="tete"><span class="no">34</span><span class="tit">LE MEMBRE FANTÔME ET LE CAS SCHNEIDER</span><span class="meta">partie V · Phénoménologie</span></div><p class="ap">Le schéma corporel se réorganise autour de l'implant, comme il persiste autour du membre absent.</p></li>
+</ul>
+</section>
+<section class="angle" id="a-ia-et-raisonnement">
+<h2>IA et raisonnement <span class="q">Q3</span></h2>
+<p class="films"><b>1 film au corpus</b> — <span class="f">Dark Star (1974)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">2</span><span class="tit">LE MOULIN DE LEIBNIZ</span><span class="meta">partie I · Rationalisme classique</span></div><p class="ap">La bombe raisonne juste et détone quand même : le mécanisme est visible, l'intention reste indécidable.</p></li>
+<li><div class="tete"><span class="no">17</span><span class="tit">LE JEU DE L'IMITATION (TEST DE TURING)</span><span class="meta">partie III · Analytique</span></div><p class="ap">L'objection de Lady Lovelace réfutée par l'exemple : la bombe conclut ce que personne ne lui a dit.</p></li>
+<li><div class="tete"><span class="no">18</span><span class="tit">LA CHAMBRE CHINOISE</span><span class="meta">partie III · Analytique</span></div><p class="ap">Dark Star est la chambre chinoise jouée en farce : on enseigne la phénoménologie à une bombe, qui en tire « que la lumière soit ».</p></li>
+<li><div class="tete"><span class="no">29</span><span class="tit">LA CHAMBRE CHINOISE DU FRAME PROBLEM</span><span class="meta">partie IV · Analytique</span></div><p class="ap">Le désaccord ne porte pas sur la logique mais sur ce qui compte comme raison d'agir.</p></li>
+<li><div class="tete"><span class="no">51</span><span class="tit">LA RÉGRESSION À L'INFINI ET LA RÉPONSE INTRINSÉQUISTE</span><span class="meta">partie VIII · Ordre supérieur</span></div><p class="ap">À quel étage la bombe « comprend »-elle ? Le dilemme de la régression, en orbite.</p></li>
+</ul>
+</section>
+<section class="angle" id="a-superintelligence">
+<h2>Superintelligence <span class="q">Q3</span></h2>
+<p class="films"><b>3 films au corpus</b> — <span class="f">Akira (1988)</span> <span class="f">Le Cobaye (1992)</span> <span class="f">Transcendance (2014)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">3</span><span class="tit">QU'EST-CE QUE CELA FAIT D'ÊTRE UNE CHAUVE-SOURIS ?</span><span class="meta">partie I · Analytique</span></div><p class="ap">Reconnaîtrions-nous une intelligence supérieure, ou la prendrions-nous pour du bruit ? Le vrai point de contact de cet angle.</p></li>
+<li><div class="tete"><span class="no">13</span><span class="tit">LA TÉLÉTRANSPORTATION ET LA FISSION</span><span class="meta">partie II · Analytique</span></div><p class="ap">Will Caster téléversé : est-ce lui ? La continuité psychologique suffit-elle ?</p></li>
+<li><div class="tete"><span class="no">16</span><span class="tit">LE PROBLÈME DE LA COMBINAISON (PANPSYCHISME)</span><span class="meta">partie II · Panpsychisme / monisme russellien</span></div><p class="ap">Transcendance absorbe d'autres esprits : le problème de la combinaison, posé à l'envers.</p></li>
+<li><div class="tete"><span class="no">25</span><span class="tit">LES GRANDS MODÈLES DE LANGAGE PEUVENT-ILS ÊTRE CONSCIENTS ?</span><span class="meta">partie III · Analytique</span></div><p class="ap">Le débat contemporain, qui a remplacé le fantasme par une liste d'obstacles et d'indicateurs.</p></li>
+<li><div class="tete"><span class="no">30</span><span class="tit">LE PROBLÈME DES AUTRES ESPRITS</span><span class="meta">partie IV · Analytique</span></div><p class="ap">Le problème n'est pas la puissance mais l'attribution : rien ne prouve qu'il y a quelqu'un derrière.</p></li>
+</ul>
+</section>
+<section class="angle" id="a-ia-echappee">
+<h2>IA échappée <span class="q">Q2 / Q3</span></h2>
+<p class="films"><b>2 films au corpus</b> — <span class="f">Virtuosity (1995)</span> <span class="f">Matrix Revolutions (2003)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">13</span><span class="tit">LA TÉLÉTRANSPORTATION ET LA FISSION</span><span class="meta">partie II · Analytique</span></div><p class="ap">Smith prolifère : l'identité ne peut être une relation un-à-plusieurs. Matrix Revolutions met en scène, sans le savoir, la fission de Parfit.</p></li>
+<li><div class="tete"><span class="no">15</span><span class="tit">L'ESPRIT ÉTENDU — OTTO ET INGA</span><span class="meta">partie II · Analytique</span></div><p class="ap">Un programme qui déborde son support : la frontière de l'agent cesse de coïncider avec celle de la machine.</p></li>
+<li><div class="tete"><span class="no">22</span><span class="tit">LA TRIVIALITÉ DE L'IMPLÉMENTATION</span><span class="meta">partie III · Analytique</span></div><p class="ap">« Où » est SID 6.7 une fois sorti du simulateur ? La question n'a de sens que si l'implémentation en a un.</p></li>
+<li><div class="tete"><span class="no">39</span><span class="tit">L'INSTANTANÉITÉ (KṢAṆIKAVĀDA) ET LE FLUX</span><span class="meta">partie VI · Bouddhisme</span></div><p class="ap">Une série d'occurrences causalement liées, sans substrat persistant : l'évasion n'est pas un déménagement.</p></li>
+</ul>
+</section>
+<section class="angle" id="a-decision-par-les-donnees">
+<h2>Décision par les données <span class="q">Q1 (marginal)</span></h2>
+<p class="films"><b>2 films au corpus</b> — <span class="f">Le Stratège (2011)</span> <span class="f">Margin Call (2011)</span></p>
+<ul class="paires">
+<li><div class="tete"><span class="no">4</span><span class="tit">LA CHAMBRE DE MARIE (ARGUMENT DE LA CONNAISSANCE)</span><span class="meta">partie I · Analytique</span></div><p class="ap">Le Stratège est l'argument de la connaissance retourné : les recruteurs revendiquent un savoir par accointance que la donnée ne contient pas. Le film leur donne tort — Jackson leur donnerait raison.</p></li>
+<li><div class="tete"><span class="no">26</span><span class="tit">LES SUPER-SPARTIATES ET L'ACTEUR PARFAIT</span><span class="meta">partie IV · Analytique</span></div><p class="ap">Le comportement observable ne fixe pas l'état interne : limite de principe de toute inférence par les données.</p></li>
+<li><div class="tete"><span class="no">29</span><span class="tit">LA CHAMBRE CHINOISE DU FRAME PROBLEM</span><span class="meta">partie IV · Analytique</span></div><p class="ap">Margin Call : le modèle ne sait pas ce qui, hors de lui, vient de devenir pertinent. C'est le problème du cadre en costume.</p></li>
+</ul>
+</section>
+
+
+<section>
+<h3>Les 9 entrées que le croisement ne mobilise pas</h3>
+<p class="lg"><b>8</b> · <b>9</b> · <b>31</b> · <b>35</b> · <b>37</b> · <b>38</b> · <b>44</b> · <b>47</b> · <b>48</b> — soit le théâtre cartésien
+et le schéma attentionnel (8, 9), l'épochè (31), le marteau brisé (35), l'auto-affection (37),
+le char de Nāgasena (38), puruṣa et prakṛti (44), l'expérience pure (47) et la neurophénoménologie (48).
+Aucune n'est hors sujet : elles portent sur la structure de la conscience en général, non sur ce que
+ces 14 angles mettent en scène. Le char de Nāgasena et la fission de Parfit (entrée 13) disent la même
+chose, et c'est Parfit qui a été retenu parce que les films s'y rattachent plus directement.</p>
+</section>
+
+<footer>Sources : films-ia-corpus_2026-08-30.csv (161 films, dont 49 portent l'un des 14 angles) et
+experiences-pensee-conscience_2026-08-30.txt (51 entrées). Données du croisement :
+films-ia-x-conscience_2026-08-30.csv, une ligne par rapprochement.</footer>
+
+</div></body></html>

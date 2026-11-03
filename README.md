@@ -5,13 +5,14 @@ Production de **Christo Datso** et de sa squad de travail, servie sous
 <https://www.cdatso.be/comprendre-ia/>.
 
 Le fonds rassemble quatre conférences données ou en préparation, leurs restitutions fiche par
-fiche, sept fiches de concepts adossées à des démonstrations exécutables, trois dossiers de fond
-et quelques notes de lecture. **92 pages.**
+fiche, sept fiches de concepts adossées à des démonstrations exécutables, trois dossiers de fond,
+le dossier préparatoire de la conférence du 3 décembre 2026 et quelques notes de lecture.
+**99 pages.**
 
 > **Ce dépôt est une COPIE ASSEMBLÉE, pas un atelier.** Les pages sont écrites ailleurs, dans un
 > dossier de travail local qui n'est pas versionné. Ce dépôt en reçoit une copie publiable,
 > produite par un script, à partir d'une **liste d'admission** : `outils/admission.txt` nomme un
-> par un les 140 fichiers qui entrent. Ce qui n'y est pas nommé n'entre pas.
+> par un les 147 fichiers qui entrent. Ce qui n'y est pas nommé n'entre pas.
 
 ## Pourquoi une liste d'admission, et pas une liste d'exclusion
 
@@ -27,7 +28,7 @@ forme de ce dépôt.
 | Le fonds SEP — 41 pages de la *Stanford Encyclopedia of Philosophy* | La licence autorise la copie locale pour l'étude et **interdit la redistribution**. Voir [`fonds-sep.html`](fonds-sep.html), qui renvoie aux entrées en ligne. |
 | Tout document de tiers : thèses, articles, rapports, figures, vidéo, audio | Œuvres d'autrui ; aucune n'est redistribuée. |
 | Les transcriptions de conférences (`.srt`) | Des personnes physiques y parlent. |
-| Le mini-site « Cinéma, IA et conscience » | Publication différée après la conférence du 1er décembre 2026, et sans ses données tierces. |
+| Les données du mini-site « Cinéma, IA et conscience » (`donnees/` : CSV, XLSX, TXT) et ses exports PDF | Les sept pages HTML du dossier préparatoire sont entrées le 3 novembre 2026 (conférence du 3 décembre 2026) ; les fichiers de données, dont l'extraction SensCritique, restent locaux, et les PDF sont des doublons des pages. |
 | La conférence de sensibilisation « IA et emploi » et son quiz | Conférence non confirmée ; dossier dormant. |
 | Le carnet NotebookLM, le site frère Afrofuturisme, le dossier Searle | Hors périmètre de cette première version. |
 | Les scripts de démonstration (`.py`), les sources de diaporama (`.pptx`) | Version 1 : pages HTML seules. |

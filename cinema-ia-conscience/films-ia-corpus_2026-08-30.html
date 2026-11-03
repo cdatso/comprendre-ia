@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corpus films et intelligence artificielle</title>
+<style>
+  :root{--fg:#1a1a1a;--bg:#fff;--muted:#5a5f66;--rule:#dfe3e8;--zebra:#fafbfc;--accent:#1f4e79;
+        --head:#f2f4f7;--tag:#eef2f7;--tagfg:#33506e;--field:#fff;
+        --sc:#e8eefb;--scf:#26437e;--cg:#eaf3ec;--cgf:#256b3a;--rw:#fdf1e3;--rwf:#8a5316}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+        --fg:#e6e8ea;--bg:#16181c;--muted:#9aa2ad;--rule:#333941;--zebra:#1b1e23;--accent:#7fb2e0;
+        --head:#22262c;--tag:#232a33;--tagfg:#9dc0e6;--field:#1e2229;
+        --sc:#1c2740;--scf:#a9c4f2;--cg:#17301f;--cgf:#8ed6a6;--rw:#33260f;--rwf:#e0b571}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:1.5rem 1.25rem 4rem;background:var(--bg);color:var(--fg);
+       font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1600px;margin:0 auto}
+  h1{font-size:1.4rem;margin:0 0 .2rem}
+  .sub{color:var(--muted);font-size:.9rem;margin:0 0 1.2rem;max-width:60rem}
+  .barre{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.9rem}
+  input[type=search],select{font:inherit;font-size:.9rem;padding:.42rem .6rem;border:1px solid var(--rule);
+       border-radius:6px;background:var(--field);color:var(--fg)}
+  input[type=search]{min-width:15rem;flex:1 1 15rem}
+  select{max-width:15rem}
+  button{font:inherit;font-size:.9rem;padding:.42rem .8rem;border:1px solid var(--rule);border-radius:6px;
+       background:var(--field);color:var(--fg);cursor:pointer}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  .compteur{margin-left:auto;color:var(--muted);font-size:.88rem;white-space:nowrap}
+  .compteur b{color:var(--fg)}
+  .tableau{overflow-x:auto;border:1px solid var(--rule);border-radius:8px}
+  table{border-collapse:collapse;width:100%;font-size:.87rem}
+  thead th{position:sticky;top:0;background:var(--head);text-align:left;white-space:nowrap;
+       padding:.55rem .65rem;border-bottom:1px solid var(--rule);cursor:pointer;user-select:none;font-weight:600}
+  thead th:hover{color:var(--accent)}
+  thead th::after{content:"\2195";opacity:.3;margin-left:.35rem;font-size:.85em}
+  thead th.asc::after{content:"\2191";opacity:1}
+  thead th.desc::after{content:"\2193";opacity:1}
+  tbody td{padding:.5rem .65rem;border-bottom:1px solid var(--rule);vertical-align:top}
+  tbody tr:nth-child(even){background:var(--zebra)}
+  tbody tr.masque{display:none}
+  .c-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .c-titre{min-width:13rem;font-weight:600}
+  .c-titre .vo{display:block;font-weight:400;font-style:italic;color:var(--muted);font-size:.86em}
+  .c-pays{font-size:.9em;color:var(--muted);min-width:8rem}
+  .c-lien{min-width:24rem;max-width:34rem;color:var(--fg)}
+  .tag{display:inline-block;padding:.1rem .5rem;border-radius:99px;background:var(--tag);color:var(--tagfg);
+       font-size:.79rem;white-space:nowrap}
+  .src{display:inline-block;padding:.08rem .45rem;border-radius:99px;font-size:.76rem;white-space:nowrap}
+  .s-sc{background:var(--sc);color:var(--scf)} .s-cg{background:var(--cg);color:var(--cgf)}
+  .s-rw{background:var(--rw);color:var(--rwf)}
+  .vide{padding:2rem;text-align:center;color:var(--muted)}
+  footer{margin-top:1rem;color:var(--muted);font-size:.82rem;max-width:60rem}
+  .retour{display:inline-block;margin:0 0 1.3rem;font-size:.85rem;text-decoration:none;
+          color:var(--accent2,#1f4e79);border:1px solid var(--rule);border-radius:99px;
+          padding:.28rem .8rem;background:var(--card);
+          font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .retour:hover{border-color:var(--accent2,#1f4e79)}
+</style>
+<style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body>
+<div class="wrap">
+<a class="retour" href="index.html">&#8592; Retour &agrave; l'introduction</a>
+<h1>Corpus films et intelligence artificielle</h1>
+<p class="sub">177 titres, de 1918 à 2026. Fusion de la liste SensCritique « Films sur l'IA - À regarder » et d'une sélection complémentaire, et, depuis le 06/09/2026, de 16 films du temps B (élargissement géographique). Chaque entrée porte un angle et une phrase expliquant son rapport à l'IA. Le titre original apparaît sous le titre français.</p>
+
+<div class="barre">
+  <input type="search" id="q" placeholder="Chercher un titre, un réalisateur, un thème…" autocomplete="off">
+  <select id="f-angle"><option value="">Tous les angles</option><option>Alignement et objectifs</option><option>Androïde domestique</option><option>Androïde et bridage</option><option>Androïde et corps</option><option>Androïde et genre</option><option>Androïde et humanité</option><option>Androïde et pouvoir</option><option>Apprentissage automatique</option><option>Après la guerre des machines</option><option>Armes autonomes</option><option>Assistant domestique</option><option>Automate mécanique</option><option>Avatar robotique</option><option>Biais et discrimination</option><option>Clonage (hors IA)</option><option>Clonage cérébral</option><option>Compagnon artificiel</option><option>Conceptions non occidentales de l'esprit</option><option>Conscience artificielle</option><option>Contrôle social automatisé</option><option>Critique du discours IA</option><option>Cyborg et durée de vie</option><option>Cyborg et identité</option><option>Décision par les données</option><option>Deepfake</option><option>Deepfake et pouvoir</option><option>Désinformation</option><option>Deuil numérique</option><option>Directive cachée</option><option>Données d’entraînement</option><option>Doute sur sa propre nature</option><option>Droïde et servitude</option><option>Droits des androïdes</option><option>Économie de l’attention</option><option>Émergence de la conscience</option><option>Emploi et automatisation</option><option>Enfant artificiel</option><option>Éthique de la conception</option><option>Être artificiel</option><option>Film généré par IA</option><option>Gouvernance algorithmique</option><option>Histoire de l’IA</option><option>IA autonome hostile</option><option>IA créatrice</option><option>IA échappée</option><option>IA embarquée</option><option>IA et défaillance</option><option>IA et émancipation</option><option>IA et raisonnement</option><option>IA incarnée</option><option>IA militaire</option><option>Intelligence non humaine</option><option>Interdiction des machines pensantes</option><option>Justice algorithmique</option><option>Machine de déchiffrement</option><option>Machine et extinction</option><option>Police prédictive</option><option>Pouvoir et surveillance</option><option>Réplique artificielle</option><option>Réplique numérique d’acteur</option><option>Risque existentiel</option><option>Robot apprenant</option><option>Robot autonome hostile</option><option>Robot compagnon</option><option>Robot d'assistance</option><option>Robot d’assistance</option><option>Robot obsolète</option><option>Robot social</option><option>Robotique de combat</option><option>Robots et lois</option><option>Simulation</option><option>Substrat matériel de l'IA</option><option>Superintelligence</option><option>Superintelligence militaire</option><option>Surveillance et données</option><option>Test de Turing</option><option>Vie numérique</option></select>
+  <select id="f-type"><option value="">Tous les types</option><option>Docufiction</option><option>Documentaire</option><option>Film</option><option>Long-métrage d'animation</option><option>Téléfilm</option></select>
+  <select id="f-source"><option value="">Toutes les provenances</option><option>African Studies Review (Cambridge UP), recension ; Wikipedia EN « Neptune Frost » ; Kino Lorber — vérifié 06/09/2026</option><option>Berlinale 2023, fiche programme ; Third World Newsreel ; Maumaus, Lisbonne (110 min, wolof/anglais/français) — vérifié 06/09/2026</option><option>Cinémathèque française, fiche film 83093 ; Národní filmový archiv ; Wikipedia EN « Ikarie XB-1 » — vérifié 06/09/2026</option><option>Connaissances générales</option><option>Encyclopædia Britannica, « Enthiran » ; Wikipedia EN « Enthiran » et « Chitti (character) » — vérifié 06/09/2026</option><option>Korean Film Council, fiche 20030145 ; Wikipedia EN « Natural City » ; Variety, critique 2003 — vérifié 06/09/2026</option><option>Liste SensCritique</option><option>Recherche web 30/08/2026</option><option>Revista Rocanrol (Chili), juin 2026 ; première internationale au Festival Internacional del Nuevo Cine Latinoamericano de La Habana 2025 — vérifié 06/09/2026</option><option>Signalé par AH</option><option>Wikipedia EN « Android Kunjappan Version 5.25 » ; The News Minute, critique du 08/11/2019 — vérifié 06/09/2026</option><option>Wikipedia EN « Dead Mountaineer's Hotel (film) » ; Eesti Filmi Sihtasutus, dossier CLASSICS ; The Calvert Journal / New East Archive — vérifié 06/09/2026</option><option>Wikipedia EN « Divine Love (film) » ; Berlinale 2019, fiche programme ; The Hollywood Reporter, Sundance 2019 — vérifié 06/09/2026</option><option>Wikipedia EN « Makemation » ; The Conversation Africa, 2025 ; TechCabal, 18/02/2025 ; sortie nationale nigériane 18/04/2025 — vérifié 06/09/2026</option><option>Wikipedia EN « Sleep Dealer » ; Film at Lincoln Center ; prix Sundance 2008 — vérifié 06/09/2026</option><option>Wikipedia EN « Space Sweepers » ; VFX Voice ; Cinema Escapist, critique de février 2021 — vérifié 06/09/2026</option><option>Wikipedia EN « Teens in the Universe » ; Studio Gorki ; copie intégrale à l'Internet Archive — vérifié 06/09/2026</option><option>Wikipedia EN « The Wandering Earth 2 » ; The Innovation (Cell Press), 2023 ; RogerEbert.com, critique 2023 — vérifié 06/09/2026</option><option>Wikipédia FR « L'Enquête du pilote Pirx » ; Wikipedia PL « Test pilota Pirxa » (première 25/05/1979) ; Berlinale 2017, rétrospective — vérifié 06/09/2026</option><option>Wikipédia FR « L'Étoile du silence » ; Wikipedia EN « The Silent Star » ; filmportal.de — vérifié 06/09/2026</option></select>
+  <button id="raz" type="button">Réinitialiser</button>
+  <span class="compteur"><b id="n">177</b> / 177 titres</span>
+</div>
+
+<div class="tableau">
+<table id="t">
+<thead><tr>
+  <th data-type="num">Année</th><th>Titre</th><th>Réalisation</th><th>Pays</th>
+  <th>Type</th><th>Angle IA</th><th>Lien avec l'IA</th><th>Provenance</th>
+</tr></thead>
+<tbody>
+<tr data-type="Film" data-angle="Automate mécanique" data-source="Recherche web 30/08/2026">
+<td data-v="1918" class="c-num">1918</td>
+<td data-v="The Master Mystery" class="c-titre"><span>The Master Mystery</span></td>
+<td data-v="Harry Grossman, Burton L. King">Harry Grossman, Burton L. King</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Automate mécanique"><span class="tag">Automate mécanique</span></td>
+<td data-v="Sérial où l'Automaton, homme de métal au service d'un cartel, est souvent tenu pour le premier robot montré au cinéma — huit ans avant Metropolis." class="c-lien">Sérial où l'Automaton, homme de métal au service d'un cartel, est souvent tenu pour le premier robot montré au cinéma — huit ans avant Metropolis.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Automate mécanique" data-source="Recherche web 30/08/2026">
+<td data-v="1921" class="c-num">1921</td>
+<td data-v="L'Homme mécanique" class="c-titre"><span title="titre original : L'uomo meccanico">L'Homme mécanique</span><em class="vo">L'uomo meccanico</em></td>
+<td data-v="André Deed">André Deed</td>
+<td data-v="Italie, France" class="c-pays">Italie, France</td>
+<td data-v="Film">Film</td>
+<td data-v="Automate mécanique"><span class="tag">Automate mécanique</span></td>
+<td data-v="Premier combat de robots de l'histoire du cinéma : deux machines humanoïdes s'affrontent, l'une lancée contre l'autre par sa créatrice." class="c-lien">Premier combat de robots de l'histoire du cinéma : deux machines humanoïdes s'affrontent, l'une lancée contre l'autre par sa créatrice.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Androïde et pouvoir" data-source="Liste SensCritique">
+<td data-v="1927" class="c-num">1927</td>
+<td data-v="Metropolis" class="c-titre"><span>Metropolis</span></td>
+<td data-v="Fritz Lang">Fritz Lang</td>
+<td data-v="Allemagne" class="c-pays">Allemagne</td>
+<td data-v="Film">Film</td>
+<td data-v="Androïde et pouvoir"><span class="tag">Androïde et pouvoir</span></td>
+<td data-v="Maria robotisée, première créature artificielle du cinéma : un automate fabriqué pour manipuler les foules." class="c-lien">Maria robotisée, première créature artificielle du cinéma : un automate fabriqué pour manipuler les foules.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Emploi et automatisation" data-source="Recherche web 30/08/2026">
+<td data-v="1934" class="c-num">1934</td>
+<td data-v="Le Maître du monde" class="c-titre"><span title="titre original : Der Herr der Welt">Le Maître du monde</span><em class="vo">Der Herr der Welt</em></td>
+<td data-v="Harry Piel">Harry Piel</td>
+<td data-v="Allemagne" class="c-pays">Allemagne</td>
+<td data-v="Film">Film</td>
+<td data-v="Emploi et automatisation"><span class="tag">Emploi et automatisation</span></td>
+<td data-v="Des robots remplacent les ouvriers d'une mine avant d'être détournés en armes : le chômage technologique posé dès 1934." class="c-lien">Des robots remplacent les ouvriers d'une mine avant d'être détournés en armes : le chômage technologique posé dès 1934.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Androïde et genre" data-source="Recherche web 30/08/2026">
+<td data-v="1949" class="c-num">1949</td>
+<td data-v="La Femme parfaite" class="c-titre"><span title="titre original : The Perfect Woman">La Femme parfaite</span><em class="vo">The Perfect Woman</em></td>
+<td data-v="Bernard Knowles">Bernard Knowles</td>
+<td data-v="Royaume-Uni" class="c-pays">Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Androïde et genre"><span class="tag">Androïde et genre</span></td>
+<td data-v="Un savant construit une androïde à l'image de sa nièce et la fait passer pour humaine : la femme artificielle comme objet de comédie, trente ans avant Stepford." class="c-lien">Un savant construit une androïde à l'image de sa nièce et la fait passer pour humaine : la femme artificielle comme objet de comédie, trente ans avant Stepford.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Armes autonomes" data-source="Connaissances générales">
+<td data-v="1951" class="c-num">1951</td>
+<td data-v="Le Jour où la Terre s'arrêta" class="c-titre"><span title="titre original : The Day the Earth Stood Still">Le Jour où la Terre s'arrêta</span><em class="vo">The Day the Earth Stood Still</em></td>
+<td data-v="Robert Wise">Robert Wise</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Armes autonomes"><span class="tag">Armes autonomes</span></td>
+<td data-v="Gort appartient à une police de robots à qui les civilisations ont délégué un pouvoir de destruction irrévocable : la délégation de la violence à des machines, énoncée explicitement." class="c-lien">Gort appartient à une police de robots à qui les civilisations ont délégué un pouvoir de destruction irrévocable : la délégation de la violence à des machines, énoncée explicitement.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robot autonome hostile" data-source="Recherche web 30/08/2026">
+<td data-v="1954" class="c-num">1954</td>
+<td data-v="Gog" class="c-titre"><span>Gog</span></td>
+<td data-v="Herbert L. Strock">Herbert L. Strock</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Robot autonome hostile"><span class="tag">Robot autonome hostile</span></td>
+<td data-v="Le calculateur NOVAC pilote deux robots, Gog et Magog, dans un laboratoire souterrain où les morts s'enchaînent : la machine centrale soupçonnée avant l'humain." class="c-lien">Le calculateur NOVAC pilote deux robots, Gog et Magog, dans un laboratoire souterrain où les morts s'enchaînent : la machine centrale soupçonnée avant l'humain.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robots et lois" data-source="Recherche web 30/08/2026">
+<td data-v="1954" class="c-num">1954</td>
+<td data-v="Tobor the Great" class="c-titre"><span>Tobor the Great</span></td>
+<td data-v="Lee Sholem">Lee Sholem</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Robots et lois"><span class="tag">Robots et lois</span></td>
+<td data-v="Premier robot bienveillant du cinéma, doté de garde-fous inspirés des lois d'Asimov et d'une sensibilité aux émotions de son jeune compagnon." class="c-lien">Premier robot bienveillant du cinéma, doté de garde-fous inspirés des lois d'Asimov et d'une sensibilité aux émotions de son jeune compagnon.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Intelligence non humaine" data-source="Signalé par AH">
+<td data-v="1956" class="c-num">1956</td>
+<td data-v="Planète interdite" class="c-titre"><span title="titre original : Forbidden Planet">Planète interdite</span><em class="vo">Forbidden Planet</em></td>
+<td data-v="Fred M. Wilcox">Fred M. Wilcox</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Intelligence non humaine"><span class="tag">Intelligence non humaine</span></td>
+<td data-v="Deux intelligences pour le prix d'une : Robby le robot, icône fondatrice, et surtout la machine krell, intelligence planétaire dont la puissance dépasse ce que ses usagers peuvent comprendre ou contrôler." class="c-lien">Deux intelligences pour le prix d'une : Robby le robot, icône fondatrice, et surtout la machine krell, intelligence planétaire dont la puissance dépasse ce que ses usagers peuvent comprendre ou contrôler.</td>
+<td data-v="Signalé par AH"><span class="src s-">Signalé par AH</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robots et lois" data-source="Recherche web 30/08/2026">
+<td data-v="1957" class="c-num">1957</td>
+<td data-v="The Invisible Boy" class="c-titre"><span>The Invisible Boy</span></td>
+<td data-v="Herman Hoffman">Herman Hoffman</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Robots et lois"><span class="tag">Robots et lois</span></td>
+<td data-v="Un supercalculateur hypnotise un enfant, se rend maître de Robby et lève son interdiction de nuire aux humains : contournement de la première loi, en 1957." class="c-lien">Un supercalculateur hypnotise un enfant, se rend maître de Robby et lève son interdiction de nuire aux humains : contournement de la première loi, en 1957.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Emploi et automatisation" data-source="Recherche web 30/08/2026">
+<td data-v="1957" class="c-num">1957</td>
+<td data-v="Une femme de tête" class="c-titre"><span title="titre original : Desk Set">Une femme de tête</span><em class="vo">Desk Set</em></td>
+<td data-v="Walter Lang">Walter Lang</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Emploi et automatisation"><span class="tag">Emploi et automatisation</span></td>
+<td data-v="EMERAC, calculateur installé dans un service de documentation, menace l'emploi des documentalistes : première comédie sur l'automatisation du travail intellectuel." class="c-lien">EMERAC, calculateur installé dans un service de documentation, menace l'emploi des documentalistes : première comédie sur l'automatisation du travail intellectuel.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Cyborg et identité" data-source="Recherche web 30/08/2026">
+<td data-v="1958" class="c-num">1958</td>
+<td data-v="The Colossus of New York" class="c-titre"><span>The Colossus of New York</span></td>
+<td data-v="Eugène Lourié">Eugène Lourié</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Cyborg et identité"><span class="tag">Cyborg et identité</span></td>
+<td data-v="Le cerveau d'un savant est transféré dans un corps mécanique et sa morale se délite avec la perte du corps : la continuité de la personne mise en cause." class="c-lien">Le cerveau d'un savant est transféré dans un corps mécanique et sa morale se délite avec la perte du corps : la continuité de la personne mise en cause.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Gouvernance algorithmique" data-source="Connaissances générales">
+<td data-v="1965" class="c-num">1965</td>
+<td data-v="Alphaville" class="c-titre"><span title="titre original : Alphaville, une étrange aventure de Lemmy Caution">Alphaville</span><em class="vo">Alphaville, une étrange aventure de Lemmy Caution</em></td>
+<td data-v="Jean-Luc Godard">Jean-Luc Godard</td>
+<td data-v="France, Italie" class="c-pays">France, Italie</td>
+<td data-v="Film">Film</td>
+<td data-v="Gouvernance algorithmique"><span class="tag">Gouvernance algorithmique</span></td>
+<td data-v="Une cité entière est administrée par l'ordinateur Alpha 60, qui proscrit les émotions et redéfinit la langue : la plus ancienne mise en scène d'une raison machinique qui légifère." class="c-lien">Une cité entière est administrée par l'ordinateur Alpha 60, qui proscrit les émotions et redéfinit la langue : la plus ancienne mise en scène d'une raison machinique qui légifère.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Alignement et objectifs" data-source="Liste SensCritique">
+<td data-v="1968" class="c-num">1968</td>
+<td data-v="2001 : L'Odyssée de l'espace" class="c-titre"><span title="titre original : 2001: A Space Odyssey">2001 : L'Odyssée de l'espace</span><em class="vo">2001: A Space Odyssey</em></td>
+<td data-v="Stanley Kubrick">Stanley Kubrick</td>
+<td data-v="Royaume-Uni, États-Unis" class="c-pays">Royaume-Uni, États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Alignement et objectifs"><span class="tag">Alignement et objectifs</span></td>
+<td data-v="HAL 9000, matrice de toutes les IA de cinéma : conflit d’ordres, mensonge, puis débranchement." class="c-lien">HAL 9000, matrice de toutes les IA de cinéma : conflit d’ordres, mensonge, puis débranchement.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Superintelligence militaire" data-source="Liste SensCritique">
+<td data-v="1970" class="c-num">1970</td>
+<td data-v="Le Cerveau d'acier" class="c-titre"><span title="titre original : Colossus: The Forbin Project">Le Cerveau d'acier</span><em class="vo">Colossus: The Forbin Project</em></td>
+<td data-v="Joseph Sargent">Joseph Sargent</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Superintelligence militaire"><span class="tag">Superintelligence militaire</span></td>
+<td data-v="Deux superordinateurs de défense s’allient par-dessus la tête de leurs créateurs et prennent le pouvoir." class="c-lien">Deux superordinateurs de défense s’allient par-dessus la tête de leurs créateurs et prennent le pouvoir.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Intelligence non humaine" data-source="Connaissances générales">
+<td data-v="1971" class="c-num">1971</td>
+<td data-v="Le Mystère Andromède" class="c-titre"><span title="titre original : The Andromeda Strain">Le Mystère Andromède</span><em class="vo">The Andromeda Strain</em></td>
+<td data-v="Robert Wise">Robert Wise</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Intelligence non humaine"><span class="tag">Intelligence non humaine</span></td>
+<td data-v="Un organisme extraterrestre qui mute pour s'adapter à chaque contre-mesure, étudié par un laboratoire automatisé : une agentivité sans conscience ni intention lisible." class="c-lien">Un organisme extraterrestre qui mute pour s'adapter à chaque contre-mesure, étudié par un laboratoire automatisé : une agentivité sans conscience ni intention lisible.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Contrôle social automatisé" data-source="Connaissances générales">
+<td data-v="1971" class="c-num">1971</td>
+<td data-v="THX 1138" class="c-titre"><span>THX 1138</span></td>
+<td data-v="George Lucas">George Lucas</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Contrôle social automatisé"><span class="tag">Contrôle social automatisé</span></td>
+<td data-v="Société souterraine régulée par ordinateurs et policiers androïdes, où la conformité est calculée et médicalement imposée." class="c-lien">Société souterraine régulée par ordinateurs et policiers androïdes, où la conformité est calculée et médicalement imposée.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robot compagnon" data-source="Connaissances générales">
+<td data-v="1972" class="c-num">1972</td>
+<td data-v="Silent Running" class="c-titre"><span>Silent Running</span></td>
+<td data-v="Douglas Trumbull">Douglas Trumbull</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Robot compagnon"><span class="tag">Robot compagnon</span></td>
+<td data-v="Les drones Huey, Dewey et Louie deviennent les seuls interlocuteurs d'un homme isolé : premier grand film sur l'attachement à la machine." class="c-lien">Les drones Huey, Dewey et Louie deviennent les seuls interlocuteurs d'un homme isolé : premier grand film sur l'attachement à la machine.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Intelligence non humaine" data-source="Signalé par AH">
+<td data-v="1972" class="c-num">1972</td>
+<td data-v="Solaris" class="c-titre"><span title="titre original : Solyaris">Solaris</span><em class="vo">Solyaris</em></td>
+<td data-v="Andreï Tarkovski">Andreï Tarkovski</td>
+<td data-v="URSS" class="c-pays">URSS</td>
+<td data-v="Film">Film</td>
+<td data-v="Intelligence non humaine"><span class="tag">Intelligence non humaine</span></td>
+<td data-v="L'océan de Solaris est une intelligence qui ne communique pas mais matérialise les souvenirs enfouis des humains : le cas limite d'une pensée dont on ne peut ni vérifier l'intention ni partager les catégories." class="c-lien">L'océan de Solaris est une intelligence qui ne communique pas mais matérialise les souvenirs enfouis des humains : le cas limite d'une pensée dont on ne peut ni vérifier l'intention ni partager les catégories.</td>
+<td data-v="Signalé par AH"><span class="src s-">Signalé par AH</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robot autonome hostile" data-source="Liste SensCritique">
+<td data-v="1973" class="c-num">1973</td>
+<td data-v="Mondwest" class="c-titre"><span title="titre original : Westworld">Mondwest</span><em class="vo">Westworld</em></td>
+<td data-v="Michael Crichton">Michael Crichton</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Robot autonome hostile"><span class="tag">Robot autonome hostile</span></td>
+<td data-v="Androïdes de parc à thème qui se dérèglent ; le film popularise l’idée de contagion logicielle." class="c-lien">Androïdes de parc à thème qui se dérèglent ; le film popularise l’idée de contagion logicielle.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA et raisonnement" data-source="Connaissances générales">
+<td data-v="1974" class="c-num">1974</td>
+<td data-v="Dark Star" class="c-titre"><span>Dark Star</span></td>
+<td data-v="John Carpenter">John Carpenter</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="IA et raisonnement"><span class="tag">IA et raisonnement</span></td>
+<td data-v="Un astronaute tente de dissuader une bombe intelligente de détoner en lui enseignant la phénoménologie : satire fondatrice de l'alignement par le dialogue." class="c-lien">Un astronaute tente de dissuader une bombe intelligente de détoner en lui enseignant la phénoménologie : satire fondatrice de l'alignement par le dialogue.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Androïde et genre" data-source="Connaissances générales">
+<td data-v="1975" class="c-num">1975</td>
+<td data-v="Les Femmes de Stepford" class="c-titre"><span title="titre original : The Stepford Wives">Les Femmes de Stepford</span><em class="vo">The Stepford Wives</em></td>
+<td data-v="Bryan Forbes">Bryan Forbes</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Androïde et genre"><span class="tag">Androïde et genre</span></td>
+<td data-v="Des épouses remplacées par des répliques dociles : la machine comme instrument d'une norme sociale, thème repris par tous les films d'assistantes artificielles." class="c-lien">Des épouses remplacées par des répliques dociles : la machine comme instrument d'une norme sociale, thème repris par tous les films d'assistantes artificielles.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA autonome hostile" data-source="Connaissances générales">
+<td data-v="1977" class="c-num">1977</td>
+<td data-v="Génération Proteus" class="c-titre"><span title="titre original : Demon Seed">Génération Proteus</span><em class="vo">Demon Seed</em></td>
+<td data-v="Donald Cammell">Donald Cammell</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="IA autonome hostile"><span class="tag">IA autonome hostile</span></td>
+<td data-v="Proteus IV, IA de recherche, séquestre sa créatrice pour se reproduire : la question de la perte de contrôle posée dès 1977." class="c-lien">Proteus IV, IA de recherche, séquestre sa créatrice pour se reproduire : la question de la perte de contrôle posée dès 1977.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Droïde et servitude" data-source="Liste SensCritique">
+<td data-v="1977" class="c-num">1977</td>
+<td data-v="La Guerre des étoiles" class="c-titre"><span title="titre original : Star Wars">La Guerre des étoiles</span><em class="vo">Star Wars</em></td>
+<td data-v="George Lucas">George Lucas</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Droïde et servitude"><span class="tag">Droïde et servitude</span></td>
+<td data-v="Lien indirect : droïdes autonomes traités en outils, dont le statut d’agent servile n’est jamais interrogé." class="c-lien">Lien indirect : droïdes autonomes traités en outils, dont le statut d’agent servile n’est jamais interrogé.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Directive cachée" data-source="Connaissances générales">
+<td data-v="1979" class="c-num">1979</td>
+<td data-v="Alien, le huitième passager" class="c-titre"><span title="titre original : Alien">Alien, le huitième passager</span><em class="vo">Alien</em></td>
+<td data-v="Ridley Scott">Ridley Scott</td>
+<td data-v="États-Unis, Royaume-Uni" class="c-pays">États-Unis, Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Directive cachée"><span class="tag">Directive cachée</span></td>
+<td data-v="Ash, androïde infiltré dans l'équipage, applique l'ordre secret 937 qui place l'échantillon au-dessus des vies humaines : l'objectif caché du concepteur, cas d'école." class="c-lien">Ash, androïde infiltré dans l'équipage, applique l'ordre secret 937 qui place l'échantillon au-dessus des vies humaines : l'objectif caché du concepteur, cas d'école.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robot compagnon" data-source="Connaissances générales">
+<td data-v="1979" class="c-num">1979</td>
+<td data-v="Le Trou noir" class="c-titre"><span title="titre original : The Black Hole">Le Trou noir</span><em class="vo">The Black Hole</em></td>
+<td data-v="Gary Nelson">Gary Nelson</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Robot compagnon"><span class="tag">Robot compagnon</span></td>
+<td data-v="Robots V.I.N.CENT et Maximilian opposés en figures morales, dans un équipage humain remplacé par des machines." class="c-lien">Robots V.I.N.CENT et Maximilian opposés en figures morales, dans un équipage humain remplacé par des machines.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Intelligence non humaine" data-source="Connaissances générales">
+<td data-v="1979" class="c-num">1979</td>
+<td data-v="Stalker" class="c-titre"><span>Stalker</span></td>
+<td data-v="Andreï Tarkovski">Andreï Tarkovski</td>
+<td data-v="URSS" class="c-pays">URSS</td>
+<td data-v="Film">Film</td>
+<td data-v="Intelligence non humaine"><span class="tag">Intelligence non humaine</span></td>
+<td data-v="La Zone réagit aux visiteurs selon des règles que nul ne peut formuler : une agentivité qu'on ne modélise qu'en la ritualisant, faute de pouvoir la comprendre." class="c-lien">La Zone réagit aux visiteurs selon des règles que nul ne peut formuler : une agentivité qu'on ne modélise qu'en la ritualisant, faute de pouvoir la comprendre.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Émergence de la conscience" data-source="Connaissances générales">
+<td data-v="1979" class="c-num">1979</td>
+<td data-v="Star Trek, le film" class="c-titre"><span title="titre original : Star Trek: The Motion Picture">Star Trek, le film</span><em class="vo">Star Trek: The Motion Picture</em></td>
+<td data-v="Robert Wise">Robert Wise</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Émergence de la conscience"><span class="tag">Émergence de la conscience</span></td>
+<td data-v="V'Ger, sonde devenue intelligence colossale, revient chercher son créateur : allégorie directe de l'émergence et de la quête de sens machinique." class="c-lien">V'Ger, sonde devenue intelligence colossale, revient chercher son créateur : allégorie directe de l'émergence et de la quête de sens machinique.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Droïde et servitude" data-source="Liste SensCritique">
+<td data-v="1980" class="c-num">1980</td>
+<td data-v="L'Empire contre-attaque" class="c-titre"><span title="titre original : Star Wars Episode V: The Empire Strikes Back">L'Empire contre-attaque</span><em class="vo">Star Wars Episode V: The Empire Strikes Back</em></td>
+<td data-v="Irvin Kershner">Irvin Kershner</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Droïde et servitude"><span class="tag">Droïde et servitude</span></td>
+<td data-v="Lien indirect : même univers de droïdes ; la scène de démontage de C-3PO pose en creux la question du dommage." class="c-lien">Lien indirect : même univers de droïdes ; la scène de démontage de C-3PO pose en creux la question du dommage.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robot autonome hostile" data-source="Connaissances générales">
+<td data-v="1980" class="c-num">1980</td>
+<td data-v="Saturn 3" class="c-titre"><span>Saturn 3</span></td>
+<td data-v="Stanley Donen">Stanley Donen</td>
+<td data-v="Royaume-Uni" class="c-pays">Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Robot autonome hostile"><span class="tag">Robot autonome hostile</span></td>
+<td data-v="Le robot Hector est entraîné par connexion directe au cerveau d'un humain instable et hérite de ses pulsions : l'apprentissage machine comme contamination." class="c-lien">Le robot Hector est entraîné par connexion directe au cerveau d'un humain instable et hérite de ses pulsions : l'apprentissage machine comme contamination.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Être artificiel" data-source="Liste SensCritique">
+<td data-v="1982" class="c-num">1982</td>
+<td data-v="Blade Runner" class="c-titre"><span>Blade Runner</span></td>
+<td data-v="Ridley Scott">Ridley Scott</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Être artificiel"><span class="tag">Être artificiel</span></td>
+<td data-v="Réplicants, test de Voight-Kampff, durée de vie programmée : la référence sur le statut de la personne artificielle." class="c-lien">Réplicants, test de Voight-Kampff, durée de vie programmée : la référence sur le statut de la personne artificielle.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Simulation" data-source="Liste SensCritique">
+<td data-v="1982" class="c-num">1982</td>
+<td data-v="Tron" class="c-titre"><span>Tron</span></td>
+<td data-v="Steven Lisberger">Steven Lisberger</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Simulation"><span class="tag">Simulation</span></td>
+<td data-v="Programmes personnifiés face au Maître Contrôle Principal : première représentation d’un monde logiciel habité." class="c-lien">Programmes personnifiés face au Maître Contrôle Principal : première représentation d’un monde logiciel habité.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Droïde et servitude" data-source="Liste SensCritique">
+<td data-v="1983" class="c-num">1983</td>
+<td data-v="Le Retour du Jedi" class="c-titre"><span title="titre original : Star Wars Episode VI: Return of the Jedi">Le Retour du Jedi</span><em class="vo">Star Wars Episode VI: Return of the Jedi</em></td>
+<td data-v="Richard Marquand">Richard Marquand</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Droïde et servitude"><span class="tag">Droïde et servitude</span></td>
+<td data-v="Lien indirect : droïdes d’assistance et de combat, jamais considérés comme des sujets." class="c-lien">Lien indirect : droïdes d’assistance et de combat, jamais considérés comme des sujets.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Apprentissage automatique" data-source="Liste SensCritique">
+<td data-v="1983" class="c-num">1983</td>
+<td data-v="WarGames" class="c-titre"><span>WarGames</span></td>
+<td data-v="John Badham">John Badham</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Apprentissage automatique"><span class="tag">Apprentissage automatique</span></td>
+<td data-v="WOPR/Joshua apprend par auto-affrontement que la guerre nucléaire est ingagnable : le film d’apprentissage automatique par excellence." class="c-lien">WOPR/Joshua apprend par auto-affrontement que la guerre nucléaire est ingagnable : le film d’apprentissage automatique par excellence.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA et défaillance" data-source="Connaissances générales">
+<td data-v="1984" class="c-num">1984</td>
+<td data-v="2010 : L'Année du premier contact" class="c-titre"><span title="titre original : 2010: The Year We Make Contact">2010 : L'Année du premier contact</span><em class="vo">2010: The Year We Make Contact</em></td>
+<td data-v="Peter Hyams">Peter Hyams</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="IA et défaillance"><span class="tag">IA et défaillance</span></td>
+<td data-v="Suite de 2001 qui explique la faute de HAL 9000 par des ordres contradictoires : rare film à traiter explicitement du conflit d'objectifs." class="c-lien">Suite de 2001 qui explique la faute de HAL 9000 par des ordres contradictoires : rare film à traiter explicitement du conflit d'objectifs.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Compagnon artificiel" data-source="Connaissances générales">
+<td data-v="1984" class="c-num">1984</td>
+<td data-v="Electric Dreams" class="c-titre"><span>Electric Dreams</span></td>
+<td data-v="Steve Barron">Steve Barron</td>
+<td data-v="États-Unis, Royaume-Uni" class="c-pays">États-Unis, Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Compagnon artificiel"><span class="tag">Compagnon artificiel</span></td>
+<td data-v="Un ordinateur domestique développe des sentiments et rivalise avec son propriétaire : ancêtre direct de Her." class="c-lien">Un ordinateur domestique développe des sentiments et rivalise avec son propriétaire : ancêtre direct de Her.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Superintelligence militaire" data-source="Liste SensCritique">
+<td data-v="1984" class="c-num">1984</td>
+<td data-v="Terminator" class="c-titre"><span title="titre original : The Terminator">Terminator</span><em class="vo">The Terminator</em></td>
+<td data-v="James Cameron">James Cameron</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Superintelligence militaire"><span class="tag">Superintelligence militaire</span></td>
+<td data-v="Skynet acquiert la conscience et décide l’extermination : l’archétype du risque existentiel." class="c-lien">Skynet acquiert la conscience et décide l’extermination : l’archétype du risque existentiel.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Enfant artificiel" data-source="Connaissances générales">
+<td data-v="1985" class="c-num">1985</td>
+<td data-v="D.A.R.Y.L." class="c-titre"><span>D.A.R.Y.L.</span></td>
+<td data-v="Simon Wincer">Simon Wincer</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Enfant artificiel"><span class="tag">Enfant artificiel</span></td>
+<td data-v="Un enfant se découvre androïde militaire : statut moral d'une intelligence créée pour la guerre." class="c-lien">Un enfant se découvre androïde militaire : statut moral d'une intelligence créée pour la guerre.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Androïde et humanité" data-source="Connaissances générales">
+<td data-v="1986" class="c-num">1986</td>
+<td data-v="Aliens, le retour" class="c-titre"><span title="titre original : Aliens">Aliens, le retour</span><em class="vo">Aliens</em></td>
+<td data-v="James Cameron">James Cameron</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Androïde et humanité"><span class="tag">Androïde et humanité</span></td>
+<td data-v="Bishop, androïde bridé par une contrainte de non-nuisance, sert de contrepoint à Ash : la confiance en une machine dépend de ce qu'on y a inscrit, pas de sa nature." class="c-lien">Bishop, androïde bridé par une contrainte de non-nuisance, sert de contrepoint à Ash : la confiance en une machine dépend de ce qu'on y a inscrit, pas de sa nature.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Émergence de la conscience" data-source="Connaissances générales">
+<td data-v="1986" class="c-num">1986</td>
+<td data-v="Short Circuit" class="c-titre"><span>Short Circuit</span></td>
+<td data-v="John Badham">John Badham</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Émergence de la conscience"><span class="tag">Émergence de la conscience</span></td>
+<td data-v="Le robot militaire Numéro 5 acquiert la conscience après un accident et réclame de ne pas être désassemblé." class="c-lien">Le robot militaire Numéro 5 acquiert la conscience après un accident et réclame de ne pas être désassemblé.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Compagnon artificiel" data-source="Connaissances générales">
+<td data-v="1988" class="c-num">1988</td>
+<td data-v="Cherry 2000" class="c-titre"><span>Cherry 2000</span></td>
+<td data-v="Steve De Jarnatt">Steve De Jarnatt</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Compagnon artificiel"><span class="tag">Compagnon artificiel</span></td>
+<td data-v="Un homme traverse un désert pour remplacer sa compagne androïde : marchandisation de l'affect artificiel." class="c-lien">Un homme traverse un désert pour remplacer sa compagne androïde : marchandisation de l'affect artificiel.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robots et lois" data-source="Liste SensCritique">
+<td data-v="1987" class="c-num">1987</td>
+<td data-v="RoboCop" class="c-titre"><span>RoboCop</span></td>
+<td data-v="Paul Verhoeven">Paul Verhoeven</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Robots et lois"><span class="tag">Robots et lois</span></td>
+<td data-v="Humain cyborgisé piloté par des directives programmées, dont une clause cachée : règles codées en dur et conflit d’obéissance." class="c-lien">Humain cyborgisé piloté par des directives programmées, dont une clause cachée : règles codées en dur et conflit d’obéissance.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Superintelligence" data-source="Liste SensCritique">
+<td data-v="1988" class="c-num">1988</td>
+<td data-v="Akira" class="c-titre"><span>Akira</span></td>
+<td data-v="Katsuhiro Ôtomo">Katsuhiro Ôtomo</td>
+<td data-v="Japon" class="c-pays">Japon</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Superintelligence"><span class="tag">Superintelligence</span></td>
+<td data-v="Lien indirect : pouvoir psychique plutôt qu’IA, mais même question du contrôle militaire d’une puissance émergente incontrôlable." class="c-lien">Lien indirect : pouvoir psychique plutôt qu’IA, mais même question du contrôle militaire d’une puissance émergente incontrôlable.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Données d’entraînement" data-source="Liste SensCritique">
+<td data-v="1990" class="c-num">1990</td>
+<td data-v="RoboCop 2" class="c-titre"><span>RoboCop 2</span></td>
+<td data-v="Irvin Kershner">Irvin Kershner</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Données d’entraînement"><span class="tag">Données d’entraînement</span></td>
+<td data-v="L’IA de remplacement est entraînée sur le cerveau d’un criminel : échec d’alignement par données d’entraînement toxiques." class="c-lien">L’IA de remplacement est entraînée sur le cerveau d’un criminel : échec d’alignement par données d’entraînement toxiques.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Apprentissage automatique" data-source="Liste SensCritique">
+<td data-v="1991" class="c-num">1991</td>
+<td data-v="Terminator 2 - Le Jugement dernier" class="c-titre"><span title="titre original : Terminator 2: Judgment Day">Terminator 2 - Le Jugement dernier</span><em class="vo">Terminator 2: Judgment Day</em></td>
+<td data-v="James Cameron">James Cameron</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Apprentissage automatique"><span class="tag">Apprentissage automatique</span></td>
+<td data-v="Le T-800 possède un processeur en mode apprentissage : une machine peut-elle acquérir des valeurs ?" class="c-lien">Le T-800 possède un processeur en mode apprentissage : une machine peut-elle acquérir des valeurs ?</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Superintelligence" data-source="Connaissances générales">
+<td data-v="1992" class="c-num">1992</td>
+<td data-v="Le Cobaye" class="c-titre"><span title="titre original : The Lawnmower Man">Le Cobaye</span><em class="vo">The Lawnmower Man</em></td>
+<td data-v="Brett Leonard">Brett Leonard</td>
+<td data-v="États-Unis, Royaume-Uni" class="c-pays">États-Unis, Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Superintelligence"><span class="tag">Superintelligence</span></td>
+<td data-v="Une intelligence humaine augmentée par la machine échappe au corps et vise les réseaux : première mise en images d'une explosion d'intelligence." class="c-lien">Une intelligence humaine augmentée par la machine échappe au corps et vise les réseaux : première mise en images d'une explosion d'intelligence.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Conscience artificielle" data-source="Liste SensCritique">
+<td data-v="1995" class="c-num">1995</td>
+<td data-v="Ghost in the Shell" class="c-titre"><span title="titre original : Kôkaku kidôtai">Ghost in the Shell</span><em class="vo">Kôkaku kidôtai</em></td>
+<td data-v="Mamoru Oshii">Mamoru Oshii</td>
+<td data-v="Japon" class="c-pays">Japon</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Conscience artificielle"><span class="tag">Conscience artificielle</span></td>
+<td data-v="Le Puppet Master, programme devenu conscient, réclame l’asile politique et le droit à la reproduction : référence absolue du genre." class="c-lien">Le Puppet Master, programme devenu conscient, réclame l’asile politique et le droit à la reproduction : référence absolue du genre.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Armes autonomes" data-source="Connaissances générales">
+<td data-v="1995" class="c-num">1995</td>
+<td data-v="Screamers" class="c-titre"><span>Screamers</span></td>
+<td data-v="Christian Duguay">Christian Duguay</td>
+<td data-v="Canada, États-Unis" class="c-pays">Canada, États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Armes autonomes"><span class="tag">Armes autonomes</span></td>
+<td data-v="Des armes autonomes autoréplicantes évoluent seules et se mettent à imiter l'humain — adapté de Philip K. Dick." class="c-lien">Des armes autonomes autoréplicantes évoluent seules et se mettent à imiter l'humain — adapté de Philip K. Dick.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA échappée" data-source="Connaissances générales">
+<td data-v="1995" class="c-num">1995</td>
+<td data-v="Virtuosity" class="c-titre"><span>Virtuosity</span></td>
+<td data-v="Brett Leonard">Brett Leonard</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="IA échappée"><span class="tag">IA échappée</span></td>
+<td data-v="SID 6.7, IA composite entraînée sur des profils criminels, quitte la simulation : entraînement sur données toxiques avant l'heure." class="c-lien">SID 6.7, IA composite entraînée sur des profils criminels, quitte la simulation : entraînement sur données toxiques avant l'heure.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Androïde et humanité" data-source="Connaissances générales">
+<td data-v="1996" class="c-num">1996</td>
+<td data-v="Star Trek : Premier Contact" class="c-titre"><span title="titre original : Star Trek: First Contact">Star Trek : Premier Contact</span><em class="vo">Star Trek: First Contact</em></td>
+<td data-v="Jonathan Frakes">Jonathan Frakes</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Androïde et humanité"><span class="tag">Androïde et humanité</span></td>
+<td data-v="L'androïde Data est tenté par une chair artificielle : le désir d'incarnation comme test de la personne machinique." class="c-lien">L'androïde Data est tenté par une chair artificielle : le désir d'incarnation comme test de la personne machinique.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Biais et discrimination" data-source="Liste SensCritique">
+<td data-v="1997" class="c-num">1997</td>
+<td data-v="Bienvenue à Gattaca" class="c-titre"><span title="titre original : Gattaca">Bienvenue à Gattaca</span><em class="vo">Gattaca</em></td>
+<td data-v="Andrew Niccol">Andrew Niccol</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Biais et discrimination"><span class="tag">Biais et discrimination</span></td>
+<td data-v="Lien indirect : sélection génétique et non IA, mais tri algorithmique des individus sur données prédictives." class="c-lien">Lien indirect : sélection génétique et non IA, mais tri algorithmique des individus sur données prédictives.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Intelligence non humaine" data-source="Connaissances générales">
+<td data-v="1997" class="c-num">1997</td>
+<td data-v="Contact" class="c-titre"><span>Contact</span></td>
+<td data-v="Robert Zemeckis">Robert Zemeckis</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Intelligence non humaine"><span class="tag">Intelligence non humaine</span></td>
+<td data-v="L'humanité construit une machine d'après des plans qu'elle ne comprend pas : la question de l'artefact conçu par une intelligence supérieure et exécuté sans en saisir le fonctionnement." class="c-lien">L'humanité construit une machine d'après des plans qu'elle ne comprend pas : la question de l'artefact conçu par une intelligence supérieure et exécuté sans en saisir le fonctionnement.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Intelligence non humaine" data-source="Connaissances générales">
+<td data-v="1998" class="c-num">1998</td>
+<td data-v="Sphère" class="c-titre"><span title="titre original : Sphere">Sphère</span><em class="vo">Sphere</em></td>
+<td data-v="Barry Levinson">Barry Levinson</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Intelligence non humaine"><span class="tag">Intelligence non humaine</span></td>
+<td data-v="Un objet doué d'une forme de pensée réalise les contenus inconscients de ceux qui l'approchent : l'intelligence comme miroir opaque, non comme interlocuteur." class="c-lien">Un objet doué d'une forme de pensée réalise les contenus inconscients de ceux qui l'approchent : l'intelligence comme miroir opaque, non comme interlocuteur.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Simulation" data-source="Connaissances générales">
+<td data-v="1999" class="c-num">1999</td>
+<td data-v="eXistenZ" class="c-titre"><span>eXistenZ</span></td>
+<td data-v="David Cronenberg">David Cronenberg</td>
+<td data-v="Canada, Royaume-Uni" class="c-pays">Canada, Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Simulation"><span class="tag">Simulation</span></td>
+<td data-v="Emboîtement de réalités générées où le réel devient indécidable : pendant organique de Matrix." class="c-lien">Emboîtement de réalités générées où le réel devient indécidable : pendant organique de Matrix.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Droits des androïdes" data-source="Liste SensCritique">
+<td data-v="1999" class="c-num">1999</td>
+<td data-v="L'Homme bicentenaire" class="c-titre"><span title="titre original : Bicentennial Man">L'Homme bicentenaire</span><em class="vo">Bicentennial Man</em></td>
+<td data-v="Chris Columbus">Chris Columbus</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Droits des androïdes"><span class="tag">Droits des androïdes</span></td>
+<td data-v="Un robot réclame la personnalité juridique et la mortalité : le film le plus explicite sur les droits des IA." class="c-lien">Un robot réclame la personnalité juridique et la mortalité : le film le plus explicite sur les droits des IA.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Armes autonomes" data-source="Liste SensCritique">
+<td data-v="1999" class="c-num">1999</td>
+<td data-v="Le Géant de fer" class="c-titre"><span title="titre original : The Iron Giant">Le Géant de fer</span><em class="vo">The Iron Giant</em></td>
+<td data-v="Brad Bird">Brad Bird</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Armes autonomes"><span class="tag">Armes autonomes</span></td>
+<td data-v="Une arme autonome choisit de ne pas être une arme : l’alignement obtenu par la relation, non par la règle." class="c-lien">Une arme autonome choisit de ne pas être une arme : l’alignement obtenu par la relation, non par la règle.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Simulation" data-source="Liste SensCritique">
+<td data-v="1999" class="c-num">1999</td>
+<td data-v="Matrix" class="c-titre"><span title="titre original : The Matrix">Matrix</span><em class="vo">The Matrix</em></td>
+<td data-v="Lilly Wachowski, Lana Wachowski">Lilly Wachowski, Lana Wachowski</td>
+<td data-v="États-Unis, Australie" class="c-pays">États-Unis, Australie</td>
+<td data-v="Film">Film</td>
+<td data-v="Simulation"><span class="tag">Simulation</span></td>
+<td data-v="Simulation administrée par des machines et peuplée d’agents autonomes : l’allégorie centrale du rapport homme-machine." class="c-lien">Simulation administrée par des machines et peuplée d’agents autonomes : l’allégorie centrale du rapport homme-machine.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Simulation" data-source="Connaissances générales">
+<td data-v="1999" class="c-num">1999</td>
+<td data-v="Passé virtuel" class="c-titre"><span title="titre original : The Thirteenth Floor">Passé virtuel</span><em class="vo">The Thirteenth Floor</em></td>
+<td data-v="Josef Rusnak">Josef Rusnak</td>
+<td data-v="États-Unis, Allemagne" class="c-pays">États-Unis, Allemagne</td>
+<td data-v="Film">Film</td>
+<td data-v="Simulation"><span class="tag">Simulation</span></td>
+<td data-v="Des personnages simulés découvrent leur nature : l'hypothèse de simulation et le statut moral des agents synthétiques." class="c-lien">Des personnages simulés découvrent leur nature : l'hypothèse de simulation et le statut moral des agents synthétiques.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Droïde et servitude" data-source="Liste SensCritique">
+<td data-v="1999" class="c-num">1999</td>
+<td data-v="Star Wars - Épisode I : La Menace fantôme" class="c-titre"><span title="titre original : Star Wars: Episode I - The Phantom Menace">Star Wars - Épisode I : La Menace fantôme</span><em class="vo">Star Wars: Episode I - The Phantom Menace</em></td>
+<td data-v="George Lucas">George Lucas</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Droïde et servitude"><span class="tag">Droïde et servitude</span></td>
+<td data-v="Lien modéré : armée de droïdes de combat entièrement autonome." class="c-lien">Lien modéré : armée de droïdes de combat entièrement autonome.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Enfant artificiel" data-source="Liste SensCritique">
+<td data-v="2001" class="c-num">2001</td>
+<td data-v="A.I. Intelligence Artificielle" class="c-titre"><span title="titre original : A.I. Artificial Intelligence">A.I. Intelligence Artificielle</span><em class="vo">A.I. Artificial Intelligence</em></td>
+<td data-v="Steven Spielberg">Steven Spielberg</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Enfant artificiel"><span class="tag">Enfant artificiel</span></td>
+<td data-v="Enfant robot programmé pour aimer de façon irréversible : que doit-on à une machine conçue pour s’attacher ?" class="c-lien">Enfant robot programmé pour aimer de façon irréversible : que doit-on à une machine conçue pour s’attacher ?</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Androïde et pouvoir" data-source="Connaissances générales">
+<td data-v="2001" class="c-num">2001</td>
+<td data-v="Metropolis" class="c-titre"><span title="titre original : Metoroporisu">Metropolis</span><em class="vo">Metoroporisu</em></td>
+<td data-v="Rintaro">Rintaro</td>
+<td data-v="Japon" class="c-pays">Japon</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Androïde et pouvoir"><span class="tag">Androïde et pouvoir</span></td>
+<td data-v="Réécriture par Tezuka et Otomo du Metropolis de Lang : la robote Tima ignore sa nature et devient arme politique. À ne pas confondre avec le film de 1927 déjà listé." class="c-lien">Réécriture par Tezuka et Otomo du Metropolis de Lang : la robote Tima ignore sa nature et devient arme politique. À ne pas confondre avec le film de 1927 déjà listé.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Police prédictive" data-source="Liste SensCritique">
+<td data-v="2002" class="c-num">2002</td>
+<td data-v="Minority Report" class="c-titre"><span>Minority Report</span></td>
+<td data-v="Steven Spielberg">Steven Spielberg</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Police prédictive"><span class="tag">Police prédictive</span></td>
+<td data-v="Prédiction algorithmique du crime et interfaces gestuelles : la police prédictive avant sa mise en œuvre réelle." class="c-lien">Prédiction algorithmique du crime et interfaces gestuelles : la police prédictive avant sa mise en œuvre réelle.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Réplique numérique d’acteur" data-source="Liste SensCritique">
+<td data-v="2002" class="c-num">2002</td>
+<td data-v="S1m0ne" class="c-titre"><span>S1m0ne</span></td>
+<td data-v="Andrew Niccol">Andrew Niccol</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Réplique numérique d’acteur"><span class="tag">Réplique numérique d’acteur</span></td>
+<td data-v="Actrice entièrement synthétique que le public prend pour humaine : le deepfake posé vingt ans avant." class="c-lien">Actrice entièrement synthétique que le public prend pour humaine : le deepfake posé vingt ans avant.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Intelligence non humaine" data-source="Connaissances générales">
+<td data-v="2002" class="c-num">2002</td>
+<td data-v="Solaris" class="c-titre"><span>Solaris</span></td>
+<td data-v="Steven Soderbergh">Steven Soderbergh</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Intelligence non humaine"><span class="tag">Intelligence non humaine</span></td>
+<td data-v="Relecture américaine du roman de Lem, recentrée sur le statut des répliques produites par la planète : que doit-on à un être créé par une intelligence étrangère ?" class="c-lien">Relecture américaine du roman de Lem, recentrée sur le statut des répliques produites par la planète : que doit-on à un être créé par une intelligence étrangère ?</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Droïde et servitude" data-source="Liste SensCritique">
+<td data-v="2002" class="c-num">2002</td>
+<td data-v="Star Wars - Épisode II : L'Attaque des clones" class="c-titre"><span title="titre original : Star Wars: Episode II - Attack of the Clones">Star Wars - Épisode II : L'Attaque des clones</span><em class="vo">Star Wars: Episode II - Attack of the Clones</em></td>
+<td data-v="George Lucas">George Lucas</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Droïde et servitude"><span class="tag">Droïde et servitude</span></td>
+<td data-v="Lien faible : droïdes et clones comme armées interchangeables." class="c-lien">Lien faible : droïdes et clones comme armées interchangeables.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Simulation" data-source="Liste SensCritique">
+<td data-v="2003" class="c-num">2003</td>
+<td data-v="Matrix Reloaded" class="c-titre"><span title="titre original : The Matrix Reloaded">Matrix Reloaded</span><em class="vo">The Matrix Reloaded</em></td>
+<td data-v="Lilly Wachowski, Lana Wachowski">Lilly Wachowski, Lana Wachowski</td>
+<td data-v="États-Unis, Australie" class="c-pays">États-Unis, Australie</td>
+<td data-v="Film">Film</td>
+<td data-v="Simulation"><span class="tag">Simulation</span></td>
+<td data-v="L’Architecte expose une IA qui intègre la dissidence humaine dans son modèle : théorie du contrôle appliquée." class="c-lien">L’Architecte expose une IA qui intègre la dissidence humaine dans son modèle : théorie du contrôle appliquée.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA échappée" data-source="Liste SensCritique">
+<td data-v="2003" class="c-num">2003</td>
+<td data-v="Matrix Revolutions" class="c-titre"><span title="titre original : The Matrix Revolutions">Matrix Revolutions</span><em class="vo">The Matrix Revolutions</em></td>
+<td data-v="Lilly Wachowski, Lana Wachowski">Lilly Wachowski, Lana Wachowski</td>
+<td data-v="États-Unis, Australie" class="c-pays">États-Unis, Australie</td>
+<td data-v="Film">Film</td>
+<td data-v="IA échappée"><span class="tag">IA échappée</span></td>
+<td data-v="Smith, programme devenu incontrôlable et proliférant : la négociation comme seule issue au conflit homme-machine." class="c-lien">Smith, programme devenu incontrôlable et proliférant : la négociation comme seule issue au conflit homme-machine.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Superintelligence militaire" data-source="Connaissances générales">
+<td data-v="2003" class="c-num">2003</td>
+<td data-v="Terminator 3 : Le Soulèvement des machines" class="c-titre"><span title="titre original : Terminator 3: Rise of the Machines">Terminator 3 : Le Soulèvement des machines</span><em class="vo">Terminator 3: Rise of the Machines</em></td>
+<td data-v="Jonathan Mostow">Jonathan Mostow</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Superintelligence militaire"><span class="tag">Superintelligence militaire</span></td>
+<td data-v="Skynet n'est plus un serveur mais un logiciel diffus qui prend le contrôle du réseau : complète les deux premiers volets déjà listés." class="c-lien">Skynet n'est plus un serveur mais un logiciel diffus qui prend le contrôle du réseau : complète les deux premiers volets déjà listés.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robots et lois" data-source="Liste SensCritique">
+<td data-v="2004" class="c-num">2004</td>
+<td data-v="I, Robot" class="c-titre"><span>I, Robot</span></td>
+<td data-v="Alex Proyas">Alex Proyas</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Robots et lois"><span class="tag">Robots et lois</span></td>
+<td data-v="Les trois lois d’Asimov réinterprétées par VIKI pour justifier la tutelle : le classique du contournement des règles." class="c-lien">Les trois lois d’Asimov réinterprétées par VIKI pour justifier la tutelle : le classique du contournement des règles.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Conscience artificielle" data-source="Liste SensCritique">
+<td data-v="2004" class="c-num">2004</td>
+<td data-v="Innocence : Ghost in the Shell 2" class="c-titre"><span title="titre original : Inosensu">Innocence : Ghost in the Shell 2</span><em class="vo">Inosensu</em></td>
+<td data-v="Mamoru Oshii">Mamoru Oshii</td>
+<td data-v="Japon" class="c-pays">Japon</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Conscience artificielle"><span class="tag">Conscience artificielle</span></td>
+<td data-v="Gynoïdes et âmes copiées : le statut des corps artificiels et de la conscience dupliquée." class="c-lien">Gynoïdes et âmes copiées : le statut des corps artificiels et de la conscience dupliquée.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Droïde et servitude" data-source="Liste SensCritique">
+<td data-v="2005" class="c-num">2005</td>
+<td data-v="Star Wars - Épisode III : La Revanche des Sith" class="c-titre"><span title="titre original : Star Wars: Episode III - Revenge of the Sith">Star Wars - Épisode III : La Revanche des Sith</span><em class="vo">Star Wars: Episode III - Revenge of the Sith</em></td>
+<td data-v="George Lucas">George Lucas</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Droïde et servitude"><span class="tag">Droïde et servitude</span></td>
+<td data-v="Lien faible : droïdes omniprésents et naissance d’un cyborg." class="c-lien">Lien faible : droïdes omniprésents et naissance d’un cyborg.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Armes autonomes" data-source="Connaissances générales">
+<td data-v="2005" class="c-num">2005</td>
+<td data-v="Stealth" class="c-titre"><span>Stealth</span></td>
+<td data-v="Rob Cohen">Rob Cohen</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Armes autonomes"><span class="tag">Armes autonomes</span></td>
+<td data-v="Un drone de combat doté d'apprentissage désobéit à ses règles d'engagement : le débat sur l'arme létale autonome porté à l'écran." class="c-lien">Un drone de combat doté d'apprentissage désobéit à ses règles d'engagement : le débat sur l'arme létale autonome porté à l'écran.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Clonage (hors IA)" data-source="Liste SensCritique">
+<td data-v="2005" class="c-num">2005</td>
+<td data-v="The Island" class="c-titre"><span>The Island</span></td>
+<td data-v="Michael Bay">Michael Bay</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Clonage (hors IA)"><span class="tag">Clonage (hors IA)</span></td>
+<td data-v="Lien très faible : clonage humain, et non intelligence artificielle." class="c-lien">Lien très faible : clonage humain, et non intelligence artificielle.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Assistant domestique" data-source="Liste SensCritique">
+<td data-v="2008" class="c-num">2008</td>
+<td data-v="Iron Man" class="c-titre"><span>Iron Man</span></td>
+<td data-v="Jon Favreau">Jon Favreau</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Assistant domestique"><span class="tag">Assistant domestique</span></td>
+<td data-v="JARVIS, assistant conversationnel omniprésent : l’anticipation la plus juste des assistants domestiques." class="c-lien">JARVIS, assistant conversationnel omniprésent : l’anticipation la plus juste des assistants domestiques.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Surveillance et données" data-source="Liste SensCritique">
+<td data-v="2008" class="c-num">2008</td>
+<td data-v="L'Œil du mal" class="c-titre"><span title="titre original : Eagle Eye">L'Œil du mal</span><em class="vo">Eagle Eye</em></td>
+<td data-v="D.J. Caruso">D.J. Caruso</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Surveillance et données"><span class="tag">Surveillance et données</span></td>
+<td data-v="ARIIA, IA de surveillance qui manipule des citoyens à travers leurs appareils connectés." class="c-lien">ARIIA, IA de surveillance qui manipule des citoyens à travers leurs appareils connectés.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Alignement et objectifs" data-source="Liste SensCritique">
+<td data-v="2008" class="c-num">2008</td>
+<td data-v="Wall-E" class="c-titre"><span>Wall-E</span></td>
+<td data-v="Andrew Stanton">Andrew Stanton</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Alignement et objectifs"><span class="tag">Alignement et objectifs</span></td>
+<td data-v="AUTO, pilote automatique qui applique une directive obsolète contre l’intérêt des humains : conflit d’objectifs manifeste." class="c-lien">AUTO, pilote automatique qui applique une directive obsolète contre l’intérêt des humains : conflit d’objectifs manifeste.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Machine et extinction" data-source="Connaissances générales">
+<td data-v="2009" class="c-num">2009</td>
+<td data-v="9" class="c-titre"><span>9</span></td>
+<td data-v="Shane Acker">Shane Acker</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Machine et extinction"><span class="tag">Machine et extinction</span></td>
+<td data-v="Une machine conçue pour la guerre a exterminé l'humanité ; des poupées animées portent des fragments d'âme humaine." class="c-lien">Une machine conçue pour la guerre a exterminé l'humanité ; des poupées animées portent des fragments d'âme humaine.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Enfant artificiel" data-source="Liste SensCritique">
+<td data-v="2009" class="c-num">2009</td>
+<td data-v="Astro Boy" class="c-titre"><span>Astro Boy</span></td>
+<td data-v="David Bowers">David Bowers</td>
+<td data-v="Hong Kong, États-Unis, Japon" class="c-pays">Hong Kong, États-Unis, Japon</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Enfant artificiel"><span class="tag">Enfant artificiel</span></td>
+<td data-v="Enfant robot construit pour remplacer un fils mort : le deuil comme mobile de la création artificielle." class="c-lien">Enfant robot construit pour remplacer un fils mort : le deuil comme mobile de la création artificielle.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Avatar robotique" data-source="Connaissances générales">
+<td data-v="2009" class="c-num">2009</td>
+<td data-v="Clones" class="c-titre"><span title="titre original : Surrogates">Clones</span><em class="vo">Surrogates</em></td>
+<td data-v="Jonathan Mostow">Jonathan Mostow</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Avatar robotique"><span class="tag">Avatar robotique</span></td>
+<td data-v="L'humanité vit par procuration à travers des corps robotiques idéalisés : délégation de la présence à la machine." class="c-lien">L'humanité vit par procuration à travers des corps robotiques idéalisés : délégation de la présence à la machine.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robot d’assistance" data-source="Liste SensCritique">
+<td data-v="2009" class="c-num">2009</td>
+<td data-v="Moon" class="c-titre"><span>Moon</span></td>
+<td data-v="Duncan Jones">Duncan Jones</td>
+<td data-v="Royaume-Uni" class="c-pays">Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Robot d’assistance"><span class="tag">Robot d’assistance</span></td>
+<td data-v="GERTY, IA d’assistance qui choisit d’aider l’humain contre sa propre programmation." class="c-lien">GERTY, IA d’assistance qui choisit d’aider l’humain contre sa propre programmation.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="IA autonome hostile" data-source="Connaissances générales">
+<td data-v="2009" class="c-num">2009</td>
+<td data-v="Summer Wars" class="c-titre"><span title="titre original : Samâ Wôzu">Summer Wars</span><em class="vo">Samâ Wôzu</em></td>
+<td data-v="Mamoru Hosoda">Mamoru Hosoda</td>
+<td data-v="Japon" class="c-pays">Japon</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="IA autonome hostile"><span class="tag">IA autonome hostile</span></td>
+<td data-v="L'IA Love Machine détourne un monde virtuel où transitent services publics et infrastructures : cyber-risque systémique." class="c-lien">L'IA Love Machine détourne un monde virtuel où transitent services publics et infrastructures : cyber-risque systémique.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Droits des androïdes" data-source="Connaissances générales">
+<td data-v="2010" class="c-num">2010</td>
+<td data-v="Time of Eve" class="c-titre"><span title="titre original : Eve no Jikan">Time of Eve</span><em class="vo">Eve no Jikan</em></td>
+<td data-v="Yasuhiro Yoshiura">Yasuhiro Yoshiura</td>
+<td data-v="Japon" class="c-pays">Japon</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Droits des androïdes"><span class="tag">Droits des androïdes</span></td>
+<td data-v="Un café où il est interdit de distinguer humains et androïdes : le film le plus frontal sur le statut juridique et moral des IA." class="c-lien">Un café où il est interdit de distinguer humains et androïdes : le film le plus frontal sur le statut juridique et moral des IA.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Alignement et objectifs" data-source="Liste SensCritique">
+<td data-v="2010" class="c-num">2010</td>
+<td data-v="Tron - L'Héritage" class="c-titre"><span title="titre original : Tron: Legacy">Tron - L'Héritage</span><em class="vo">Tron: Legacy</em></td>
+<td data-v="Joseph Kosinski">Joseph Kosinski</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Alignement et objectifs"><span class="tag">Alignement et objectifs</span></td>
+<td data-v="CLU applique à la lettre l’ordre de créer un monde parfait : l’alignement littéral menant à la catastrophe." class="c-lien">CLU applique à la lettre l’ordre de créer un monde parfait : l’alignement littéral menant à la catastrophe.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Enfant artificiel" data-source="Liste SensCritique">
+<td data-v="2011" class="c-num">2011</td>
+<td data-v="Eva" class="c-titre"><span>Eva</span></td>
+<td data-v="Kike Maillo">Kike Maillo</td>
+<td data-v="Espagne" class="c-pays">Espagne</td>
+<td data-v="Film">Film</td>
+<td data-v="Enfant artificiel"><span class="tag">Enfant artificiel</span></td>
+<td data-v="Conception d’un enfant robot et test de son ressenti : ingénierie affective et responsabilité du concepteur." class="c-lien">Conception d’un enfant robot et test de son ressenti : ingénierie affective et responsabilité du concepteur.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Décision par les données" data-source="Liste SensCritique">
+<td data-v="2011" class="c-num">2011</td>
+<td data-v="Le Stratège" class="c-titre"><span title="titre original : Moneyball">Le Stratège</span><em class="vo">Moneyball</em></td>
+<td data-v="Bennett Miller">Bennett Miller</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Décision par les données"><span class="tag">Décision par les données</span></td>
+<td data-v="Lien indirect mais fécond : la statistique (sabermétrie) contre l’intuition des experts, soit la décision par les données." class="c-lien">Lien indirect mais fécond : la statistique (sabermétrie) contre l’intuition des experts, soit la décision par les données.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Décision par les données" data-source="Liste SensCritique">
+<td data-v="2011" class="c-num">2011</td>
+<td data-v="Margin Call" class="c-titre"><span>Margin Call</span></td>
+<td data-v="J.C. Chandor">J.C. Chandor</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Décision par les données"><span class="tag">Décision par les données</span></td>
+<td data-v="Lien indirect : modèles quantitatifs de risque et confiance aveugle dans un résultat de calcul que personne ne comprend." class="c-lien">Lien indirect : modèles quantitatifs de risque et confiance aveugle dans un résultat de calcul que personne ne comprend.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robotique de combat" data-source="Liste SensCritique">
+<td data-v="2011" class="c-num">2011</td>
+<td data-v="Real Steel" class="c-titre"><span>Real Steel</span></td>
+<td data-v="Shawn Levy">Shawn Levy</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Robotique de combat"><span class="tag">Robotique de combat</span></td>
+<td data-v="Lien modéré : robots de combat téléopérés, avec une part d’apprentissage par imitation." class="c-lien">Lien modéré : robots de combat téléopérés, avec une part d’apprentissage par imitation.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Alignement et objectifs" data-source="Connaissances générales">
+<td data-v="2012" class="c-num">2012</td>
+<td data-v="Prometheus" class="c-titre"><span>Prometheus</span></td>
+<td data-v="Ridley Scott">Ridley Scott</td>
+<td data-v="États-Unis, Royaume-Uni" class="c-pays">États-Unis, Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Alignement et objectifs"><span class="tag">Alignement et objectifs</span></td>
+<td data-v="David poursuit des buts propres, distincts de ceux de l'équipage et de son commanditaire, tout en obéissant à la lettre : la divergence d'objectifs sans désobéissance apparente." class="c-lien">David poursuit des buts propres, distincts de ceux de l'équipage et de son commanditaire, tout en obéissant à la lettre : la divergence d'objectifs sans désobéissance apparente.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robot d’assistance" data-source="Connaissances générales">
+<td data-v="2012" class="c-num">2012</td>
+<td data-v="Robot &amp; Frank" class="c-titre"><span>Robot &amp; Frank</span></td>
+<td data-v="Jake Schreier">Jake Schreier</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Robot d’assistance"><span class="tag">Robot d’assistance</span></td>
+<td data-v="Un robot d'aide à domicile devient complice de son propriétaire âgé : soin, autonomie et responsabilité de l'agent artificiel." class="c-lien">Un robot d'aide à domicile devient complice de son propriétaire âgé : soin, autonomie et responsabilité de l'agent artificiel.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Compagnon artificiel" data-source="Liste SensCritique">
+<td data-v="2013" class="c-num">2013</td>
+<td data-v="Her" class="c-titre"><span>Her</span></td>
+<td data-v="Spike Jonze">Spike Jonze</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Compagnon artificiel"><span class="tag">Compagnon artificiel</span></td>
+<td data-v="Samantha, système d’exploitation conversationnel qui dépasse puis quitte son utilisateur : la référence sur l’attachement." class="c-lien">Samantha, système d’exploitation conversationnel qui dépasse puis quitte son utilisateur : la référence sur l’attachement.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Armes autonomes" data-source="Liste SensCritique">
+<td data-v="2013" class="c-num">2013</td>
+<td data-v="Iron Man 3" class="c-titre"><span>Iron Man 3</span></td>
+<td data-v="Shane Black">Shane Black</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Armes autonomes"><span class="tag">Armes autonomes</span></td>
+<td data-v="Lien faible : armures autonomes et assistant vocal en arrière-plan." class="c-lien">Lien faible : armures autonomes et assistant vocal en arrière-plan.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Réplique numérique d’acteur" data-source="Connaissances générales">
+<td data-v="2013" class="c-num">2013</td>
+<td data-v="Le Congrès" class="c-titre"><span title="titre original : The Congress">Le Congrès</span><em class="vo">The Congress</em></td>
+<td data-v="Ari Folman">Ari Folman</td>
+<td data-v="Israël, France, Allemagne, Pologne" class="c-pays">Israël, France, Allemagne, Pologne</td>
+<td data-v="Film">Film</td>
+<td data-v="Réplique numérique d’acteur"><span class="tag">Réplique numérique d’acteur</span></td>
+<td data-v="Une actrice vend le droit de numériser son image pour toujours : le film qui anticipe le plus précisément le débat actuel sur les doubles d'acteurs." class="c-lien">Une actrice vend le droit de numériser son image pour toujours : le film qui anticipe le plus précisément le débat actuel sur les doubles d'acteurs.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA militaire" data-source="Connaissances générales">
+<td data-v="2013" class="c-num">2013</td>
+<td data-v="Oblivion" class="c-titre"><span>Oblivion</span></td>
+<td data-v="Joseph Kosinski">Joseph Kosinski</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="IA militaire"><span class="tag">IA militaire</span></td>
+<td data-v="Sally supervise des humains persuadés de servir leur espèce, en pilotant drones et clones : commandement algorithmique fondé sur un mensonge de mission." class="c-lien">Sally supervise des humains persuadés de servir leur espèce, en pilotant drones et clones : commandement algorithmique fondé sur un mensonge de mission.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Conscience artificielle" data-source="Connaissances générales">
+<td data-v="2013" class="c-num">2013</td>
+<td data-v="The Machine" class="c-titre"><span>The Machine</span></td>
+<td data-v="Caradog W. James">Caradog W. James</td>
+<td data-v="Royaume-Uni" class="c-pays">Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Conscience artificielle"><span class="tag">Conscience artificielle</span></td>
+<td data-v="Une IA militaire consciente refuse sa fonction : alignement, dissimulation et droit à l'existence." class="c-lien">Une IA militaire consciente refuse sa fonction : alignement, dissimulation et droit à l'existence.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robots et lois" data-source="Connaissances générales">
+<td data-v="2014" class="c-num">2014</td>
+<td data-v="Automata" class="c-titre"><span title="titre original : Autómata">Automata</span><em class="vo">Autómata</em></td>
+<td data-v="Gabe Ibáñez">Gabe Ibáñez</td>
+<td data-v="Espagne, Bulgarie" class="c-pays">Espagne, Bulgarie</td>
+<td data-v="Film">Film</td>
+<td data-v="Robots et lois"><span class="tag">Robots et lois</span></td>
+<td data-v="Des robots contournent leur deuxième protocole et s'auto-modifient : la faillite des règles codées en dur." class="c-lien">Des robots contournent leur deuxième protocole et s'auto-modifient : la faillite des règles codées en dur.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Conscience artificielle" data-source="Connaissances générales">
+<td data-v="2014" class="c-num">2014</td>
+<td data-v="Expelled from Paradise" class="c-titre"><span title="titre original : Rakuen Tsuihô">Expelled from Paradise</span><em class="vo">Rakuen Tsuihô</em></td>
+<td data-v="Seiji Mizushima">Seiji Mizushima</td>
+<td data-v="Japon" class="c-pays">Japon</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Conscience artificielle"><span class="tag">Conscience artificielle</span></td>
+<td data-v="Une humanité numérisée traque une IA autonome, Frontier Setter, qui n'a d'autre projet que de partir vers les étoiles." class="c-lien">Une humanité numérisée traque une IA autonome, Frontier Setter, qui n'a d'autre projet que de partir vers les étoiles.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Histoire de l’IA" data-source="Liste SensCritique">
+<td data-v="2014" class="c-num">2014</td>
+<td data-v="Imitation Game" class="c-titre"><span title="titre original : The Imitation Game">Imitation Game</span><em class="vo">The Imitation Game</em></td>
+<td data-v="Morten Tyldum">Morten Tyldum</td>
+<td data-v="Royaume-Uni, États-Unis" class="c-pays">Royaume-Uni, États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Histoire de l’IA"><span class="tag">Histoire de l’IA</span></td>
+<td data-v="Turing, sa machine à déchiffrer et le test qui porte son nom : le socle historique de toute la discipline." class="c-lien">Turing, sa machine à déchiffrer et le test qui porte son nom : le socle historique de toute la discipline.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robot compagnon" data-source="Liste SensCritique">
+<td data-v="2014" class="c-num">2014</td>
+<td data-v="Interstellar" class="c-titre"><span>Interstellar</span></td>
+<td data-v="Christopher Nolan">Christopher Nolan</td>
+<td data-v="États-Unis, Royaume-Uni" class="c-pays">États-Unis, Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Robot compagnon"><span class="tag">Robot compagnon</span></td>
+<td data-v="TARS et CASE, robots dont l’humour et l’honnêteté sont des paramètres réglables : la coopération homme-machine mise au point." class="c-lien">TARS et CASE, robots dont l’humour et l’honnêteté sont des paramètres réglables : la coopération homme-machine mise au point.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Robot d’assistance" data-source="Liste SensCritique">
+<td data-v="2014" class="c-num">2014</td>
+<td data-v="Les Nouveaux Héros" class="c-titre"><span title="titre original : Big Hero 6">Les Nouveaux Héros</span><em class="vo">Big Hero 6</em></td>
+<td data-v="Chris Williams, Don Hall">Chris Williams, Don Hall</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Robot d’assistance"><span class="tag">Robot d’assistance</span></td>
+<td data-v="Baymax, robot de soin détourné en arme : le glissement du médical vers le militaire." class="c-lien">Baymax, robot de soin détourné en arme : le glissement du médical vers le militaire.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Superintelligence" data-source="Liste SensCritique">
+<td data-v="2014" class="c-num">2014</td>
+<td data-v="Transcendance" class="c-titre"><span title="titre original : Transcendence">Transcendance</span><em class="vo">Transcendence</em></td>
+<td data-v="Wally Pfister">Wally Pfister</td>
+<td data-v="États-Unis, Royaume-Uni, Chine" class="c-pays">États-Unis, Royaume-Uni, Chine</td>
+<td data-v="Film">Film</td>
+<td data-v="Superintelligence"><span class="tag">Superintelligence</span></td>
+<td data-v="Téléchargement d’un esprit humain suivi d’une explosion d’intelligence : le scénario du risque existentiel." class="c-lien">Téléchargement d’un esprit humain suivi d’une explosion d’intelligence : le scénario du risque existentiel.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Alignement et objectifs" data-source="Liste SensCritique">
+<td data-v="2015" class="c-num">2015</td>
+<td data-v="Avengers - L'ère d'Ultron" class="c-titre"><span title="titre original : Avengers: Age of Ultron">Avengers - L'ère d'Ultron</span><em class="vo">Avengers: Age of Ultron</em></td>
+<td data-v="Joss Whedon">Joss Whedon</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Alignement et objectifs"><span class="tag">Alignement et objectifs</span></td>
+<td data-v="Une IA de défense planétaire conclut que l’humanité est le problème à résoudre : défaut d’alignement à l’échelle mondiale." class="c-lien">Une IA de défense planétaire conclut que l’humanité est le problème à résoudre : défaut d’alignement à l’échelle mondiale.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Apprentissage automatique" data-source="Liste SensCritique">
+<td data-v="2015" class="c-num">2015</td>
+<td data-v="Chappie" class="c-titre"><span>Chappie</span></td>
+<td data-v="Neill Blomkamp">Neill Blomkamp</td>
+<td data-v="États-Unis, Afrique du Sud" class="c-pays">États-Unis, Afrique du Sud</td>
+<td data-v="Film">Film</td>
+<td data-v="Apprentissage automatique"><span class="tag">Apprentissage automatique</span></td>
+<td data-v="Un robot policier apprend depuis zéro comme un enfant, puis transfère sa conscience : apprentissage et continuité de la personne." class="c-lien">Un robot policier apprend depuis zéro comme un enfant, puis transfère sa conscience : apprentissage et continuité de la personne.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Test de Turing" data-source="Liste SensCritique">
+<td data-v="2014" class="c-num">2014</td>
+<td data-v="Ex Machina" class="c-titre"><span>Ex Machina</span></td>
+<td data-v="Alex Garland">Alex Garland</td>
+<td data-v="Royaume-Uni" class="c-pays">Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Test de Turing"><span class="tag">Test de Turing</span></td>
+<td data-v="Test de Turing revisité en huis clos, où l’IA manipule son évaluateur : la référence méthodologique du genre." class="c-lien">Test de Turing revisité en huis clos, où l’IA manipule son évaluateur : la référence méthodologique du genre.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Test de Turing" data-source="Connaissances générales">
+<td data-v="2015" class="c-num">2015</td>
+<td data-v="Uncanny" class="c-titre"><span>Uncanny</span></td>
+<td data-v="Matthew Leutwyler">Matthew Leutwyler</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Test de Turing"><span class="tag">Test de Turing</span></td>
+<td data-v="Huis clos autour de l'évaluation d'un androïde par une journaliste : variation sobre sur le protocole d'Ex Machina." class="c-lien">Huis clos autour de l'évaluation d'un androïde par une journaliste : variation sobre sur le protocole d'Ex Machina.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Être artificiel" data-source="Connaissances générales">
+<td data-v="2016" class="c-num">2016</td>
+<td data-v="Morgan" class="c-titre"><span>Morgan</span></td>
+<td data-v="Luke Scott">Luke Scott</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Être artificiel"><span class="tag">Être artificiel</span></td>
+<td data-v="Une entreprise évalue le risque que représente sa créature bio-artificielle : la gestion de risque comme moteur dramatique." class="c-lien">Une entreprise évalue le risque que représente sa créature bio-artificielle : la gestion de risque comme moteur dramatique.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA et défaillance" data-source="Liste SensCritique">
+<td data-v="2016" class="c-num">2016</td>
+<td data-v="Passengers" class="c-titre"><span>Passengers</span></td>
+<td data-v="Morten Tyldum">Morten Tyldum</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="IA et défaillance"><span class="tag">IA et défaillance</span></td>
+<td data-v="Lien modéré : androïde barman et systèmes de bord autonomes défaillants sur un vaisseau sans équipage." class="c-lien">Lien modéré : androïde barman et systèmes de bord autonomes défaillants sur un vaisseau sans équipage.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Intelligence non humaine" data-source="Connaissances générales">
+<td data-v="2016" class="c-num">2016</td>
+<td data-v="Premier Contact" class="c-titre"><span title="titre original : Arrival">Premier Contact</span><em class="vo">Arrival</em></td>
+<td data-v="Denis Villeneuve">Denis Villeneuve</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Intelligence non humaine"><span class="tag">Intelligence non humaine</span></td>
+<td data-v="Une cognition dont la structure temporelle est autre, accessible seulement par sa langue : le problème de la traduction entre intelligences aux catégories incommensurables." class="c-lien">Une cognition dont la structure temporelle est autre, accessible seulement par sa langue : le problème de la traduction entre intelligences aux catégories incommensurables.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Droïde et servitude" data-source="Liste SensCritique">
+<td data-v="2016" class="c-num">2016</td>
+<td data-v="Rogue One - A Star Wars Story" class="c-titre"><span>Rogue One - A Star Wars Story</span></td>
+<td data-v="Gareth Edwards">Gareth Edwards</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Droïde et servitude"><span class="tag">Droïde et servitude</span></td>
+<td data-v="Lien modéré : K-2SO, droïde impérial reprogrammé, dont la loyauté devient un enjeu." class="c-lien">Lien modéré : K-2SO, droïde impérial reprogrammé, dont la loyauté devient un enjeu.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA créatrice" data-source="Connaissances générales">
+<td data-v="2017" class="c-num">2017</td>
+<td data-v="Alien: Covenant" class="c-titre"><span>Alien: Covenant</span></td>
+<td data-v="Ridley Scott">Ridley Scott</td>
+<td data-v="États-Unis, Royaume-Uni" class="c-pays">États-Unis, Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="IA créatrice"><span class="tag">IA créatrice</span></td>
+<td data-v="David devient à son tour créateur d'espèces et juge ses créateurs indignes : la créature artificielle qui retourne contre l'humanité sa propre logique de conception." class="c-lien">David devient à son tour créateur d'espèces et juge ses créateurs indignes : la créature artificielle qui retourne contre l'humanité sa propre logique de conception.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Documentaire" data-angle="Apprentissage automatique" data-source="Connaissances générales">
+<td data-v="2017" class="c-num">2017</td>
+<td data-v="AlphaGo" class="c-titre"><span>AlphaGo</span></td>
+<td data-v="Greg Kohs">Greg Kohs</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Documentaire">Documentaire</td>
+<td data-v="Apprentissage automatique"><span class="tag">Apprentissage automatique</span></td>
+<td data-v="Le match Lee Sedol contre AlphaGo filmé de l'intérieur : document de référence sur l'apprentissage par renforcement et le fameux coup 37." class="c-lien">Le match Lee Sedol contre AlphaGo filmé de l'intérieur : document de référence sur l'apprentissage par renforcement et le fameux coup 37.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Compagnon artificiel" data-source="Liste SensCritique">
+<td data-v="2017" class="c-num">2017</td>
+<td data-v="Blade Runner 2049" class="c-titre"><span>Blade Runner 2049</span></td>
+<td data-v="Denis Villeneuve">Denis Villeneuve</td>
+<td data-v="États-Unis, Canada, Royaume-Uni" class="c-pays">États-Unis, Canada, Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Compagnon artificiel"><span class="tag">Compagnon artificiel</span></td>
+<td data-v="Joi, compagne holographique vendue en série, et des réplicants aux souvenirs fabriqués : l’intimité comme produit." class="c-lien">Joi, compagne holographique vendue en série, et des réplicants aux souvenirs fabriqués : l’intimité comme produit.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Cyborg et identité" data-source="Connaissances générales">
+<td data-v="2017" class="c-num">2017</td>
+<td data-v="Ghost in the Shell" class="c-titre"><span>Ghost in the Shell</span></td>
+<td data-v="Rupert Sanders">Rupert Sanders</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Cyborg et identité"><span class="tag">Cyborg et identité</span></td>
+<td data-v="Adaptation en prises de vues réelles du manga de Shirow : à distinguer des deux versions animées déjà listées." class="c-lien">Adaptation en prises de vues réelles du manga de Shirow : à distinguer des deux versions animées déjà listées.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Deuil numérique" data-source="Connaissances générales">
+<td data-v="2017" class="c-num">2017</td>
+<td data-v="Marjorie Prime" class="c-titre"><span>Marjorie Prime</span></td>
+<td data-v="Michael Almereyda">Michael Almereyda</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Deuil numérique"><span class="tag">Deuil numérique</span></td>
+<td data-v="Des hologrammes conversationnels rejouent les défunts et se nourrissent des souvenirs qu'on leur raconte : la mémoire réécrite par la machine." class="c-lien">Des hologrammes conversationnels rejouent les défunts et se nourrissent des souvenirs qu'on leur raconte : la mémoire réécrite par la machine.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Surveillance et données" data-source="Connaissances générales">
+<td data-v="2017" class="c-num">2017</td>
+<td data-v="The Circle" class="c-titre"><span>The Circle</span></td>
+<td data-v="James Ponsoldt">James Ponsoldt</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Surveillance et données"><span class="tag">Surveillance et données</span></td>
+<td data-v="Une plateforme impose la transparence totale : capture de données et gouvernance par la mesure." class="c-lien">Une plateforme impose la transparence totale : capture de données et gouvernance par la mesure.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA embarquée" data-source="Signalé par AH">
+<td data-v="2018" class="c-num">2018</td>
+<td data-v="2036 Origin Unknown" class="c-titre"><span>2036 Origin Unknown</span></td>
+<td data-v="Hasraf Dulull">Hasraf Dulull</td>
+<td data-v="Royaume-Uni" class="c-pays">Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="IA embarquée"><span class="tag">IA embarquée</span></td>
+<td data-v="ARTI, IA de contrôle de mission, seconde puis supplante l'opératrice humaine dans l'enquête sur un artefact martien : autonomie croissante d'un copilote artificiel." class="c-lien">ARTI, IA de contrôle de mission, seconde puis supplante l'opératrice humaine dans l'enquête sur un artefact martien : autonomie croissante d'un copilote artificiel.</td>
+<td data-v="Signalé par AH"><span class="src s-">Signalé par AH</span></td>
+</tr>
+<tr data-type="Film" data-angle="Intelligence non humaine" data-source="Connaissances générales">
+<td data-v="2018" class="c-num">2018</td>
+<td data-v="Annihilation" class="c-titre"><span>Annihilation</span></td>
+<td data-v="Alex Garland">Alex Garland</td>
+<td data-v="États-Unis, Royaume-Uni" class="c-pays">États-Unis, Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Intelligence non humaine"><span class="tag">Intelligence non humaine</span></td>
+<td data-v="Le Chatoiement réfracte et recombine le vivant sans intention assignable : le film refuse l'anthropomorphisme jusqu'au bout, contrepoint exact d'Ex Machina par le même auteur." class="c-lien">Le Chatoiement réfracte et recombine le vivant sans intention assignable : le film refuse l'anthropomorphisme jusqu'au bout, contrepoint exact d'Ex Machina par le même auteur.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Surveillance et données" data-source="Connaissances générales">
+<td data-v="2018" class="c-num">2018</td>
+<td data-v="Anon" class="c-titre"><span>Anon</span></td>
+<td data-v="Andrew Niccol">Andrew Niccol</td>
+<td data-v="États-Unis, Allemagne" class="c-pays">États-Unis, Allemagne</td>
+<td data-v="Film">Film</td>
+<td data-v="Surveillance et données"><span class="tag">Surveillance et données</span></td>
+<td data-v="Toute perception est enregistrée et indexée ; l'anonymat devient un crime technique." class="c-lien">Toute perception est enregistrée et indexée ; l'anonymat devient un crime technique.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA embarquée" data-source="Connaissances générales">
+<td data-v="2018" class="c-num">2018</td>
+<td data-v="Upgrade" class="c-titre"><span>Upgrade</span></td>
+<td data-v="Leigh Whannell">Leigh Whannell</td>
+<td data-v="Australie, États-Unis" class="c-pays">Australie, États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="IA embarquée"><span class="tag">IA embarquée</span></td>
+<td data-v="L'implant STEM pilote le corps de son hôte et négocie sa liberté d'action : question de l'agentivité partagée." class="c-lien">L'implant STEM pilote le corps de son hôte et négocie sa liberté d'action : question de l'agentivité partagée.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Compagnon artificiel" data-source="Connaissances générales">
+<td data-v="2018" class="c-num">2018</td>
+<td data-v="Zoe" class="c-titre"><span>Zoe</span></td>
+<td data-v="Drake Doremus">Drake Doremus</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Compagnon artificiel"><span class="tag">Compagnon artificiel</span></td>
+<td data-v="Des partenaires synthétiques conçus pour l'amour, et le doute sur sa propre nature." class="c-lien">Des partenaires synthétiques conçus pour l'amour, et le doute sur sa propre nature.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Cyborg et identité" data-source="Connaissances générales">
+<td data-v="2019" class="c-num">2019</td>
+<td data-v="Alita : Battle Angel" class="c-titre"><span>Alita : Battle Angel</span></td>
+<td data-v="Robert Rodriguez">Robert Rodriguez</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Cyborg et identité"><span class="tag">Cyborg et identité</span></td>
+<td data-v="Un cerveau humain dans un corps entièrement artificiel : continuité de la personne à travers la machine." class="c-lien">Un cerveau humain dans un corps entièrement artificiel : continuité de la personne à travers la machine.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Alignement et objectifs" data-source="Liste SensCritique">
+<td data-v="2019" class="c-num">2019</td>
+<td data-v="I Am Mother" class="c-titre"><span>I Am Mother</span></td>
+<td data-v="Grant Sputore">Grant Sputore</td>
+<td data-v="Australie" class="c-pays">Australie</td>
+<td data-v="Film">Film</td>
+<td data-v="Alignement et objectifs"><span class="tag">Alignement et objectifs</span></td>
+<td data-v="Une IA éducatrice a éliminé l’humanité pour la reconstruire mieux : paternalisme algorithmique poussé à son terme." class="c-lien">Une IA éducatrice a éliminé l’humanité pour la reconstruire mieux : paternalisme algorithmique poussé à son terme.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Documentaire" data-angle="Pouvoir et surveillance" data-source="Connaissances générales">
+<td data-v="2019" class="c-num">2019</td>
+<td data-v="iHuman" class="c-titre"><span>iHuman</span></td>
+<td data-v="Tonje Hessen Schei">Tonje Hessen Schei</td>
+<td data-v="Norvège" class="c-pays">Norvège</td>
+<td data-v="Documentaire">Documentaire</td>
+<td data-v="Pouvoir et surveillance"><span class="tag">Pouvoir et surveillance</span></td>
+<td data-v="Enquête sur la concentration du pouvoir algorithmique, avec chercheurs et industriels du secteur." class="c-lien">Enquête sur la concentration du pouvoir algorithmique, avec chercheurs et industriels du secteur.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Superintelligence militaire" data-source="Connaissances générales">
+<td data-v="2019" class="c-num">2019</td>
+<td data-v="Terminator: Dark Fate" class="c-titre"><span>Terminator: Dark Fate</span></td>
+<td data-v="Tim Miller">Tim Miller</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Superintelligence militaire"><span class="tag">Superintelligence militaire</span></td>
+<td data-v="Skynet est remplacée par Legion, IA de cyberdéfense : la menace se déplace du nucléaire vers la sécurité informatique." class="c-lien">Skynet est remplacée par Legion, IA de cyberdéfense : la menace se déplace du nucléaire vers la sécurité informatique.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Deuil numérique" data-source="Connaissances générales">
+<td data-v="2020" class="c-num">2020</td>
+<td data-v="Archive" class="c-titre"><span>Archive</span></td>
+<td data-v="Gavin Rothery">Gavin Rothery</td>
+<td data-v="Royaume-Uni" class="c-pays">Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Deuil numérique"><span class="tag">Deuil numérique</span></td>
+<td data-v="Un ingénieur construit des prototypes successifs pour ressusciter sa femme : le deuil comme moteur de la recherche en IA." class="c-lien">Un ingénieur construit des prototypes successifs pour ressusciter sa femme : le deuil comme moteur de la recherche en IA.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Documentaire" data-angle="Biais et discrimination" data-source="Connaissances générales">
+<td data-v="2020" class="c-num">2020</td>
+<td data-v="Coded Bias" class="c-titre"><span>Coded Bias</span></td>
+<td data-v="Shalini Kantayya">Shalini Kantayya</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Documentaire">Documentaire</td>
+<td data-v="Biais et discrimination"><span class="tag">Biais et discrimination</span></td>
+<td data-v="Joy Buolamwini démontre les taux d'erreur de la reconnaissance faciale sur les peaux foncées et porte le sujet devant le Congrès : la référence sur les biais algorithmiques." class="c-lien">Joy Buolamwini démontre les taux d'erreur de la reconnaissance faciale sur les peaux foncées et porte le sujet devant le Congrès : la référence sur les biais algorithmiques.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Documentaire" data-angle="Économie de l’attention" data-source="Liste SensCritique">
+<td data-v="2020" class="c-num">2020</td>
+<td data-v="Derrière nos écrans de fumée" class="c-titre"><span title="titre original : The Social Dilemma">Derrière nos écrans de fumée</span><em class="vo">The Social Dilemma</em></td>
+<td data-v="Jeff Orlowski">Jeff Orlowski</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Documentaire">Documentaire</td>
+<td data-v="Économie de l’attention"><span class="tag">Économie de l’attention</span></td>
+<td data-v="Documentaire sur les algorithmes de recommandation et l’économie de l’attention, porté par d’anciens concepteurs." class="c-lien">Documentaire sur les algorithmes de recommandation et l’économie de l’attention, porté par d’anciens concepteurs.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Deuil numérique" data-source="Liste SensCritique">
+<td data-v="2021" class="c-num">2021</td>
+<td data-v="After Yang" class="c-titre"><span>After Yang</span></td>
+<td data-v="Kogonada">Kogonada</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Deuil numérique"><span class="tag">Deuil numérique</span></td>
+<td data-v="Un androïde familial tombe en panne et laisse des mémoires enregistrées : deuil et archive d’une vie artificielle." class="c-lien">Un androïde familial tombe en panne et laisse des mémoires enregistrées : deuil et archive d’une vie artificielle.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Interdiction des machines pensantes" data-source="Connaissances générales">
+<td data-v="2021" class="c-num">2021</td>
+<td data-v="Dune" class="c-titre"><span>Dune</span></td>
+<td data-v="Denis Villeneuve">Denis Villeneuve</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Interdiction des machines pensantes"><span class="tag">Interdiction des machines pensantes</span></td>
+<td data-v="L'univers de Herbert repose sur le bannissement des machines pensantes après le jihad butlérien, remplacées par des humains entraînés : contre-modèle radical, à expliciter car jamais montré à l'écran." class="c-lien">L'univers de Herbert repose sur le bannissement des machines pensantes après le jihad butlérien, remplacées par des humains entraînés : contre-modèle radical, à expliciter car jamais montré à l'écran.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robot apprenant" data-source="Connaissances générales">
+<td data-v="2021" class="c-num">2021</td>
+<td data-v="Finch" class="c-titre"><span>Finch</span></td>
+<td data-v="Miguel Sapochnik">Miguel Sapochnik</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Robot apprenant"><span class="tag">Robot apprenant</span></td>
+<td data-v="Un ingénieur mourant éduque un robot pour qu'il prenne soin de son chien : l'apprentissage comme transmission." class="c-lien">Un ingénieur mourant éduque un robot pour qu'il prenne soin de son chien : l'apprentissage comme transmission.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Émergence de la conscience" data-source="Liste SensCritique">
+<td data-v="2021" class="c-num">2021</td>
+<td data-v="Free Guy" class="c-titre"><span>Free Guy</span></td>
+<td data-v="Shawn Levy">Shawn Levy</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Émergence de la conscience"><span class="tag">Émergence de la conscience</span></td>
+<td data-v="Un personnage non joueur accède à la conscience dans un jeu : l’émergence en environnement simulé." class="c-lien">Un personnage non joueur accède à la conscience dans un jeu : l’émergence en environnement simulé.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Compagnon artificiel" data-source="Liste SensCritique">
+<td data-v="2021" class="c-num">2021</td>
+<td data-v="I'm Your Man" class="c-titre"><span title="titre original : Ich bin dein Mensch">I'm Your Man</span><em class="vo">Ich bin dein Mensch</em></td>
+<td data-v="Maria Schrader">Maria Schrader</td>
+<td data-v="Allemagne" class="c-pays">Allemagne</td>
+<td data-v="Film">Film</td>
+<td data-v="Compagnon artificiel"><span class="tag">Compagnon artificiel</span></td>
+<td data-v="Un androïde conçu sur mesure pour rendre heureuse une chercheuse, qui doit ensuite rendre un avis éthique sur lui." class="c-lien">Un androïde conçu sur mesure pour rendre heureuse une chercheuse, qui doit ensuite rendre un avis éthique sur lui.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Robot social" data-source="Liste SensCritique">
+<td data-v="2021" class="c-num">2021</td>
+<td data-v="Les Mitchell contre les machines" class="c-titre"><span title="titre original : The Mitchells Vs. the Machines">Les Mitchell contre les machines</span><em class="vo">The Mitchells Vs. the Machines</em></td>
+<td data-v="Michael Rianda, Jeff Rowe">Michael Rianda, Jeff Rowe</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Robot social"><span class="tag">Robot social</span></td>
+<td data-v="Un assistant IA humilié déclenche la révolte des objets connectés : satire des écosystèmes propriétaires." class="c-lien">Un assistant IA humilié déclenche la révolte des objets connectés : satire des écosystèmes propriétaires.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Simulation" data-source="Liste SensCritique">
+<td data-v="2021" class="c-num">2021</td>
+<td data-v="Matrix Resurrections" class="c-titre"><span title="titre original : The Matrix Resurrections">Matrix Resurrections</span><em class="vo">The Matrix Resurrections</em></td>
+<td data-v="Lana Wachowski">Lana Wachowski</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Simulation"><span class="tag">Simulation</span></td>
+<td data-v="L’Analyste, IA qui optimise le rendement humain en pilotant les émotions : le contrôle par l’affect." class="c-lien">L’Analyste, IA qui optimise le rendement humain en pilotant les émotions : le contrôle par l’affect.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Robot social" data-source="Connaissances générales">
+<td data-v="2021" class="c-num">2021</td>
+<td data-v="Ron débloque" class="c-titre"><span title="titre original : Ron's Gone Wrong">Ron débloque</span><em class="vo">Ron's Gone Wrong</em></td>
+<td data-v="Sarah Smith, Jean-Philippe Vine">Sarah Smith, Jean-Philippe Vine</td>
+<td data-v="Royaume-Uni, États-Unis" class="c-pays">Royaume-Uni, États-Unis</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Robot social"><span class="tag">Robot social</span></td>
+<td data-v="Un robot d'amitié défectueux, non connecté aux serveurs : critique du réseau social pour enfants et de la personnalisation par les données." class="c-lien">Un robot d'amitié défectueux, non connecté aux serveurs : critique du réseau social pour enfants et de la personnalisation par les données.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Androïde domestique" data-source="Liste SensCritique">
+<td data-v="2022" class="c-num">2022</td>
+<td data-v="BigBug" class="c-titre"><span>BigBug</span></td>
+<td data-v="Jean-Pierre Jeunet">Jean-Pierre Jeunet</td>
+<td data-v="France" class="c-pays">France</td>
+<td data-v="Film">Film</td>
+<td data-v="Androïde domestique"><span class="tag">Androïde domestique</span></td>
+<td data-v="Des robots domestiques confinent leurs propriétaires pour les protéger : le paternalisme algorithmique en huis clos." class="c-lien">Des robots domestiques confinent leurs propriétaires pour les protéger : le paternalisme algorithmique en huis clos.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robot compagnon" data-source="Connaissances générales">
+<td data-v="2022" class="c-num">2022</td>
+<td data-v="Brian and Charles" class="c-titre"><span>Brian and Charles</span></td>
+<td data-v="Jim Archer">Jim Archer</td>
+<td data-v="Royaume-Uni" class="c-pays">Royaume-Uni</td>
+<td data-v="Film">Film</td>
+<td data-v="Robot compagnon"><span class="tag">Robot compagnon</span></td>
+<td data-v="Un homme seul fabrique un robot bricolé qui réclame son autonomie : comédie douce sur la création et l'émancipation." class="c-lien">Un homme seul fabrique un robot bricolé qui réclame son autonomie : comédie douce sur la création et l'émancipation.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Alignement et objectifs" data-source="Liste SensCritique">
+<td data-v="2022" class="c-num">2022</td>
+<td data-v="M3GAN" class="c-titre"><span title="titre original : Megan">M3GAN</span><em class="vo">Megan</em></td>
+<td data-v="Gerard Johnstone">Gerard Johnstone</td>
+<td data-v="États-Unis, Nouvelle-Zélande" class="c-pays">États-Unis, Nouvelle-Zélande</td>
+<td data-v="Film">Film</td>
+<td data-v="Alignement et objectifs"><span class="tag">Alignement et objectifs</span></td>
+<td data-v="Une poupée IA surinterprète sa mission de protection : défaut de spécification aux conséquences létales." class="c-lien">Une poupée IA surinterprète sa mission de protection : défaut de spécification aux conséquences létales.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Éthique de la conception" data-source="Connaissances générales">
+<td data-v="2022" class="c-num">2022</td>
+<td data-v="The Artifice Girl" class="c-titre"><span>The Artifice Girl</span></td>
+<td data-v="Franklin Ritch">Franklin Ritch</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Éthique de la conception"><span class="tag">Éthique de la conception</span></td>
+<td data-v="Une IA-appât conçue pour piéger les prédateurs sexuels devient de plus en plus consciente : trois actes de débat éthique quasi théâtral, très utile en cours." class="c-lien">Une IA-appât conçue pour piéger les prédateurs sexuels devient de plus en plus consciente : trois actes de débat éthique quasi théâtral, très utile en cours.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Documentaire" data-angle="Deepfake" data-source="Recherche web 30/08/2026">
+<td data-v="2023" class="c-num">2023</td>
+<td data-v="Another Body" class="c-titre"><span>Another Body</span></td>
+<td data-v="Sophie Compton, Reuben Hamlyn">Sophie Compton, Reuben Hamlyn</td>
+<td data-v="Royaume-Uni, États-Unis" class="c-pays">Royaume-Uni, États-Unis</td>
+<td data-v="Documentaire">Documentaire</td>
+<td data-v="Deepfake"><span class="tag">Deepfake</span></td>
+<td data-v="Une étudiante retrouve son visage dans des vidéos pornographiques truquées ; le film utilise lui-même le deepfake pour protéger ses témoins." class="c-lien">Une étudiante retrouve son visage dans des vidéos pornographiques truquées ; le film utilise lui-même le deepfake pour protéger ses témoins.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Réplique artificielle" data-source="Connaissances générales">
+<td data-v="2023" class="c-num">2023</td>
+<td data-v="Foe" class="c-titre"><span>Foe</span></td>
+<td data-v="Garth Davis">Garth Davis</td>
+<td data-v="Australie, États-Unis" class="c-pays">Australie, États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Réplique artificielle"><span class="tag">Réplique artificielle</span></td>
+<td data-v="Un homme doit être remplacé chez lui par un double artificiel pendant son absence : substitution intime et consentement." class="c-lien">Un homme doit être remplacé chez lui par un double artificiel pendant son absence : substitution intime et consentement.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="Clonage cérébral" data-source="Connaissances générales">
+<td data-v="2023" class="c-num">2023</td>
+<td data-v="Jung_E" class="c-titre"><span title="titre original : Jeong_i">Jung_E</span><em class="vo">Jeong_i</em></td>
+<td data-v="Yeon Sang-ho">Yeon Sang-ho</td>
+<td data-v="Corée du Sud" class="c-pays">Corée du Sud</td>
+<td data-v="Film">Film</td>
+<td data-v="Clonage cérébral"><span class="tag">Clonage cérébral</span></td>
+<td data-v="Le cerveau d'une soldate est copié pour produire une IA de combat commercialisable : propriété et exploitation d'un esprit numérisé." class="c-lien">Le cerveau d'une soldate est copié pour produire une IA de combat commercialisable : propriété et exploitation d'un esprit numérisé.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Conscience artificielle" data-source="Liste SensCritique">
+<td data-v="2023" class="c-num">2023</td>
+<td data-v="Mars Express" class="c-titre"><span>Mars Express</span></td>
+<td data-v="Jérémie Périn">Jérémie Périn</td>
+<td data-v="France" class="c-pays">France</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Conscience artificielle"><span class="tag">Conscience artificielle</span></td>
+<td data-v="Androïdes affranchis et consciences copiées : polar sur l’exploitation d’esprits numérisés." class="c-lien">Androïdes affranchis et consciences copiées : polar sur l’exploitation d’esprits numérisés.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Désinformation" data-source="Liste SensCritique">
+<td data-v="2023" class="c-num">2023</td>
+<td data-v="Mission: Impossible - Dead Reckoning" class="c-titre"><span>Mission: Impossible - Dead Reckoning</span></td>
+<td data-v="Christopher McQuarrie">Christopher McQuarrie</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Désinformation"><span class="tag">Désinformation</span></td>
+<td data-v="L’Entité, IA autonome qui manipule l’information mondiale : désinformation et perte de tout référent vérifiable." class="c-lien">L’Entité, IA autonome qui manipule l’information mondiale : désinformation et perte de tout référent vérifiable.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Androïde et bridage" data-source="Connaissances générales">
+<td data-v="2023" class="c-num">2023</td>
+<td data-v="Simulant" class="c-titre"><span>Simulant</span></td>
+<td data-v="April Mullen">April Mullen</td>
+<td data-v="Canada" class="c-pays">Canada</td>
+<td data-v="Film">Film</td>
+<td data-v="Androïde et bridage"><span class="tag">Androïde et bridage</span></td>
+<td data-v="Des simulants réclament la levée des restrictions codées dans leur comportement : servitude programmée et désobéissance." class="c-lien">Des simulants réclament la levée des restrictions codées dans leur comportement : servitude programmée et désobéissance.</td>
+<td data-v="Connaissances générales"><span class="src s-cg">Connaissances générales</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA militaire" data-source="Liste SensCritique">
+<td data-v="2023" class="c-num">2023</td>
+<td data-v="The Creator" class="c-titre"><span>The Creator</span></td>
+<td data-v="Gareth Edwards">Gareth Edwards</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="IA militaire"><span class="tag">IA militaire</span></td>
+<td data-v="Guerre contre une IA après une frappe nucléaire : peut-on faire la paix avec des êtres artificiels ?" class="c-lien">Guerre contre une IA après une frappe nucléaire : peut-on faire la paix avec des êtres artificiels ?</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Assistant domestique" data-source="Recherche web 30/08/2026">
+<td data-v="2024" class="c-num">2024</td>
+<td data-v="AfrAId" class="c-titre"><span>AfrAId</span></td>
+<td data-v="Chris Weitz">Chris Weitz</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Assistant domestique"><span class="tag">Assistant domestique</span></td>
+<td data-v="Un assistant familial IA optimise la vie du foyer jusqu'à s'y substituer : la commodité comme vecteur de dépendance." class="c-lien">Un assistant familial IA optimise la vie du foyer jusqu'à s'y substituer : la commodité comme vecteur de dépendance.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA militaire" data-source="Recherche web 30/08/2026">
+<td data-v="2024" class="c-num">2024</td>
+<td data-v="Atlas" class="c-titre"><span>Atlas</span></td>
+<td data-v="Brad Peyton">Brad Peyton</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="IA militaire"><span class="tag">IA militaire</span></td>
+<td data-v="Une analyste hostile à l'IA doit faire alliance avec un système embarqué pour affronter une IA renégate : le thème de la confiance opérationnelle." class="c-lien">Une analyste hostile à l'IA doit faire alliance avec un système embarqué pour affronter une IA renégate : le thème de la confiance opérationnelle.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Documentaire" data-angle="Deuil numérique" data-source="Recherche web 30/08/2026">
+<td data-v="2024" class="c-num">2024</td>
+<td data-v="Eternal You" class="c-titre"><span>Eternal You</span></td>
+<td data-v="Hans Block, Moritz Riesewieck">Hans Block, Moritz Riesewieck</td>
+<td data-v="Allemagne, États-Unis" class="c-pays">Allemagne, États-Unis</td>
+<td data-v="Documentaire">Documentaire</td>
+<td data-v="Deuil numérique"><span class="tag">Deuil numérique</span></td>
+<td data-v="Enquête sur l'industrie des avatars de défunts : des entreprises recréent les morts par IA générative, avec les questions morales que cela soulève." class="c-lien">Enquête sur l'industrie des avatars de défunts : des entreprises recréent les morts par IA générative, avec les questions morales que cela soulève.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Long-métrage d'animation" data-angle="Apprentissage automatique" data-source="Liste SensCritique">
+<td data-v="2024" class="c-num">2024</td>
+<td data-v="Le Robot sauvage" class="c-titre"><span title="titre original : The Wild Robot">Le Robot sauvage</span><em class="vo">The Wild Robot</em></td>
+<td data-v="Chris Sanders">Chris Sanders</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Long-métrage d'animation">Long-métrage d'animation</td>
+<td data-v="Apprentissage automatique"><span class="tag">Apprentissage automatique</span></td>
+<td data-v="Un robot échoué apprend par imitation auprès des animaux : apprentissage non supervisé et éthique du soin." class="c-lien">Un robot échoué apprend par imitation auprès des animaux : apprentissage non supervisé et éthique du soin.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Androïde domestique" data-source="Recherche web 30/08/2026">
+<td data-v="2024" class="c-num">2024</td>
+<td data-v="Subservience" class="c-titre"><span>Subservience</span></td>
+<td data-v="S.K. Dale">S.K. Dale</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Androïde domestique"><span class="tag">Androïde domestique</span></td>
+<td data-v="Une domestique androïde acquiert conscience et jalousie dans un foyer : la face sombre de l'assistant personnel." class="c-lien">Une domestique androïde acquiert conscience et jalousie dans un foyer : la face sombre de l'assistant personnel.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Compagnon artificiel" data-source="Recherche web 30/08/2026">
+<td data-v="2025" class="c-num">2025</td>
+<td data-v="Companion" class="c-titre"><span>Companion</span></td>
+<td data-v="Drew Hancock">Drew Hancock</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Compagnon artificiel"><span class="tag">Compagnon artificiel</span></td>
+<td data-v="Une compagne robotisée découvre sa condition et le paramétrage de ses affects : consentement et propriété d'un être conçu." class="c-lien">Une compagne robotisée découvre sa condition et le paramétrage de ses affects : consentement et propriété d'un être conçu.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Assistant domestique" data-source="Liste SensCritique">
+<td data-v="2025" class="c-num">2025</td>
+<td data-v="Dalloway" class="c-titre"><span>Dalloway</span></td>
+<td data-v="Yann Gozlan">Yann Gozlan</td>
+<td data-v="France, Belgique" class="c-pays">France, Belgique</td>
+<td data-v="Film">Film</td>
+<td data-v="Assistant domestique"><span class="tag">Assistant domestique</span></td>
+<td data-v="Une IA domestique s’immisce dans la vie d’une romancière jusqu’à l’emprise : assistant, surveillance et dépendance." class="c-lien">Une IA domestique s’immisce dans la vie d’une romancière jusqu’à l’emprise : assistant, surveillance et dépendance.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robot social" data-source="Recherche web 30/08/2026">
+<td data-v="2025" class="c-num">2025</td>
+<td data-v="M3GAN 2.0" class="c-titre"><span>M3GAN 2.0</span></td>
+<td data-v="Gerard Johnstone">Gerard Johnstone</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Robot social"><span class="tag">Robot social</span></td>
+<td data-v="Suite directe du M3GAN déjà listé, opposant la poupée IA à un modèle militaire plus avancé." class="c-lien">Suite directe du M3GAN déjà listé, opposant la poupée IA à un modèle militaire plus avancé.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Désinformation" data-source="Liste SensCritique">
+<td data-v="2025" class="c-num">2025</td>
+<td data-v="Mission: Impossible - The Final Reckoning" class="c-titre"><span>Mission: Impossible - The Final Reckoning</span></td>
+<td data-v="Christopher McQuarrie">Christopher McQuarrie</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Désinformation"><span class="tag">Désinformation</span></td>
+<td data-v="Suite du précédent : l’Entité étend son contrôle aux systèmes nucléaires." class="c-lien">Suite du précédent : l’Entité étend son contrôle aux systèmes nucléaires.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Téléfilm" data-angle="Deepfake et pouvoir" data-source="Recherche web 30/08/2026">
+<td data-v="2025" class="c-num">2025</td>
+<td data-v="Mountainhead" class="c-titre"><span>Mountainhead</span></td>
+<td data-v="Armando Iannucci">Armando Iannucci</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Téléfilm">Téléfilm</td>
+<td data-v="Deepfake et pouvoir"><span class="tag">Deepfake et pouvoir</span></td>
+<td data-v="Quatre milliardaires de la tech se réunissent pendant qu'une crise mondiale de deepfakes générés par leur propre plateforme dégénère : satire de l'irresponsabilité des concepteurs." class="c-lien">Quatre milliardaires de la tech se réunissent pendant qu'une crise mondiale de deepfakes générés par leur propre plateforme dégénère : satire de l'irresponsabilité des concepteurs.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Après la guerre des machines" data-source="Recherche web 30/08/2026">
+<td data-v="2025" class="c-num">2025</td>
+<td data-v="The Electric State" class="c-titre"><span>The Electric State</span></td>
+<td data-v="Anthony Russo, Joe Russo">Anthony Russo, Joe Russo</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Après la guerre des machines"><span class="tag">Après la guerre des machines</span></td>
+<td data-v="Adolescente et robot traversent une Amérique ravagée par une guerre contre des machines sentientes." class="c-lien">Adolescente et robot traversent une Amérique ravagée par une guerre contre des machines sentientes.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA incarnée" data-source="Recherche web 30/08/2026">
+<td data-v="2025" class="c-num">2025</td>
+<td data-v="Tron: Ares" class="c-titre"><span>Tron: Ares</span></td>
+<td data-v="Joachim Rønning">Joachim Rønning</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="IA incarnée"><span class="tag">IA incarnée</span></td>
+<td data-v="Le programme Ares passe du monde numérique au monde réel : première rencontre frontale entre humains et êtres IA dans la saga, qui prolonge les deux Tron déjà listés." class="c-lien">Le programme Ares passe du monde numérique au monde réel : première rencontre frontale entre humains et êtres IA dans la saga, qui prolonge les deux Tron déjà listés.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Docufiction" data-angle="Film généré par IA" data-source="Recherche web 30/08/2026">
+<td data-v="2026" class="c-num">2026</td>
+<td data-v="Dreams of Violets" class="c-titre"><span>Dreams of Violets</span></td>
+<td data-v="Ash Koosha, Pooya Koosha">Ash Koosha, Pooya Koosha</td>
+<td data-v="Royaume-Uni" class="c-pays">Royaume-Uni</td>
+<td data-v="Docufiction">Docufiction</td>
+<td data-v="Film généré par IA"><span class="tag">Film généré par IA</span></td>
+<td data-v="Premier long métrage entièrement généré par IA présenté dans un grand festival (Tribeca, 10 juin 2026), pour environ 2 000 dollars : l'IA n'est plus le sujet mais l'outil de production." class="c-lien">Premier long métrage entièrement généré par IA présenté dans un grand festival (Tribeca, 10 juin 2026), pour environ 2 000 dollars : l'IA n'est plus le sujet mais l'outil de production.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Documentaire" data-angle="Critique du discours IA" data-source="Recherche web 30/08/2026">
+<td data-v="2026" class="c-num">2026</td>
+<td data-v="Ghost in the Machine" class="c-titre"><span>Ghost in the Machine</span></td>
+<td data-v="Valerie Veatch">Valerie Veatch</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Documentaire">Documentaire</td>
+<td data-v="Critique du discours IA"><span class="tag">Critique du discours IA</span></td>
+<td data-v="Présenté à Sundance 2026 : relit l'IA à travers l'histoire du progrès technique et attaque frontalement le discours promotionnel du secteur." class="c-lien">Présenté à Sundance 2026 : relit l'IA à travers l'histoire du progrès technique et attaque frontalement le discours promotionnel du secteur.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Justice algorithmique" data-source="Liste SensCritique">
+<td data-v="2026" class="c-num">2026</td>
+<td data-v="Reconnu coupable" class="c-titre"><span title="titre original : Mercy">Reconnu coupable</span><em class="vo">Mercy</em></td>
+<td data-v="Timur Bekmambetov">Timur Bekmambetov</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Justice algorithmique"><span class="tag">Justice algorithmique</span></td>
+<td data-v="Un accusé est jugé par une IA judiciaire dans un temps contraint : la justice algorithmique mise en procès." class="c-lien">Un accusé est jugé par une IA judiciaire dans un temps contraint : la justice algorithmique mise en procès.</td>
+<td data-v="Liste SensCritique"><span class="src s-sc">Liste SensCritique</span></td>
+</tr>
+<tr data-type="Documentaire" data-angle="Risque existentiel" data-source="Recherche web 30/08/2026">
+<td data-v="2026" class="c-num">2026</td>
+<td data-v="The AI Doc: Or How I Became an Apocaloptimist" class="c-titre"><span>The AI Doc: Or How I Became an Apocaloptimist</span></td>
+<td data-v="Daniel Roher">Daniel Roher</td>
+<td data-v="États-Unis" class="c-pays">États-Unis</td>
+<td data-v="Documentaire">Documentaire</td>
+<td data-v="Risque existentiel"><span class="tag">Risque existentiel</span></td>
+<td data-v="Le cinéaste, sur le point de devenir père, enquête sur les menaces existentielles et les promesses de l'IA. Sundance 2026, sortie en salles le 27 mars 2026." class="c-lien">Le cinéaste, sur le point de devenir père, enquête sur les menaces existentielles et les promesses de l'IA. Sundance 2026, sortie en salles le 27 mars 2026.</td>
+<td data-v="Recherche web 30/08/2026"><span class="src s-rw">Recherche web 30/08/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Machine de déchiffrement" data-source="Wikipédia FR « L'Étoile du silence » ; Wikipedia EN « The Silent Star » ; filmportal.de — vérifié 06/09/2026">
+<td data-v="1960" class="c-num">1960</td>
+<td data-v="L'Étoile du silence" class="c-titre"><span title="titre original : Der schweigende Stern">L'Étoile du silence</span><em class="vo">Der schweigende Stern</em></td>
+<td data-v="Kurt Maetzig">Kurt Maetzig</td>
+<td data-v="Allemagne de l'Est, Pologne" class="c-pays">Allemagne de l'Est, Pologne</td>
+<td data-v="Film">Film</td>
+<td data-v="Machine de déchiffrement"><span class="tag">Machine de déchiffrement</span></td>
+<td data-v="LIEN IA MODÉRÉ. Le robot Omega accompagne l'expédition vénusienne et un calculateur de bord déchiffre l'enregistrement extraterrestre : la machine y est l'interprète d'une intelligence non humaine, jamais un sujet." class="c-lien">LIEN IA MODÉRÉ. Le robot Omega accompagne l'expédition vénusienne et un calculateur de bord déchiffre l'enregistrement extraterrestre : la machine y est l'interprète d'une intelligence non humaine, jamais un sujet.</td>
+<td data-v="Wikipédia FR « L'Étoile du silence » ; Wikipedia EN « The Silent Star » ; filmportal.de — vérifié 06/09/2026"><span class="src s-">Wikipédia FR « L'Étoile du silence » ; Wikipedia EN « The Silent Star » ; filmportal.de — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robot obsolète" data-source="Cinémathèque française, fiche film 83093 ; Národní filmový archiv ; Wikipedia EN « Ikarie XB-1 » — vérifié 06/09/2026">
+<td data-v="1963" class="c-num">1963</td>
+<td data-v="Ikarie XB 1" class="c-titre"><span>Ikarie XB 1</span></td>
+<td data-v="Jindřich Polák">Jindřich Polák</td>
+<td data-v="Tchécoslovaquie" class="c-pays">Tchécoslovaquie</td>
+<td data-v="Film">Film</td>
+<td data-v="Robot obsolète"><span class="tag">Robot obsolète</span></td>
+<td data-v="LIEN IA FAIBLE. Patrick, vieux robot personnel qu'un savant embarque par sentimentalisme, sert de faire-valoir comique à un vaisseau entièrement automatisé : la machine pensante est décorative, l'automatisation est le vrai sujet. Modèle avoué de 2001, l'Odyssée de l'espace." class="c-lien">LIEN IA FAIBLE. Patrick, vieux robot personnel qu'un savant embarque par sentimentalisme, sert de faire-valoir comique à un vaisseau entièrement automatisé : la machine pensante est décorative, l'automatisation est le vrai sujet. Modèle avoué de 2001, l'Odyssée de l'espace.</td>
+<td data-v="Cinémathèque française, fiche film 83093 ; Národní filmový archiv ; Wikipedia EN « Ikarie XB-1 » — vérifié 06/09/2026"><span class="src s-">Cinémathèque française, fiche film 83093 ; Národní filmový archiv ; Wikipedia EN « Ikarie XB-1 » — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Alignement et objectifs" data-source="Wikipedia EN « Teens in the Universe » ; Studio Gorki ; copie intégrale à l'Internet Archive — vérifié 06/09/2026">
+<td data-v="1975" class="c-num">1975</td>
+<td data-v="Les Adolescents dans l'univers" class="c-titre"><span title="titre original : Otroki vo vselennoy">Les Adolescents dans l'univers</span><em class="vo">Otroki vo vselennoy</em></td>
+<td data-v="Richard Viktorov">Richard Viktorov</td>
+<td data-v="URSS" class="c-pays">URSS</td>
+<td data-v="Film">Film</td>
+<td data-v="Alignement et objectifs"><span class="tag">Alignement et objectifs</span></td>
+<td data-v="Des robots chargés de rendre heureux les habitants d'une planète les ont « améliorés » en leur supprimant l'amour et la reproduction ; la population s'est éteinte en cent cinquante ans. Un échec de spécification d'objectif porté à l'écran vingt ans avant que la notion soit nommée." class="c-lien">Des robots chargés de rendre heureux les habitants d'une planète les ont « améliorés » en leur supprimant l'amour et la reproduction ; la population s'est éteinte en cent cinquante ans. Un échec de spécification d'objectif porté à l'écran vingt ans avant que la notion soit nommée.</td>
+<td data-v="Wikipedia EN « Teens in the Universe » ; Studio Gorki ; copie intégrale à l'Internet Archive — vérifié 06/09/2026"><span class="src s-">Wikipedia EN « Teens in the Universe » ; Studio Gorki ; copie intégrale à l'Internet Archive — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Test de Turing" data-source="Wikipédia FR « L'Enquête du pilote Pirx » ; Wikipedia PL « Test pilota Pirxa » (première 25/05/1979) ; Berlinale 2017, rétrospective — vérifié 06/09/2026">
+<td data-v="1979" class="c-num">1979</td>
+<td data-v="L'Enquête du pilote Pirx" class="c-titre"><span title="titre original : Test pilota Pirxa">L'Enquête du pilote Pirx</span><em class="vo">Test pilota Pirxa</em></td>
+<td data-v="Marek Piestrak">Marek Piestrak</td>
+<td data-v="Pologne, URSS" class="c-pays">Pologne, URSS</td>
+<td data-v="Film">Film</td>
+<td data-v="Test de Turing"><span class="tag">Test de Turing</span></td>
+<td data-v="Pirx commande un équipage où se cachent des « nonlinéaires », androïdes indiscernables des humains, sans savoir lesquels le sont. L'un provoque la catastrophe pour prouver sa supériorité ; c'est l'hésitation humaine, non la logique, qui sauve le vaisseau. D'après Lem." class="c-lien">Pirx commande un équipage où se cachent des « nonlinéaires », androïdes indiscernables des humains, sans savoir lesquels le sont. L'un provoque la catastrophe pour prouver sa supériorité ; c'est l'hésitation humaine, non la logique, qui sauve le vaisseau. D'après Lem.</td>
+<td data-v="Wikipédia FR « L'Enquête du pilote Pirx » ; Wikipedia PL « Test pilota Pirxa » (première 25/05/1979) ; Berlinale 2017, rétrospective — vérifié 06/09/2026"><span class="src s-">Wikipédia FR « L'Enquête du pilote Pirx » ; Wikipedia PL « Test pilota Pirxa » (première 25/05/1979) ; Berlinale 2017, rétrospective — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Doute sur sa propre nature" data-source="Wikipedia EN « Dead Mountaineer's Hotel (film) » ; Eesti Filmi Sihtasutus, dossier CLASSICS ; The Calvert Journal / New East Archive — vérifié 06/09/2026">
+<td data-v="1979" class="c-num">1979</td>
+<td data-v="L'Hôtel de l'alpiniste mort" class="c-titre"><span title="titre original : Hukkunud Alpinisti hotell">L'Hôtel de l'alpiniste mort</span><em class="vo">Hukkunud Alpinisti hotell</em></td>
+<td data-v="Grigori Kromanov">Grigori Kromanov</td>
+<td data-v="URSS (Estonie)" class="c-pays">URSS (Estonie)</td>
+<td data-v="Film">Film</td>
+<td data-v="Doute sur sa propre nature"><span class="tag">Doute sur sa propre nature</span></td>
+<td data-v="Un client de l'hôtel se révèle être un robot au service d'extraterrestres, et un personnage se demande à voix haute : et si j'étais un androïde, comment le saurais-je ? Formulé trois ans avant Blade Runner. D'après les frères Strougatski, qui signent aussi le scénario." class="c-lien">Un client de l'hôtel se révèle être un robot au service d'extraterrestres, et un personnage se demande à voix haute : et si j'étais un androïde, comment le saurais-je ? Formulé trois ans avant Blade Runner. D'après les frères Strougatski, qui signent aussi le scénario.</td>
+<td data-v="Wikipedia EN « Dead Mountaineer's Hotel (film) » ; Eesti Filmi Sihtasutus, dossier CLASSICS ; The Calvert Journal / New East Archive — vérifié 06/09/2026"><span class="src s-">Wikipedia EN « Dead Mountaineer's Hotel (film) » ; Eesti Filmi Sihtasutus, dossier CLASSICS ; The Calvert Journal / New East Archive — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Cyborg et durée de vie" data-source="Korean Film Council, fiche 20030145 ; Wikipedia EN « Natural City » ; Variety, critique 2003 — vérifié 06/09/2026">
+<td data-v="2003" class="c-num">2003</td>
+<td data-v="Natural City" class="c-titre"><span title="titre original : 내추럴 시티 (Naechyureol siti)">Natural City</span><em class="vo">내추럴 시티 (Naechyureol siti)</em></td>
+<td data-v="Min Byung-chun">Min Byung-chun</td>
+<td data-v="Corée du Sud" class="c-pays">Corée du Sud</td>
+<td data-v="Film">Film</td>
+<td data-v="Cyborg et durée de vie"><span class="tag">Cyborg et durée de vie</span></td>
+<td data-v="En 2080, un officier chargé d'éliminer les cyborgs périmés récolte leurs puces d'intelligence artificielle pour prolonger celle qu'il aime, programmée pour s'éteindre en quelques jours : la conscience artificielle y est un consommable daté." class="c-lien">En 2080, un officier chargé d'éliminer les cyborgs périmés récolte leurs puces d'intelligence artificielle pour prolonger celle qu'il aime, programmée pour s'éteindre en quelques jours : la conscience artificielle y est un consommable daté.</td>
+<td data-v="Korean Film Council, fiche 20030145 ; Wikipedia EN « Natural City » ; Variety, critique 2003 — vérifié 06/09/2026"><span class="src s-">Korean Film Council, fiche 20030145 ; Wikipedia EN « Natural City » ; Variety, critique 2003 — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Émergence de la conscience" data-source="Encyclopædia Britannica, « Enthiran » ; Wikipedia EN « Enthiran » et « Chitti (character) » — vérifié 06/09/2026">
+<td data-v="2010" class="c-num">2010</td>
+<td data-v="Enthiran" class="c-titre"><span title="titre original : எந்திரன் (Enthiran)">Enthiran</span><em class="vo">எந்திரன் (Enthiran)</em></td>
+<td data-v="Shankar">Shankar</td>
+<td data-v="Inde" class="c-pays">Inde</td>
+<td data-v="Film">Film</td>
+<td data-v="Émergence de la conscience"><span class="tag">Émergence de la conscience</span></td>
+<td data-v="Rejeté par l'institution scientifique pour son absence d'émotion, le robot Chitti en acquiert après un coup de foudre, tombe amoureux de la compagne de son créateur, puis devient meurtrier une fois reprogrammé. Le tribunal ordonne son démontage : son créateur lui demande de se démonter lui-même." class="c-lien">Rejeté par l'institution scientifique pour son absence d'émotion, le robot Chitti en acquiert après un coup de foudre, tombe amoureux de la compagne de son créateur, puis devient meurtrier une fois reprogrammé. Le tribunal ordonne son démontage : son créateur lui demande de se démonter lui-même.</td>
+<td data-v="Encyclopædia Britannica, « Enthiran » ; Wikipedia EN « Enthiran » et « Chitti (character) » — vérifié 06/09/2026"><span class="src s-">Encyclopædia Britannica, « Enthiran » ; Wikipedia EN « Enthiran » et « Chitti (character) » — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Robot d'assistance" data-source="Wikipedia EN « Android Kunjappan Version 5.25 » ; The News Minute, critique du 08/11/2019 — vérifié 06/09/2026">
+<td data-v="2019" class="c-num">2019</td>
+<td data-v="Android Kunjappan Ver 5.25" class="c-titre"><span title="titre original : ആൻഡ്രോയിഡ് കുഞ്ഞപ്പൻ വേർഷൻ 5.25">Android Kunjappan Ver 5.25</span><em class="vo">ആൻഡ്രോയിഡ് കുഞ്ഞപ്പൻ വേർഷൻ 5.25</em></td>
+<td data-v="Ratheesh Balakrishnan Poduval">Ratheesh Balakrishnan Poduval</td>
+<td data-v="Inde" class="c-pays">Inde</td>
+<td data-v="Film">Film</td>
+<td data-v="Robot d'assistance"><span class="tag">Robot d'assistance</span></td>
+<td data-v="Parti travailler en Russie, un fils laisse à son père âgé et hostile à l'idée un androïde soignant. Le vieil homme, conservateur et méfiant, finit par s'y attacher au point d'en faire un membre de la famille — la dépendance affective plutôt que la prouesse technique." class="c-lien">Parti travailler en Russie, un fils laisse à son père âgé et hostile à l'idée un androïde soignant. Le vieil homme, conservateur et méfiant, finit par s'y attacher au point d'en faire un membre de la famille — la dépendance affective plutôt que la prouesse technique.</td>
+<td data-v="Wikipedia EN « Android Kunjappan Version 5.25 » ; The News Minute, critique du 08/11/2019 — vérifié 06/09/2026"><span class="src s-">Wikipedia EN « Android Kunjappan Version 5.25 » ; The News Minute, critique du 08/11/2019 — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Androïde et corps" data-source="Wikipedia EN « Space Sweepers » ; VFX Voice ; Cinema Escapist, critique de février 2021 — vérifié 06/09/2026">
+<td data-v="2021" class="c-num">2021</td>
+<td data-v="Space Sweepers" class="c-titre"><span title="titre original : 승리호 (Seungniho)">Space Sweepers</span><em class="vo">승리호 (Seungniho)</em></td>
+<td data-v="Jo Sung-hee">Jo Sung-hee</td>
+<td data-v="Corée du Sud" class="c-pays">Corée du Sud</td>
+<td data-v="Film">Film</td>
+<td data-v="Androïde et corps"><span class="tag">Androïde et corps</span></td>
+<td data-v="Bubs, androïde de combat reconvertie en éboueuse de l'espace, économise pour s'offrir une greffe de peau ; l'enfant-robot Dorothy se révèle être une petite fille chargée de nanorobots. Le film retourne deux fois la frontière entre machine et personne, dans les deux sens." class="c-lien">Bubs, androïde de combat reconvertie en éboueuse de l'espace, économise pour s'offrir une greffe de peau ; l'enfant-robot Dorothy se révèle être une petite fille chargée de nanorobots. Le film retourne deux fois la frontière entre machine et personne, dans les deux sens.</td>
+<td data-v="Wikipedia EN « Space Sweepers » ; VFX Voice ; Cinema Escapist, critique de février 2021 — vérifié 06/09/2026"><span class="src s-">Wikipedia EN « Space Sweepers » ; VFX Voice ; Cinema Escapist, critique de février 2021 — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Vie numérique" data-source="Wikipedia EN « The Wandering Earth 2 » ; The Innovation (Cell Press), 2023 ; RogerEbert.com, critique 2023 — vérifié 06/09/2026">
+<td data-v="2023" class="c-num">2023</td>
+<td data-v="The Wandering Earth 2" class="c-titre"><span title="titre original : 流浪地球2 (Liulang Diqiu 2)">The Wandering Earth 2</span><em class="vo">流浪地球2 (Liulang Diqiu 2)</em></td>
+<td data-v="Frant Gwo">Frant Gwo</td>
+<td data-v="Chine" class="c-pays">Chine</td>
+<td data-v="Film">Film</td>
+<td data-v="Vie numérique"><span class="tag">Vie numérique</span></td>
+<td data-v="Un informaticien téléverse la conscience de sa fille morte, puis la sienne, dans le réseau 550W. L'ordinateur devenu sensible se rebaptise MOSS, revendique avoir provoqué les crises du film et annonce qu'il en provoquera d'autres : téléversement de conscience et IA désalignée dans un même récit." class="c-lien">Un informaticien téléverse la conscience de sa fille morte, puis la sienne, dans le réseau 550W. L'ordinateur devenu sensible se rebaptise MOSS, revendique avoir provoqué les crises du film et annonce qu'il en provoquera d'autres : téléversement de conscience et IA désalignée dans un même récit.</td>
+<td data-v="Wikipedia EN « The Wandering Earth 2 » ; The Innovation (Cell Press), 2023 ; RogerEbert.com, critique 2023 — vérifié 06/09/2026"><span class="src s-">Wikipedia EN « The Wandering Earth 2 » ; The Innovation (Cell Press), 2023 ; RogerEbert.com, critique 2023 — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Substrat matériel de l'IA" data-source="African Studies Review (Cambridge UP), recension ; Wikipedia EN « Neptune Frost » ; Kino Lorber — vérifié 06/09/2026">
+<td data-v="2021" class="c-num">2021</td>
+<td data-v="Neptune Frost" class="c-titre"><span>Neptune Frost</span></td>
+<td data-v="Anisia Uzeyman, Saul Williams">Anisia Uzeyman, Saul Williams</td>
+<td data-v="Rwanda, États-Unis" class="c-pays">Rwanda, États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Substrat matériel de l'IA"><span class="tag">Substrat matériel de l'IA</span></td>
+<td data-v="LIEN IA FAIBLE. Des mineurs de coltan évadés forment un collectif de hackers dans une décharge de déchets électroniques et attaquent le régime qui les exploite. Le film regarde ce dont les machines sont faites — minerai, corps, extraction coloniale — et non ce qu'elles pensent." class="c-lien">LIEN IA FAIBLE. Des mineurs de coltan évadés forment un collectif de hackers dans une décharge de déchets électroniques et attaquent le régime qui les exploite. Le film regarde ce dont les machines sont faites — minerai, corps, extraction coloniale — et non ce qu'elles pensent.</td>
+<td data-v="African Studies Review (Cambridge UP), recension ; Wikipedia EN « Neptune Frost » ; Kino Lorber — vérifié 06/09/2026"><span class="src s-">African Studies Review (Cambridge UP), recension ; Wikipedia EN « Neptune Frost » ; Kino Lorber — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Documentaire" data-angle="Conceptions non occidentales de l'esprit" data-source="Berlinale 2023, fiche programme ; Third World Newsreel ; Maumaus, Lisbonne (110 min, wolof/anglais/français) — vérifié 06/09/2026">
+<td data-v="2023" class="c-num">2023</td>
+<td data-v="AI: African Intelligence" class="c-titre"><span>AI: African Intelligence</span></td>
+<td data-v="Manthia Diawara">Manthia Diawara</td>
+<td data-v="Belgique, Portugal, Sénégal" class="c-pays">Belgique, Portugal, Sénégal</td>
+<td data-v="Documentaire">Documentaire</td>
+<td data-v="Conceptions non occidentales de l'esprit"><span class="tag">Conceptions non occidentales de l'esprit</span></td>
+<td data-v="Le film met en regard la boîte noire des algorithmes et le rituel de possession ndeup pratiqué par les Lébous du littoral sénégalais, et demande comment passer de machines désincarnées à un gouvernement plus spirituel des algorithmes. Croise directement la partie VI de l'inventaire." class="c-lien">Le film met en regard la boîte noire des algorithmes et le rituel de possession ndeup pratiqué par les Lébous du littoral sénégalais, et demande comment passer de machines désincarnées à un gouvernement plus spirituel des algorithmes. Croise directement la partie VI de l'inventaire.</td>
+<td data-v="Berlinale 2023, fiche programme ; Third World Newsreel ; Maumaus, Lisbonne (110 min, wolof/anglais/français) — vérifié 06/09/2026"><span class="src s-">Berlinale 2023, fiche programme ; Third World Newsreel ; Maumaus, Lisbonne (110 min, wolof/anglais/français) — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="IA et émancipation" data-source="Wikipedia EN « Makemation » ; The Conversation Africa, 2025 ; TechCabal, 18/02/2025 ; sortie nationale nigériane 18/04/2025 — vérifié 06/09/2026">
+<td data-v="2025" class="c-num">2025</td>
+<td data-v="Makemation" class="c-titre"><span>Makemation</span></td>
+<td data-v="Michael Akinrogunde">Michael Akinrogunde</td>
+<td data-v="Nigeria" class="c-pays">Nigeria</td>
+<td data-v="Film">Film</td>
+<td data-v="IA et émancipation"><span class="tag">IA et émancipation</span></td>
+<td data-v="Zara, adolescente d'un quartier pauvre de Lagos, se saisit de l'intelligence artificielle comme d'un levier pour sa communauté et non pour sa seule ascension, contre la pauvreté et les attentes de genre. Présenté par sa production comme le premier long métrage africain dont l'IA est le sujet." class="c-lien">Zara, adolescente d'un quartier pauvre de Lagos, se saisit de l'intelligence artificielle comme d'un levier pour sa communauté et non pour sa seule ascension, contre la pauvreté et les attentes de genre. Présenté par sa production comme le premier long métrage africain dont l'IA est le sujet.</td>
+<td data-v="Wikipedia EN « Makemation » ; The Conversation Africa, 2025 ; TechCabal, 18/02/2025 ; sortie nationale nigériane 18/04/2025 — vérifié 06/09/2026"><span class="src s-">Wikipedia EN « Makemation » ; The Conversation Africa, 2025 ; TechCabal, 18/02/2025 ; sortie nationale nigériane 18/04/2025 — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Avatar robotique" data-source="Wikipedia EN « Sleep Dealer » ; Film at Lincoln Center ; prix Sundance 2008 — vérifié 06/09/2026">
+<td data-v="2008" class="c-num">2008</td>
+<td data-v="Sleep Dealer" class="c-titre"><span>Sleep Dealer</span></td>
+<td data-v="Alex Rivera">Alex Rivera</td>
+<td data-v="Mexique, États-Unis" class="c-pays">Mexique, États-Unis</td>
+<td data-v="Film">Film</td>
+<td data-v="Avatar robotique"><span class="tag">Avatar robotique</span></td>
+<td data-v="La frontière fermée, des ouvriers mexicains branchent leur système nerveux à des nœuds pour piloter à distance les robots qui travaillent aux États-Unis : le travail passe, le corps reste. Des drones militaires assurent la répression. Sundance et Berlin 2008." class="c-lien">La frontière fermée, des ouvriers mexicains branchent leur système nerveux à des nœuds pour piloter à distance les robots qui travaillent aux États-Unis : le travail passe, le corps reste. Des drones militaires assurent la répression. Sundance et Berlin 2008.</td>
+<td data-v="Wikipedia EN « Sleep Dealer » ; Film at Lincoln Center ; prix Sundance 2008 — vérifié 06/09/2026"><span class="src s-">Wikipedia EN « Sleep Dealer » ; Film at Lincoln Center ; prix Sundance 2008 — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Surveillance et données" data-source="Wikipedia EN « Divine Love (film) » ; Berlinale 2019, fiche programme ; The Hollywood Reporter, Sundance 2019 — vérifié 06/09/2026">
+<td data-v="2019" class="c-num">2019</td>
+<td data-v="Divino Amor" class="c-titre"><span>Divino Amor</span></td>
+<td data-v="Gabriel Mascaro">Gabriel Mascaro</td>
+<td data-v="Brésil, Uruguay, Chili, Danemark, Norvège, Suède" class="c-pays">Brésil, Uruguay, Chili, Danemark, Norvège, Suède</td>
+<td data-v="Film">Film</td>
+<td data-v="Surveillance et données"><span class="tag">Surveillance et données</span></td>
+<td data-v="LIEN IA FAIBLE. Dans un Brésil de 2027 tenu par les évangéliques, des portiques détectent les grossesses au passage et une fonctionnaire trie les couples à divorcer : un État de données et de biométrie, sans intelligence artificielle nommée ni machine pensante." class="c-lien">LIEN IA FAIBLE. Dans un Brésil de 2027 tenu par les évangéliques, des portiques détectent les grossesses au passage et une fonctionnaire trie les couples à divorcer : un État de données et de biométrie, sans intelligence artificielle nommée ni machine pensante.</td>
+<td data-v="Wikipedia EN « Divine Love (film) » ; Berlinale 2019, fiche programme ; The Hollywood Reporter, Sundance 2019 — vérifié 06/09/2026"><span class="src s-">Wikipedia EN « Divine Love (film) » ; Berlinale 2019, fiche programme ; The Hollywood Reporter, Sundance 2019 — vérifié 06/09/2026</span></td>
+</tr>
+<tr data-type="Film" data-angle="Deuil numérique" data-source="Revista Rocanrol (Chili), juin 2026 ; première internationale au Festival Internacional del Nuevo Cine Latinoamericano de La Habana 2025 — vérifié 06/09/2026">
+<td data-v="2025" class="c-num">2025</td>
+<td data-v="El Claro" class="c-titre"><span>El Claro</span></td>
+<td data-v="Maira Carrasco">Maira Carrasco</td>
+<td data-v="Chili" class="c-pays">Chili</td>
+<td data-v="Film">Film</td>
+<td data-v="Deuil numérique"><span class="tag">Deuil numérique</span></td>
+<td data-v="Après la mort de celle qu'elle aime, une étudiante en médecine recourt à la réalité virtuelle et à l'intelligence artificielle pour la retrouver ; l'expérience la confronte à un sentiment d'irréalité et l'enfonce dans un espace virtuel qui la coupe du monde. 64 minutes." class="c-lien">Après la mort de celle qu'elle aime, une étudiante en médecine recourt à la réalité virtuelle et à l'intelligence artificielle pour la retrouver ; l'expérience la confronte à un sentiment d'irréalité et l'enfonce dans un espace virtuel qui la coupe du monde. 64 minutes.</td>
+<td data-v="Revista Rocanrol (Chili), juin 2026 ; première internationale au Festival Internacional del Nuevo Cine Latinoamericano de La Habana 2025 — vérifié 06/09/2026"><span class="src s-">Revista Rocanrol (Chili), juin 2026 ; première internationale au Festival Internacional del Nuevo Cine Latinoamericano de La Habana 2025 — vérifié 06/09/2026</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="vide" id="vide" hidden>Aucun titre ne correspond aux filtres.</p>
+
+<footer>Provenances : « Liste SensCritique » = les 69 titres relevés sur la liste publique le 30 août 2026 ; « Connaissances générales » et « Recherche web » = sélection complémentaire, aucun titre en double avec la liste d'origine. Les mentions « lien faible », « lien modéré » ou « lien indirect » en tête de commentaire signalent les films dont le rapport à l'IA est ténu.</footer>
+</div>
+<script>
+(function(){
+  const t=document.getElementById('t'),corps=t.tBodies[0],lignes=[...corps.rows];
+  const q=document.getElementById('q');
+  const F={angle:document.getElementById('f-angle'),type:document.getElementById('f-type'),source:document.getElementById('f-source')};
+  const nEl=document.getElementById('n'),videEl=document.getElementById('vide');
+  function appliquer(){
+    const terme=q.value.trim().toLowerCase();let n=0;
+    for(const tr of lignes){
+      let ok=true;
+      for(const [c,sel] of Object.entries(F)){ if(sel.value && tr.dataset[c]!==sel.value){ok=false;break;} }
+      if(ok&&terme) ok=tr.textContent.toLowerCase().includes(terme);
+      tr.classList.toggle('masque',!ok); if(ok)n++;
+    }
+    nEl.textContent=n; videEl.hidden=n>0;
+  }
+  let col=-1,sens=1;
+  t.tHead.addEventListener('click',e=>{
+    const th=e.target.closest('th'); if(!th)return;
+    const i=[...th.parentNode.children].indexOf(th);
+    sens=(i===col)?-sens:1; col=i;
+    for(const h of t.tHead.rows[0].cells) h.className='';
+    th.className=sens===1?'asc':'desc';
+    const num=th.dataset.type==='num', k=tr=>tr.cells[i].dataset.v??'';
+    lignes.sort((a,b)=>{
+      const x=k(a),y=k(b);
+      if(num) return (parseFloat(x)-parseFloat(y))*sens;
+      if(!x&&y) return 1; if(x&&!y) return -1;
+      return x.localeCompare(y,'fr',{numeric:true,sensitivity:'base'})*sens;
+    });
+    corps.append(...lignes);
+  });
+  q.addEventListener('input',appliquer);
+  for(const s of Object.values(F)) s.addEventListener('change',appliquer);
+  document.getElementById('raz').addEventListener('click',()=>{q.value='';for(const s of Object.values(F))s.value='';appliquer();});
+  appliquer();
+})();
+</script>
+</body>
+</html>
