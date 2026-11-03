@@ -166,8 +166,8 @@ IA/Philosophy of AI/reading-note-mitchell-ghosh-passi-2026-09-07-EN.html  ->  ph
 IA/Philosophy of AI/resume-entretien-vergauwen-2026-09-06.html  ->  philosophy-of-ai/resume-entretien-vergauwen-2026-09-06.html
 
 # Mini-site NDBI « Cinema, IA et conscience » : 7 pages HTML, ajoutees le 03/11/2026 sur
-# demande d'AH (BKL-CNF-016 anticipe). N'entrent pas : donnees\ (CSV, XLSX, TXT, dont
-# SensCritique) et pdf\ (borne v1 : extension exclue).
+# demande d'AH (BKL-CNF-016 anticipe). N'entrent pas : donnees\ (CSV, XLSX, TXT, dont le
+# releve d'une liste publique, retire aussi de la page du corpus le 03/11) et pdf\ (borne v1).
 NDBI conférence IA 3 décembre 2026/mini-site/bibliographie_2026-08-30.html  ->  cinema-ia-conscience/bibliographie_2026-08-30.html
 NDBI conférence IA 3 décembre 2026/mini-site/experiences-pensee-conscience_2026-08-30.html  ->  cinema-ia-conscience/experiences-pensee-conscience_2026-08-30.html
 NDBI conférence IA 3 décembre 2026/mini-site/films-ia-corpus_2026-08-30.html  ->  cinema-ia-conscience/films-ia-corpus_2026-08-30.html

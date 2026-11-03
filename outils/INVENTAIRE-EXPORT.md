@@ -10,8 +10,8 @@
 | Pages neuves ecrites par la session | 3 |
 | Liens internes reecrits | 1118 |
 | Liens renvoyes vers `fonds-sep.html` | 15 |
-| Attributs `href` RETIRES (texte conserve) | 39 |
-| Poids des fichiers copies | 7305286 octets |
+| Attributs `href` RETIRES (texte conserve) | 38 |
+| Poids des fichiers copies | 7273321 octets |
 
 ## 2. Liens retires -- page, texte du lien, cible exclue
 
@@ -50,7 +50,6 @@
 | `concepts/support-conference.html` | `cafephilo-slides/export_previews.py` | `CAFE-PHILO-I/cafephilo-slides/export_previews.py` |
 | `conference-reduiste-2025-01-10/index.html` | `PROPOSITION-CONVERSION-HTML-2026-09-03.md` | `IA/export de la conférence Reduiste du 10 janvier 2025/PROPOSITION-CONVERSION-HTML-2026-09-03.md` |
 | `cinema-ia-conscience/index.html` | `../temps-D/deroule-conference-2026-09-06.html` | `NDBI conférence IA 3 décembre 2026/temps-D/deroule-conference-2026-09-06.html` |
-| `cinema-ia-conscience/index.html` | `donnees/senscritique-films-ia_2026-08-30.csv` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/senscritique-films-ia_2026-08-30.csv` |
 | `cinema-ia-conscience/index.html` | `donnees/films-ia-complement_2026-08-30.csv` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/films-ia-complement_2026-08-30.csv` |
 | `cinema-ia-conscience/index.html` | `donnees/films-ia-corpus_2026-08-30.csv` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/films-ia-corpus_2026-08-30.csv` |
 | `cinema-ia-conscience/index.html` | `donnees/films-ia-corpus_2026-08-30.xlsx` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/films-ia-corpus_2026-08-30.xlsx` |
@@ -211,9 +210,9 @@
 | `IA/Philosophy of AI/resume-entretien-vergauwen-2026-09-06.html` | `philosophy-of-ai/resume-entretien-vergauwen-2026-09-06.html` | 17235 | `d52b51f8a4790f54df81ff90f1a6480a08d5c50aaf248759ed3593afb04fd85d` |
 | `NDBI conférence IA 3 décembre 2026/mini-site/bibliographie_2026-08-30.html` | `cinema-ia-conscience/bibliographie_2026-08-30.html` | 56863 | `f765276e56cf79fcba7c3f529bcf04470f61cc470f84c95dc0dd9b9951a454bf` |
 | `NDBI conférence IA 3 décembre 2026/mini-site/experiences-pensee-conscience_2026-08-30.html` | `cinema-ia-conscience/experiences-pensee-conscience_2026-08-30.html` | 149401 | `581046e5e30fabc51d8cd73f625ce36d78347b03ff5193bde4b92fa27e52315e` |
-| `NDBI conférence IA 3 décembre 2026/mini-site/films-ia-corpus_2026-08-30.html` | `cinema-ia-conscience/films-ia-corpus_2026-08-30.html` | 176838 | `5641d84011d52b51533d2c2b578ef39fad8ffe558e89604bb895e3ad83bbb5eb` |
+| `NDBI conférence IA 3 décembre 2026/mini-site/films-ia-corpus_2026-08-30.html` | `cinema-ia-conscience/films-ia-corpus_2026-08-30.html` | 145248 | `e4313398324b9a2679d429c3330339a8c55e04268580fa96d15bd4989a657fb3` |
 | `NDBI conférence IA 3 décembre 2026/mini-site/films-ia-x-conscience_2026-08-30.html` | `cinema-ia-conscience/films-ia-x-conscience_2026-08-30.html` | 41230 | `6ec31c4d36ed0d304cbc11f9777fc7c3c6bbf96c367b20e360436edec99dbcc5` |
-| `NDBI conférence IA 3 décembre 2026/mini-site/index.html` | `cinema-ia-conscience/index.html` | 23796 | `f6c75b7bf61173718612d28ae04a4f8a7264098e8b06080bb5713c19daa91397` |
+| `NDBI conférence IA 3 décembre 2026/mini-site/index.html` | `cinema-ia-conscience/index.html` | 23421 | `12932f33fc53247154082bff352f8221dfd62d54fb7ecb341e487d55e89ab57b` |
 | `NDBI conférence IA 3 décembre 2026/mini-site/positions-llm-conscience_2026-08-30.html` | `cinema-ia-conscience/positions-llm-conscience_2026-08-30.html` | 45383 | `3fb65d06635a404d31577ee031a3235bc6e2c0f7ab3da62083661a0f633b3e1f` |
 | `NDBI conférence IA 3 décembre 2026/mini-site/positions-x-films_2026-08-30.html` | `cinema-ia-conscience/positions-x-films_2026-08-30.html` | 53567 | `8f266b6f71ce710bec7ccc5bd461ce77319a51305cb86e9a32c457b208db7b24` |
 

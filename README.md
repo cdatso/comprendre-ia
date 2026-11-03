@@ -28,7 +28,7 @@ forme de ce dépôt.
 | Le fonds SEP — 41 pages de la *Stanford Encyclopedia of Philosophy* | La licence autorise la copie locale pour l'étude et **interdit la redistribution**. Voir [`fonds-sep.html`](fonds-sep.html), qui renvoie aux entrées en ligne. |
 | Tout document de tiers : thèses, articles, rapports, figures, vidéo, audio | Œuvres d'autrui ; aucune n'est redistribuée. |
 | Les transcriptions de conférences (`.srt`) | Des personnes physiques y parlent. |
-| Les données du mini-site « Cinéma, IA et conscience » (`donnees/` : CSV, XLSX, TXT) et ses exports PDF | Les sept pages HTML du dossier préparatoire sont entrées le 3 novembre 2026 (conférence du 3 décembre 2026) ; les fichiers de données, dont l'extraction SensCritique, restent locaux, et les PDF sont des doublons des pages. |
+| Les données du mini-site « Cinéma, IA et conscience » (`donnees/` : CSV, XLSX, TXT) et ses exports PDF | Les sept pages HTML du dossier préparatoire sont entrées le 3 novembre 2026 (conférence du 3 décembre 2026) ; les fichiers de données (dont un relevé de liste publique, retiré aussi de la page du corpus le 3 novembre 2026) restent locaux, et les PDF sont des doublons des pages. |
 | La conférence de sensibilisation « IA et emploi » et son quiz | Conférence non confirmée ; dossier dormant. |
 | Le carnet NotebookLM, le site frère Afrofuturisme, le dossier Searle | Hors périmètre de cette première version. |
 | Les scripts de démonstration (`.py`), les sources de diaporama (`.pptx`) | Version 1 : pages HTML seules. |
