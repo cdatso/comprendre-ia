@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz « idées reçues sur l’IA » — le dispositif en salle</title>
+<style>
+  :root{--encre:#12213b;--encre2:#40506b;--fond:#ffffff;--fond2:#f4f6fa;--trait:#d6dced;
+        --accent:#1f3864;--alerte:#8c3b1e;--vert:#1d6b4f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fond);color:var(--encre);font-family:Georgia,"Times New Roman",serif;line-height:1.62;font-size:17px}
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px 70px}
+  header{background:var(--accent);color:#fff;padding:34px 0 26px;margin-bottom:0}
+  header .wrap{padding-bottom:0}
+  header h1{margin:0 0 6px;font-size:1.85rem;line-height:1.25}
+  header p{margin:0;color:#c9d4ea;font-size:.95rem}
+  nav{background:var(--fond2);border-bottom:1px solid var(--trait);padding:11px 0;margin-bottom:30px;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:.9rem}
+  nav .wrap{padding-bottom:0}
+  nav a{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
+  nav a:hover{text-decoration:underline}
+  nav a.ici{color:var(--encre);border-bottom:2px solid var(--accent);padding-bottom:3px}
+  h2{font-size:1.4rem;margin:2.2em 0 .5em;color:var(--accent);border-bottom:2px solid var(--trait);padding-bottom:.25em}
+  h3{font-size:1.1rem;margin:1.6em 0 .3em;color:var(--encre)}
+  p{margin:.7em 0}
+  .chapeau{font-size:1.06rem;color:var(--encre2);border-left:4px solid var(--accent);padding:2px 0 2px 18px;margin:1.4em 0}
+  .cles{display:flex;flex-wrap:wrap;gap:14px;margin:1.6em 0}
+  .cle{flex:1 1 200px;background:var(--fond2);border:1px solid var(--trait);border-left:4px solid var(--accent);padding:14px 16px}
+  .cle .n{display:block;font-size:1.6rem;font-weight:700;color:var(--accent);line-height:1.1}
+  .cle .t{display:block;font-size:.9rem;color:var(--encre2);margin-top:5px}
+  .avert{background:#fdf6ec;border:1px solid #e7cfa8;border-left:4px solid var(--alerte);padding:14px 18px;margin:1.6em 0}
+  .avert strong{color:var(--alerte)}
+  .ok{background:#e6f3ec;border:1px solid #bfdccb;border-left:4px solid var(--vert);padding:14px 18px;margin:1.6em 0}
+  ul,ol{margin:.7em 0;padding-left:1.3em} li{margin:.4em 0}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0}
+  th,td{border:1px solid var(--trait);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--fond2)}
+  .scroll{overflow-x:auto}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--trait);font-size:.84rem;color:var(--encre2)}
+  code{background:var(--fond2);padding:1px 5px;border:1px solid var(--trait);font-size:.86em;font-family:Consolas,Menlo,monospace}
+  @media print{header{background:#fff;color:#000}nav{display:none}}
+</style>
+<style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body>
+
+<header><div class="wrap">
+  <div style="font:600 13px/1.5 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin:0 0 1.1rem"><a href="../../index.html" style="display:inline-block;text-decoration:none;color:inherit;border:1px solid rgba(128,128,128,.35);border-radius:99px;padding:.3rem .9rem;opacity:.85">↑ Comprendre et discuter l’IA — portail du fonds</a></div>
+<h1>Quiz « idées reçues sur l’IA » — le dispositif en salle</h1>
+  <p>Comment les dix questions se jouent avec le public · état de la préparation au 8 septembre 2026</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="../index.html">Synthèse</a>
+  <a href="../tableau.html">Les 18 sources</a>
+  <a href="../methode.html">Méthode et sources écartées</a>
+  <a href="../presentation.html">La présentation</a>
+  <a href="index.html">Quiz — les 10 questions</a>
+  <a href="dispositif.html" class="ici">Quiz — le dispositif en salle</a>
+</div></nav>
+
+<div class="wrap">
+
+<p class="chapeau">Les <a href="index.html">dix questions</a> sont écrites et sourcées. Reste la manière de les
+jouer : chaque participant répond <strong>sur son téléphone</strong>, anonymement, et l’écran affiche
+<strong>la répartition des réponses de la salle</strong> avant que l’orateur ne commente. Cette page
+explique pourquoi ce choix, ce qu’il implique techniquement, et ce qui est décidé.</p>
+
+<h2>Le quiz dans la conférence</h2>
+
+<div class="cles">
+  <div class="cle"><span class="n">10 min</span><span class="t">de quiz, en fin d’exposé, avant les questions du public</span></div>
+  <div class="cle"><span class="n">10 × 60 s</span><span class="t">par question : environ 25 s pour lire et voter, 35 s de commentaire sourcé</span></div>
+  <div class="cle"><span class="n">1 téléphone</span><span class="t">par participant, sans compte ni téléchargement : un QR code projeté suffit</span></div>
+  <div class="cle"><span class="n">0 donnée</span><span class="t">nominative : seuls les pourcentages par réponse sont affichés</span></div>
+</div>
+
+<p>Le quiz occupe la diapositive 19 de la présentation d’impact (20 diapositives, toutes traçables à la
+revue de littérature). Il sert de <strong>bascule</strong> : après quarante minutes de chiffres, il rend la
+parole à la salle sur ce qu’elle croit savoir — et c’est la mesure de l’écart entre ce qu’on croit et ce
+que disent les sources qui ouvre le débat.</p>
+
+<h2>Pourquoi le téléphone plutôt que la main levée</h2>
+
+<p>Le public visé — des assistants sociaux et des formateurs souvent réticents à l’IA — ne lèvera pas
+volontiers un carton « je ne sais pas » devant ses collègues. Sur un téléphone, anonymement, il
+répondra honnêtement. <strong>C’est toute la valeur du dispositif : sans anonymat, on ne mesure pas des idées
+reçues, on mesure du conformisme.</strong></p>
+
+<p>Une précision demandée par l’orateur lui-même a été instruite : faut-il un « petit agent IA » pour
+animer le quiz ? <strong>Non.</strong> Le quiz n’a rien à générer — dix questions fixes, quatre propositions,
+une bonne réponse et un commentaire écrits d’avance. Un modèle de langage n’y aurait rien à décider,
+sinon reformuler ce qui est déjà écrit au risque de le déformer ; et la question 3 du quiz, qui
+explique justement que ces systèmes répondent avec assurance même quand ils se trompent, retournerait
+l’argument contre l’orateur.</p>
+
+<h2>Le point dur : afficher la réponse de la salle</h2>
+
+<p>Montrer « 62 % ont répondu B » suppose que trente téléphones qui ne se connaissent pas versent leur
+réponse <strong>au même endroit</strong>, et que l’écran lise cet endroit. Une simple page web ne le fait pas :
+chaque téléphone n’y connaît que lui-même. Trois réponses existent, et trois seulement :</p>
+
+<div class="scroll"><table>
+<tr><th>Famille</th><th>Où vit la réponse de la salle</th><th>Ce que ça implique</th></tr>
+<tr><td><strong>Un service en ligne existant</strong> (« voie marché »)</td><td>Chez un éditeur spécialisé dans les sondages en direct</td><td>Un compte pour l’orateur, rien pour les participants ; il faut vérifier où vont les données</td></tr>
+<tr><td><strong>Une petite application à soi</strong> (« voie maison »)</td><td>Sur un hébergement déjà loué par l’orateur</td><td>Maîtrise totale, aucune donnée chez un tiers ; mais il faut l’écrire et l’entretenir</td></tr>
+<tr><td><strong>Rien de connecté</strong></td><td>Dans la salle : cartons A/B/C/D levés au signal, comptage à vue</td><td>Fonctionne sans réseau, ne collecte rien ; mais le vote n’est plus anonyme</td></tr>
+</table></div>
+
+<h2>Les options examinées — les principes d’abord, le coût ensuite</h2>
+
+<p>Chaque option a été passée dans cet ordre : <strong>① données des participants</strong> (où sont-elles
+traitées, faut-il un compte), <strong>② secrets</strong> (aucune clé technique ne doit être exposée),
+<strong>③ souveraineté</strong> (de qui dépend-on, peut-on partir), <strong>④ robustesse en salle</strong>
+(que se passe-t-il sans réseau), et <strong>seulement ensuite ⑤ le coût</strong>. Une option écartée par un
+principe n’est pas rattrapée par son prix.</p>
+
+<div class="scroll"><table>
+<tr><th>Option</th><th>① Données</th><th>② Secrets</th><th>③ Souveraineté</th><th>④ Robustesse</th><th>⑤ Coût</th></tr>
+<tr><td><strong>Particify</strong> (éditeur allemand, logiciel libre)</td><td>✅ serveurs en Allemagne, participants sans compte</td><td>✅</td><td>✅ chaîne courte, code ouvert</td><td>✅ 200 participants par salle, QR code natif</td><td>✅ 0 €, questions illimitées</td></tr>
+<tr><td><strong>Wooclap</strong> (éditeur belge)</td><td>✅ données à Paris, sans compte</td><td>✅</td><td>✅ bonne, logiciel propriétaire</td><td>✅ 1 000 participants</td><td>❌ offre gratuite limitée à 5 questions par 30 jours ; sinon abonnement</td></tr>
+<tr><td><strong>Mentimeter</strong> (éditeur suédois)</td><td>✅ Irlande</td><td>✅</td><td>⚠️ sous-traitants hors UE</td><td>⚠️ 50 participants par mois en gratuit</td><td>⚠️ quota serré</td></tr>
+<tr><td><strong>Kahoot!</strong>, <strong>Slido</strong></td><td>❌ traitement hors UE ou non établi</td><td colspan="4">— écartées au premier principe, non instruites plus loin</td></tr>
+<tr><td><strong>Application maison</strong> sur l’hébergement Infomaniak déjà souscrit</td><td>⚠️ traitement en Suisse (hors UE, régime d’adéquation)</td><td>✅</td><td>✅ la meilleure : tout est chez l’orateur</td><td>⚠️ dépend du réseau ; plan B cartons</td><td>✅ 0 € marginal, mais le temps de réalisation le plus lourd</td></tr>
+<tr><td><strong>Page statique + base de données tierce</strong></td><td>⚠️</td><td>❌ une clé technique serait visible dans la page</td><td colspan="3">— écartée au second principe</td></tr>
+<tr><td><strong>Cartons en salle</strong> (sans réseau)</td><td>✅ rien n’est collecté</td><td>✅</td><td>✅ dépendance nulle</td><td>✅ fonctionne toujours</td><td>✅ 0 €, une feuille de comptage</td></tr>
+</table></div>
+
+<h2>Ce qui est décidé, ce qui reste ouvert</h2>
+
+<div class="ok">
+<p><strong>Décidé (22 août 2026).</strong> L’analyse recommandait le service Particify, gratuit et européen.
+L’orateur a préféré la <strong>voie maison</strong> : une petite application sur l’hébergement Infomaniak
+qu’il loue déjà — parce que ce quiz d’une heure est aussi le <strong>banc d’essai</strong> d’une décision
+plus large, l’hébergement de ses sites en Europe chez un prestataire unique. Le quiz devient le premier
+service concret à y faire tourner.</p>
+<p style="margin-bottom:0"><strong>Quoi qu’il arrive, le plan B est imprimé :</strong> les dix questions sur
+papier et des cartons A/B/C/D dans la mallette. Si le réseau de la salle fait défaut, le quiz se joue à
+main levée, et l’orateur compte. Le contenu ne dépend d’aucune technique.</p>
+</div>
+
+<div class="avert">
+<p><strong>Encore ouvert.</strong></p>
+<ul style="margin-bottom:0">
+  <li><strong>La date de la conférence.</strong> Elle déclenche la réalisation de l’application : il n’est pas
+      utile de la construire avant de savoir pour quand.</li>
+  <li><strong>Le lieu du traitement.</strong> L’hébergement retenu est en Suisse, hors Union européenne mais
+      sous régime d’adéquation reconnu par la Commission ; l’orateur tranche si c’est acceptable pour des
+      réponses anonymes à un quiz, ou s’il faut un hébergement dans l’Union.</li>
+  <li><strong>Le repli.</strong> Si le calendrier se resserre, la solution Particify reste disponible en
+      quelques heures de préparation, sans dépense.</li>
+</ul>
+</div>
+
+<h2>Ce que verra le public, concrètement</h2>
+
+<ol>
+  <li>Un QR code est projeté ; chacun le scanne avec l’appareil photo de son téléphone. Aucune
+      application à installer, aucun nom à donner.</li>
+  <li>La question s’affiche à l’écran et sur le téléphone. Chacun touche A, B, C ou D.</li>
+  <li>Après une trentaine de secondes, l’écran montre la <strong>répartition des réponses</strong> de la salle,
+      puis la bonne réponse et sa source.</li>
+  <li>L’orateur commente en trente-cinq secondes — le texte est écrit, question par question, sur la
+      <a href="index.html">page des questions</a> — et passe à la suivante.</li>
+  <li>Dix questions plus tard, la salle a mesuré elle-même l’écart entre ce qu’elle croyait et ce que
+      disent les sources publiques. Les questions du public commencent là.</li>
+</ol>
+
+<footer>
+<p>Cette page résume l’analyse des voies possibles (version 1 du 22 août 2026, <code>ANALYSE-VOIES-QUIZ-v1.md</code>
+dans ce même dossier, 5 critères, 9 options) et la décision prise le même jour. Les chiffres des offres
+(participants, quotas, prix) ont été relevés sur les pages officielles des éditeurs le 22 août 2026 et
+peuvent avoir changé.</p>
+<p>Dossier parent : <a href="../index.html">IA et emploi — ce que disent les sources publiques</a> ·
+<a href="index.html">Les dix questions suggérées</a>.</p>
+</footer>
+</div>
+</body>
+</html>

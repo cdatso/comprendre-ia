@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz « idées reçues sur l’IA » — les dix questions suggérées</title>
+<style>
+  :root{--encre:#12213b;--encre2:#40506b;--fond:#ffffff;--fond2:#f4f6fa;--trait:#d6dced;
+        --accent:#1f3864;--alerte:#8c3b1e;--vert:#1d6b4f;--jaune:#fff7d6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fond);color:var(--encre);font-family:Georgia,"Times New Roman",serif;line-height:1.62;font-size:17px}
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px 70px}
+  header{background:var(--accent);color:#fff;padding:34px 0 26px;margin-bottom:0}
+  header .wrap{padding-bottom:0}
+  header h1{margin:0 0 6px;font-size:1.85rem;line-height:1.25}
+  header p{margin:0;color:#c9d4ea;font-size:.95rem}
+  nav{background:var(--fond2);border-bottom:1px solid var(--trait);padding:11px 0;margin-bottom:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:.9rem}
+  nav .wrap{padding-bottom:0}
+  nav a{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
+  nav a:hover{text-decoration:underline}
+  nav a.ici{color:var(--encre);border-bottom:2px solid var(--accent);padding-bottom:3px}
+  h2{font-size:1.4rem;margin:2.2em 0 .5em;color:var(--accent);border-bottom:2px solid var(--trait);padding-bottom:.25em}
+  h3{font-size:1.15rem;margin:.2em 0 .5em;color:var(--encre)}
+  p{margin:.7em 0}
+  .chapeau{font-size:1.06rem;color:var(--encre2);border-left:4px solid var(--accent);padding:2px 0 2px 18px;margin:1.4em 0}
+  ul{margin:.7em 0;padding-left:1.3em} li{margin:.4em 0}
+  code{background:var(--fond2);padding:1px 5px;border:1px solid var(--trait);font-size:.86em;font-family:Consolas,Menlo,monospace}
+  a{color:var(--accent);word-break:break-word}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1em 0}
+  th,td{border:1px solid var(--trait);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--fond2)}
+  .scroll{overflow-x:auto}
+  blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--trait);color:var(--encre2)}
+  .sommaire{display:flex;flex-wrap:wrap;gap:8px;margin:1.2em 0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:.88rem}
+  .sommaire a{text-decoration:none;border:1px solid var(--trait);background:var(--fond2);border-radius:99px;padding:.3rem .8rem}
+  .sommaire a:hover{border-color:var(--accent)}
+  .barre{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--trait);padding:8px 0;margin-bottom:30px;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:.9rem}
+  .barre .wrap{padding-bottom:0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .barre label{cursor:pointer;user-select:none;white-space:nowrap;font-weight:600}
+  .q{border:1px solid var(--trait);border-left:5px solid var(--accent);background:#fff;padding:18px 22px;margin:1.8em 0;page-break-inside:avoid}
+  .q .num{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .q .enonce{font-size:1.1rem;font-weight:700;margin:.4em 0 .8em}
+  .options{list-style:none;margin:0 0 1em;padding:0}
+  .options li{padding:7px 12px;border:1px solid var(--trait);border-radius:6px;margin:6px 0;background:var(--fond2)}
+  .options .l{display:inline-block;min-width:1.6em;font-weight:700;color:var(--accent)}
+  body:not(.cache) .options li.bonne{background:#e6f3ec;border-color:var(--vert)}
+  body:not(.cache) .options li.bonne .l{color:var(--vert)}
+  body.cache .rep{display:none}
+  .rep{border-top:1px dashed var(--trait);padding-top:.8em}
+  .lab{display:block;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--encre2);margin:.9em 0 .2em}
+  .bonne-rep{margin:.2em 0 .4em;color:var(--vert)}
+  .bonne-rep strong{font-size:1.15em}
+  .source{font-size:.9rem;color:var(--encre2)}
+  .source p,.source li{margin:.35em 0}
+  .comm .dire{background:var(--jaune);border-left:4px solid #d9b73a;padding:10px 14px;margin:.3em 0 .6em}
+  details{margin:.4em 0} summary{cursor:pointer;color:var(--accent);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:.88rem}
+  details p{color:var(--encre2)}
+  .reserve h2{color:var(--alerte)}
+  .reserve .q{border-left-color:var(--alerte)} .reserve .q .num{color:var(--alerte)}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--trait);font-size:.84rem;color:var(--encre2)}
+  @media print{header{background:#fff;color:#000}nav,.barre{display:none}.q{border-left-width:3px}details{display:block}details>summary{display:none}}
+</style>
+<style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body>
+
+<header><div class="wrap">
+  <div style="font:600 13px/1.5 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin:0 0 1.1rem"><a href="../../index.html" style="display:inline-block;text-decoration:none;color:inherit;border:1px solid rgba(128,128,128,.35);border-radius:99px;padding:.3rem .9rem;opacity:.85">↑ Comprendre et discuter l’IA — portail du fonds</a></div>
+<h1>Quiz « idées reçues sur l’IA » — les dix questions suggérées</h1>
+  <p>Conférence « Sensibilisation à l’IA en milieu social et de formation professionnelle » · questionnaire version 1 du 22 août 2026 · page du 8 septembre 2026 09h02</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="../index.html">Synthèse</a>
+  <a href="../tableau.html">Les 18 sources</a>
+  <a href="../methode.html">Méthode et sources écartées</a>
+  <a href="../presentation.html">La présentation</a>
+  <a href="index.html" class="ici">Quiz — les 10 questions</a>
+  <a href="dispositif.html">Quiz — le dispositif en salle</a>
+</div></nav>
+
+<div class="barre"><div class="wrap">
+  <label><input type="checkbox" id="cache"> Masquer les réponses (mode salle)</label>
+  <span style="color:var(--encre2)">Dix questions, dix minutes, un téléphone par participant. Le fond jaune marque ce qui se dit en séance ; le reste est une réserve pour les questions du public.</span>
+</div></div>
+
+<div class="wrap">
+
+<p class="chapeau">Le quiz ouvre la dernière partie de la conférence — <strong>dix minutes avant les questions du public</strong>. Chaque question est jouable en moins d’une minute sur un téléphone ; chacune porte sa source publique et un commentaire écrit pour être lu à voix haute. Le questionnaire est <strong>cohérent avec la revue de littérature</strong> du même dossier : il n’affirme rien que la revue écarte.</p>
+
+<div class="sommaire"><a href="#q1">Q1 · Depuis quand ?</a><a href="#q2">Q2 · Que fait la machine, au fond ?</a><a href="#q3">Q3 · Et quand elle ne sait pas ?</a><a href="#q4">Q4 · Quels métiers sont les plus exposés ?</a><a href="#q5">Q5 · L&#x27;IA détruit-elle déjà des emplois en Belgique ?</a><a href="#q6">Q6 · Qu&#x27;est-ce qui rend un métier difficile à automatiser ?</a><a href="#q7">Q7 · Le dossier d&#x27;un bénéficiaire</a><a href="#q8">Q8 · Un algorithme trie les CV. Et la loi ?</a><a href="#q9">Q9 · Le besoin, et la formation</a><a href="#q10">Q10 · Où en sont les entreprises belges ?</a><a href="#ra">Réserve A · L&#x27;IA est-elle immatérielle ?</a><a href="#rb">Réserve B · Une machine est-elle neutre ?</a></div>
+
+<p><strong>Conférence</strong> « Sensibilisation à l'IA en milieu social et de formation professionnelle » (1 h + Q&amp;R). <strong>Public</strong> : assistants sociaux, dont la mission est d'aider des demandeurs d'emploi à se former. <strong>Version 1</strong>, arrêtée le <strong>2026-08-22 07:31:34</strong> (<code>Get-Date</code>).</p>
+<p><strong>10 questions</strong> + <strong>2 questions de réserve</strong> (plafond fixé : 12). Chaque question est jouable <strong>en moins d'une minute sur un téléphone</strong>. <strong>Toutes</strong> portent leur source (URL + date de consultation) et leur commentaire pédagogique, écrit pour être <strong>lu à voix haute</strong>.</p>
+<h3>Mode d’emploi en séance</h3>
+<ul><li><strong>Ordre de jeu</strong> : les questions 1 à 3 posent la mécanique (ce qu'est l'IA, ce qu'elle fait, où elle se trompe) ; 4 à 6 traitent de l'emploi et du métier ; 7 et 8 du cadre — données et loi ; 9 et 10 ramènent au terrain. <strong>L'ordre compte</strong> : la question 2 explique les huit suivantes, la question 3 achète la confiance de la salle.</li><li><strong>Durée — contrainte dure</strong> : décision de l’orateur du 22 août 2026 : « <strong>10 minutes, avant les questions du public</strong> ». <strong>Dix questions en dix minutes = 60 secondes par question, tout compris</strong> : ~25 s pour lire l'énoncé et voter, ~35 s de commentaire. Les commentaires ci-dessous sont écrits <strong>plus longs que ça</strong> à dessein : ils contiennent la matière, y compris ce qu'il faut pour répondre en Q&amp;R. <strong>En séance, on n'en dit que le premier tiers</strong> — le paragraphe d'ouverture de chaque commentaire suffit à faire le point ; le reste est une réserve d'arguments.</li><li><strong>Si le chrono déborde quand même — ordre de coupe recommandé</strong> (proposé à l’orateur) : couper <strong>1</strong>, puis <strong>10</strong>, puis <strong>9</strong>. La question 1 est un échauffement, les questions 9 et 10 sont des chiffres qui reparaîtront dans la présentation. <strong>Ne jamais couper 2, 3, 4 ni 7</strong> : la 2 explique tout le reste, la 3 achète la confiance de la salle, la 4 désamorce la peur centrale du public, et la 7 est la seule qui touche à leur responsabilité professionnelle.</li><li><strong>Le ton n'est pas négociable</strong> : le public est <strong>rétif, pas ignorant</strong>. Aucune question ne le prend en défaut sur ce qu'il ne peut pas savoir ; plusieurs lui <strong>donnent raison</strong> (3, 7) avant de déplacer le curseur. Les commentaires sont écrits dans cette intention — les lire tels quels, sans les durcir.</li><li><strong>Les commentaires citent leur source à voix haute</strong> (« le Conseil supérieur de l'emploi écrit… »). Devant un public méfiant, c'est la moitié de l'argument.</li></ul>
+<p><strong>Cinq questions contredisent frontalement une peur répandue dans le travail social</strong> — au-delà des trois exigées au cahier des charges :</p>
+<div class="scroll"><table>
+<tr><th>Question</th><th>Peur visée</th><th>Ce que la source oppose</th></tr>
+<tr><td><strong>4</strong></td><td>« L'IA va remplacer les métiers de la relation »</td><td>Les métiers <strong>les plus</strong> exposés sont ceux du <strong>bureau</strong> ; la transformation est l'effet le plus probable (OIT)</td></tr>
+<tr><td><strong>5</strong></td><td>« Ça détruit déjà des emplois »</td><td>Incidence sur l'emploi <strong>total</strong> limitée à ce stade en Belgique (CSE)</td></tr>
+<tr><td><strong>6</strong></td><td>« Rien ne protège un métier »</td><td>Face-à-face, responsabilité et gestes physiques = faible complémentarité de l'IA (CSE)</td></tr>
+<tr><td><strong>7</strong></td><td>« Dès qu'on y touche, on trahit le secret »</td><td>Vrai risque, mais <strong>mal ciblé</strong> : c'est ce qu'on y <strong>verse</strong> qui compte (CNIL)</td></tr>
+<tr><td><strong>8</strong></td><td>« C'est le Far West, personne ne contrôle »</td><td>Le tri de CV est <strong>classé à haut risque</strong> par le règlement européen (Commission européenne)</td></tr>
+</table></div>
+<p>La question <strong>3</strong>, elle, fait l'inverse : elle <strong>donne raison</strong> au public sur la fiabilité. C'est délibéré, et c'est ce qui rend les autres audibles.</p>
+
+<h2>Les dix questions</h2>
+<article class="q" id="q1">
+<div class="num">Question 1</div>
+<h3>Depuis quand ?</h3>
+<p class="enonce">L'expression « intelligence artificielle » a été forgée…</p>
+<ol class="options"><li class="bonne"><span class="l">A</span> dans les années 1950</li><li><span class="l">B</span> dans les années 1990</li><li><span class="l">C</span> en 2012, avec l'apprentissage profond</li><li><span class="l">D</span> en 2022, avec ChatGPT</li></ol>
+<div class="rep">
+<p class="bonne-rep"><span class="lab">Bonne réponse</span> <strong>A</strong> — les années 1950.</p>
+<div class="source"><span class="lab">Source</span><p>J. McCarthy, M. L. Minsky, N. Rochester, C. E. Shannon, <em>A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence, August 31, 1955</em>, réédité dans <em>AI Magazine</em>, vol. 27, n° 4 (hiver 2006), AAAI — <a href="https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/1904">https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/1904</a> (consulté le <strong>2026-08-22</strong>). L'expression est proposée dans ce document du <strong>31 août 1955</strong>, pour la conférence de l'été <strong>1956</strong>.</p></div>
+<div class="comm"><span class="lab">Commentaire à lire en séance (≈ 35 s)</span><p class="dire">Soixante-dix ans. L'expression a été écrite en 1955, par quatre chercheurs qui demandaient un budget d'été. Ce qui a changé en 2022, ce n'est pas la science : c'est la porte d'entrée. Une case de texte, et tout le monde peut essayer. Alors si vous avez le sentiment que ça vous est tombé dessus d'un coup, vous avez raison — mais ce qui est allé vite, c'est la diffusion, pas la découverte. Le Conseil supérieur de l'emploi le dit dans les mêmes termes : <em>les technologies de l'IA ne sont pas nouvelles, mais elles connaissent un nouvel essor depuis une dizaine d'années.</em></p></div>
+</div>
+</article>
+<article class="q" id="q2">
+<div class="num">Question 2</div>
+<h3>Que fait la machine, au fond ?</h3>
+<p class="enonce">Quand un agent conversationnel vous répond, que fait-il exactement ?</p>
+<ol class="options"><li><span class="l">A</span> Il cherche la réponse dans une base de données vérifiée</li><li class="bonne"><span class="l">B</span> Il calcule, mot après mot, la suite la plus probable</li><li><span class="l">C</span> Il raisonne comme un humain, en plus rapide</li><li><span class="l">D</span> Il recopie la réponse d'un expert humain</li></ol>
+<div class="rep">
+<p class="bonne-rep"><span class="lab">Bonne réponse</span> <strong>B</strong> — il calcule la suite la plus probable.</p>
+<div class="source"><span class="lab">Source</span><ul><li>CNIL, <em>Modèle de langage</em> (définition) — <a href="https://www.cnil.fr/fr/definition/modele-de-langage">https://www.cnil.fr/fr/definition/modele-de-langage</a> (consulté le <strong>2026-08-22</strong>) : « Modèle statistique de la distribution d'unité linguistiques […] dans une langue naturelle. Un modèle de langage peut par exemple <strong>prédire le mot suivant dans une séquence de mots</strong>. »</li><li>NIST, <em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</em> (NIST AI 600-1), juillet 2024, § 2.2, p. 6 — <a href="https://doi.org/10.6028/NIST.AI.600-1">https://doi.org/10.6028/NIST.AI.600-1</a> (PDF consulté le <strong>2026-08-22</strong>) : « <em>LLMs predict the next token or word in a sentence or phrase</em> » (« les grands modèles de langage prédisent le mot ou le jeton suivant dans une phrase » — traduction du rédacteur).</li></ul></div>
+<div class="comm"><span class="lab">Commentaire à lire en séance (≈ 35 s)</span><p class="dire">Retenez cette réponse : elle explique les huit questions suivantes. Ce n'est pas une encyclopédie qui va chercher une information. C'est une machine à probabilités qui compose une suite de mots vraisemblable. La CNIL en donne la définition officielle : <em>prédire le mot suivant dans une séquence de mots</em>.</p><details><summary>Réserve d’arguments — pour les questions du public</summary><p>Deux conséquences, immédiatement utiles. La première : sur la <strong>forme</strong>, elle est excellente — reformuler, résumer, traduire, structurer un courrier, c'est exactement de la statistique de langage. La seconde : sur le <strong>fond</strong>, elle n'offre aucune garantie. Rien, dans le mécanisme, ne vérifie que ce qui sort est vrai. Ce n'est pas un défaut de jeunesse qu'on corrigera : c'est la nature de l'outil.</p></details></div>
+</div>
+</article>
+<article class="q" id="q3">
+<div class="num">Question 3</div>
+<h3>Et quand elle ne sait pas ?</h3>
+<p class="enonce">Que fait un agent conversationnel quand il ne connaît pas la réponse ?</p>
+<ol class="options"><li><span class="l">A</span> Il dit qu'il ne sait pas</li><li class="bonne"><span class="l">B</span> Il produit une réponse plausible, formulée avec assurance, et parfois fausse</li><li><span class="l">C</span> Il renvoie vers un site officiel</li><li><span class="l">D</span> Il refuse de répondre</li></ol>
+<div class="rep">
+<p class="bonne-rep"><span class="lab">Bonne réponse</span> <strong>B</strong> — il répond quand même, avec assurance.</p>
+<div class="source"><span class="lab">Source</span><p>NIST AI 600-1, § 2.2 « Confabulation », p. 6 — <a href="https://doi.org/10.6028/NIST.AI.600-1">https://doi.org/10.6028/NIST.AI.600-1</a> (PDF consulté le <strong>2026-08-22</strong>) : « <em>"Confabulation" refers to a phenomenon in which GAI systems generate and <strong>confidently present erroneous or false content</strong> in response to prompts.</em> » — et plus loin : « <em>GAI outputs may also include confabulated logic or citations that purport to justify or explain the system's answer.</em> » (« les sorties peuvent aussi contenir un raisonnement ou des références fabriqués, censés justifier la réponse » — traduction du rédacteur).</p></div>
+<div class="comm"><span class="lab">Commentaire à lire en séance (≈ 35 s)</span><p class="dire">Ici, si vous vous méfiez : vous avez raison. Et ce n'est pas moi qui le dis, c'est l'institut de normalisation américain, en toutes lettres — le système <em>présente avec assurance des contenus erronés ou faux</em>. Le mot du métier, c'est <strong>confabulation</strong>. Dans le langage courant, on dit qu'il « hallucine ».</p><details><summary>Réserve d’arguments — pour les questions du public</summary><p>Et c'est pire que ce que vous croyez : le même document précise qu'il peut aussi <strong>fabriquer le raisonnement et les références</strong> qui justifient sa réponse. Une source inventée, avec un numéro de page, une date, un auteur qui existe. C'est ce qui rend l'erreur difficile à repérer : elle a toutes les apparences du sérieux.</p><p>D'où une règle simple, et c'est la seule que je vous demande de retenir de cette heure : <strong>on ne lui demande jamais un fait qu'on n'est pas capable de vérifier soi-même.</strong> Un modèle de courrier, oui. Le montant d'une allocation, jamais.</p></details></div>
+</div>
+</article>
+<article class="q" id="q4">
+<div class="num">Question 4</div>
+<h3>Quels métiers sont les plus exposés ?</h3>
+<p class="enonce">Selon l'Organisation internationale du travail, quels métiers sont aujourd'hui les PLUS exposés à l'IA générative ?</p>
+<ol class="options"><li><span class="l">A</span> Les métiers manuels : bâtiment, nettoyage, aide à domicile</li><li class="bonne"><span class="l">B</span> Les métiers de bureau : secrétariat, encodage, comptabilité</li><li><span class="l">C</span> Les métiers de la relation d'aide : assistant social, éducateur</li><li><span class="l">D</span> Tous à parts égales</li></ol>
+<div class="rep">
+<p class="bonne-rep"><span class="lab">Bonne réponse</span> <strong>B</strong> — les métiers de bureau.</p>
+<div class="source"><span class="lab">Source</span><p>P. Gmyrek, J. Berg, K. Kamiński <em>et al.</em>, <em>Generative AI and Jobs: A Refined Global Index of Occupational Exposure</em>, ILO Working Paper 140, Organisation internationale du travail + NASK, 2025, résumé p. 01 — <a href="https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf">https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf</a> (PDF consulté le <strong>2026-08-22</strong>) : « <em>Clerical occupations continue to have the highest exposure levels.</em> » ; « <em>Globally, one in four workers are in an occupation with some GenAI exposure.</em> » ; « <em>As most occupations consist of tasks that require human input, <strong>transformation of jobs is the most likely impact of GenAI</strong>.</em> »</p>
+<p>Concordant : Conseil supérieur de l'emploi (BE), <em>L'intelligence artificielle et le marché du travail en Belgique</em>, Synthèse, février 2026, p. 9 — <a href="https://cse.belgique.be/sites/default/files/content/download/files/2026_cse_ia_rapport.pdf">https://cse.belgique.be/sites/default/files/content/download/files/2026_cse_ia_rapport.pdf</a> (PDF consulté le <strong>2026-08-22</strong>) : « les professions telles que celles de collaborateur de secrétariat, de concepteur de logiciels et d'avocat sont dès lors fortement exposées ».</p></div>
+<div class="comm"><span class="lab">Commentaire à lire en séance (≈ 35 s)</span><p class="dire">La peur dit : <em>on va nous remplacer</em>. Les chiffres disent autre chose. Le métier le plus exposé au monde, selon l'OIT, c'est celui qui traite du texte structuré et répétitif : le secrétariat, l'encodage, la comptabilité. Pas celui qui s'assoit en face de quelqu'un.</p><details><summary>Réserve d’arguments — pour les questions du public</summary><p>Et attention au mot <strong>exposé</strong> : il ne veut pas dire <em>supprimé</em>. L'OIT écrit noir sur blanc que <em>la transformation des emplois est l'effet le plus probable</em>. Un métier exposé, c'est un métier dont certaines tâches changent de main.</p><p>Alors regardons le vôtre honnêtement. Ce qui est exposé, chez vous, ce sont les <strong>formulaires</strong> : les comptes rendus, les courriers types, les dossiers à recopier trois fois. Ce n'est pas l'<strong>entretien</strong>. Et si vous vous demandez ce que ça vaut de dire ça, remarquez ce que ça implique : la partie de votre travail qui peut être déchargée, c'est précisément celle dont vous vous plaignez.</p></details></div>
+</div>
+</article>
+<article class="q" id="q5">
+<div class="num">Question 5</div>
+<h3>L'IA détruit-elle déjà des emplois en Belgique ?</h3>
+<p class="enonce">À ce stade, en Belgique, quelle est l'incidence de l'IA sur l'emploi TOTAL ?</p>
+<ol class="options"><li><span class="l">A</span> Une baisse nette et visible</li><li><span class="l">B</span> Une baisse dans certains secteurs, avec un effet global déjà mesurable</li><li class="bonne"><span class="l">C</span> Une incidence limitée, voire nulle, sur l'emploi global</li><li><span class="l">D</span> Personne n'a de données là-dessus</li></ol>
+<div class="rep">
+<p class="bonne-rep"><span class="lab">Bonne réponse</span> <strong>C</strong> — une incidence limitée à ce stade.</p>
+<div class="source"><span class="lab">Source</span><p>Conseil supérieur de l'emploi (BE), Synthèse, février 2026, p. 10 — <a href="https://cse.belgique.be/sites/default/files/content/download/files/2026_cse_ia_rapport.pdf">https://cse.belgique.be/sites/default/files/content/download/files/2026_cse_ia_rapport.pdf</a> (PDF consulté le <strong>2026-08-22</strong>) : « <strong>L'incidence de l'IA sur l'emploi total semble limitée (à ce stade)</strong>, mais elle pourrait entraîner de conséquences importantes pour des groupes spécifiques ou pour certains travailleurs individuels. […] les études actuelles, aux niveaux tant des pays que des entreprises, concluent que l'IA n'exerce guère de répercussions sur l'emploi global, voire aucune. En Belgique, nous n'observons pas non plus de diminution de la proportion de personnes exerçant les professions soumises au risque le plus élevé de substitution par l'IA. »</p></div>
+<div class="comm"><span class="lab">Commentaire à lire en séance (≈ 35 s)</span><p class="dire">La réponse D est la plus tentante — et elle est fausse. On a des données, et elles viennent du Conseil supérieur de l'emploi, un organe public belge, en février de cette année.</p><details><summary>Réserve d’arguments — pour les questions du public</summary><p>Mais lisez la phrase entière, parce que c'est la seconde moitié qui vous concerne : <em>l'incidence sur l'emploi total semble limitée, mais elle pourrait entraîner des conséquences importantes pour des groupes spécifiques.</em> Et le rapport nomme le groupe : les <strong>jeunes en début de carrière</strong> dans les métiers exposés, dont les connaissances plus théoriques sont plus faciles à remplacer que l'expérience accumulée des collègues plus anciens.</p><p>Traduisons pour votre métier : pas de vague de licenciements. Mais une <strong>porte d'entrée qui se rétrécit</strong> pour exactement ceux que vous accompagnez. Ce n'est pas une bonne nouvelle — c'est une nouvelle précise, et elle désigne où porter l'effort.</p></details></div>
+</div>
+</article>
+<article class="q" id="q6">
+<div class="num">Question 6</div>
+<h3>Qu'est-ce qui rend un métier difficile à automatiser ?</h3>
+<p class="enonce">D'après le Conseil supérieur de l'emploi, qu'est-ce qui rend un métier PEU remplaçable par l'IA ?</p>
+<ol class="options"><li><span class="l">A</span> Être bien payé</li><li class="bonne"><span class="l">B</span> Le face-à-face, la responsabilité engagée et les gestes physiques</li><li><span class="l">C</span> Être exercé dans le secteur public</li><li><span class="l">D</span> Utiliser peu d'informatique</li></ol>
+<div class="rep">
+<p class="bonne-rep"><span class="lab">Bonne réponse</span> <strong>B</strong> — le face-à-face, la responsabilité, le geste.</p>
+<div class="source"><span class="lab">Source</span><p>Conseil supérieur de l'emploi (BE), Synthèse, février 2026, p. 9 et 10 — <a href="https://cse.belgique.be/sites/default/files/content/download/files/2026_cse_ia_rapport.pdf">https://cse.belgique.be/sites/default/files/content/download/files/2026_cse_ia_rapport.pdf</a> (PDF consulté le <strong>2026-08-22</strong>). P. 9 : la complémentarité entre le travailleur et l'IA « dépend de facteurs tels que le <strong>niveau de responsabilité</strong>, l'<strong>importance de la communication en face à face</strong>, les <strong>conditions de travail physiques</strong> et la part des tâches routinières ». P. 10 : « une part importante des métiers en pénurie, tels que ceux d'électricien, d'aide-ménagère ou de technicien automobile, exigent des capacités physiques, si bien que […] les possibilités d'automatisation restent plus limitées pour l'instant ».</p></div>
+<div class="comm"><span class="lab">Commentaire à lire en séance (≈ 35 s)</span><p class="dire">Relisez la liste : niveau de responsabilité, communication en face à face, conditions physiques. C'est la fiche de poste d'un assistant social, ligne par ligne. Ce n'est pas une consolation que je vous offre, c'est la grille d'analyse d'un organe public, appliquée à votre métier.</p><details><summary>Réserve d’arguments — pour les questions du public</summary><p>Deux remarques honnêtes, pour que vous ne me preniez pas pour un vendeur.</p><p>La première : la réponse C est fausse deux fois. Le statut ne protège pas, et le même rapport note que les travailleurs du secteur public ont des compétences numériques <em>à peine autour de la moyenne</em>, malgré une forte exposition. Vous êtes protégés par la nature de votre travail, pas par votre employeur.</p><p>La seconde : cette grille protège aussi les métiers manuels en pénurie — électricien, aide-ménagère, technicien automobile. Ce sont, souvent, les orientations que vous proposez. Elles tiennent.</p></details></div>
+</div>
+</article>
+<article class="q" id="q7">
+<div class="num">Question 7</div>
+<h3>Le dossier d'un bénéficiaire</h3>
+<p class="enonce">Vous collez le dossier d'un bénéficiaire dans un agent conversationnel grand public, après avoir enlevé son nom. Que dit le RGPD ?</p>
+<ol class="options"><li><span class="l">A</span> C'est bon : sans le nom, ce ne sont plus des données personnelles</li><li class="bonne"><span class="l">B</span> Enlever le nom, c'est <strong>pseudonymiser</strong> : les données restent personnelles, et le RGPD s'applique</li><li><span class="l">C</span> Le RGPD ne s'applique pas aux outils gratuits</li><li><span class="l">D</span> C'est permis si l'éditeur est américain</li></ol>
+<div class="rep">
+<p class="bonne-rep"><span class="lab">Bonne réponse</span> <strong>B</strong> — les données restent personnelles.</p>
+<div class="source"><span class="lab">Source</span><p>CNIL, <em>L'anonymisation de données personnelles</em> — <a href="https://www.cnil.fr/fr/lanonymisation-de-donnees-personnelles">https://www.cnil.fr/fr/lanonymisation-de-donnees-personnelles</a> (consulté le <strong>2026-08-22</strong>) : « La pseudonymisation est un traitement de données personnelles réalisé de manière à ce qu'on ne puisse plus attribuer les données relatives à une personne physique sans information supplémentaire. […] <strong>les données concernées conservent donc un caractère personnel. L'opération de pseudonymisation est également réversible</strong>, contrairement à l'anonymisation. » La CNIL rappelle qu'« il est toutefois bien souvent possible de retrouver l'identité de ceux-ci grâce à des données tierces ».</p></div>
+<div class="comm"><span class="lab">Commentaire à lire en séance (≈ 35 s)</span><p class="dire">C'est la question qui fâche, et je vais commencer par vous donner raison : votre méfiance est fondée. Mais elle est souvent <strong>mal ciblée</strong>.</p><details><summary>Réserve d’arguments — pour les questions du public</summary><p>Enlever un nom ne rend pas anonyme. La CNIL distingue deux opérations différentes : l'<strong>anonymisation</strong>, irréversible, et la <strong>pseudonymisation</strong>, réversible — et elle précise que les données pseudonymisées <em>conservent un caractère personnel</em>. Autrement dit : le RGPD s'applique toujours. Et dans un dossier social, l'identité se retrouve sans effort : une date de naissance, une commune, un parcours, trois dates de rendez-vous. C'est un cas d'école.</p><p>Donc le problème n'est pas <em>l'outil</em>, c'est <strong>ce qu'on y verse</strong>. Et la règle tient en une phrase : <strong>on n'y met que ce qu'on afficherait au tableau, dans cette salle.</strong></p><p>En pratique, la différence est simple. On demande : <em>rédige-moi un modèle de courrier de demande de formation qualifiante.</em> On ne demande jamais : <em>voici le dossier de Madame X, que dois-je faire ?</em> La première question est utile et sans risque. La seconde est un transfert de données à caractère personnel vers un tiers, et personne dans cette salle n'a qualité pour l'autoriser seul.</p></details></div>
+</div>
+</article>
+<article class="q" id="q8">
+<div class="num">Question 8</div>
+<h3>Un algorithme trie les CV. Et la loi ?</h3>
+<p class="enonce">En Europe, un logiciel d'IA qui trie des candidatures à l'embauche, c'est…</p>
+<ol class="options"><li><span class="l">A</span> non réglementé</li><li><span class="l">B</span> purement et simplement interdit</li><li class="bonne"><span class="l">C</span> classé « à haut risque » par le règlement européen sur l'IA, avec des obligations strictes</li><li><span class="l">D</span> couvert par une simple charte de bonne conduite</li></ol>
+<div class="rep">
+<p class="bonne-rep"><span class="lab">Bonne réponse</span> <strong>C</strong> — classé à haut risque.</p>
+<div class="source"><span class="lab">Source</span><p>Commission européenne, <em>Un cadre réglementaire pour l'IA</em> (page officielle) — <a href="https://digital-strategy.ec.europa.eu/fr/policies/regulatory-framework-ai">https://digital-strategy.ec.europa.eu/fr/policies/regulatory-framework-ai</a> (consultée le <strong>2026-08-22</strong> ; <strong>page mise à jour le 3 août 2026</strong>). La page range parmi les usages à haut risque les « outils d'IA pour l'emploi, la gestion des travailleurs et l'accès au travail indépendant (par exemple, logiciels de tri de CV pour le recrutement) », et précise que « les règles applicables aux systèmes utilisés dans certains domaines à haut risque, notamment […] l'emploi […] s'appliqueront <strong>à partir du 2 décembre 2027</strong> ». Texte de référence : règlement (UE) 2024/1689 du 13 juin 2024 (« règlement sur l'intelligence artificielle »).</p></div>
+<div class="comm"><span class="lab">Commentaire à lire en séance (≈ 35 s)</span><p class="dire">Il y a une phrase qu'on entend partout : <em>c'est le Far West, personne ne contrôle rien.</em> Elle est fausse. Depuis 2024, l'Europe a un règlement sur l'intelligence artificielle. Et la toute première catégorie qui vous concerne — le logiciel qui trie des CV — y est classée <strong>à haut risque</strong>, avec des obligations avant même la mise sur le marché.</p><details><summary>Réserve d’arguments — pour les questions du public</summary><p>Une précision de date, parce qu'elle compte : d'après la page de la Commission telle que je l'ai consultée ce mois-ci, ces obligations-là s'appliquent <strong>à partir du 2 décembre 2027</strong>. Nous sommes donc dans l'intervalle : la règle existe, elle n'est pas encore exigible pour cette catégorie.</p><p>Ce que ça vous donne dès aujourd'hui, c'est un <strong>argument</strong>. Quand un bénéficiaire est écarté par un algorithme, ce n'est pas une fatalité technique : c'est un système que le droit européen range dans sa catégorie la plus surveillée, et derrière lequel il y a un responsable identifiable. Vous avez le droit de poser la question.</p></details></div>
+</div>
+</article>
+<article class="q" id="q9">
+<div class="num">Question 9</div>
+<h3>Le besoin, et la formation</h3>
+<p class="enonce">En Belgique, 39 % des travailleurs déclarent avoir besoin de renforcer leurs compétences en IA. Quelle part a suivi une formation dans l'année ?</p>
+<ol class="options"><li class="bonne"><span class="l">A</span> 14 %</li><li><span class="l">B</span> 35 %</li><li><span class="l">C</span> 52 %</li><li><span class="l">D</span> 70 %</li></ol>
+<div class="rep">
+<p class="bonne-rep"><span class="lab">Bonne réponse</span> <strong>A</strong> — 14 %.</p>
+<div class="source"><span class="lab">Source</span><p>Conseil supérieur de l'emploi (BE), Synthèse, février 2026, p. 11 — <a href="https://cse.belgique.be/sites/default/files/content/download/files/2026_cse_ia_rapport.pdf">https://cse.belgique.be/sites/default/files/content/download/files/2026_cse_ia_rapport.pdf</a> (PDF consulté le <strong>2026-08-22</strong>) : « <strong>39 % des collaborateurs déclarent avoir besoin d'approfondir leurs connaissances ou leurs compétences relatives aux outils et aux systèmes d'IA</strong> dans le cadre de leur travail. Pourtant, <strong>seuls 14 % d'entre eux ont suivi une formation</strong> pour renforcer ces compétences au cours de l'année écoulée. » Même page : « En 2024, 45 % des 18-30 ans utilisaient l'IA générative, contre seulement 13 % des 50-64 ans. La différence entre les travailleurs faiblement et hautement qualifiés est également marquée, les premiers comptabilisant 10 % et les seconds 38 %. »</p></div>
+<div class="comm"><span class="lab">Commentaire à lire en séance (≈ 35 s)</span><p class="dire">Trente-neuf pour cent en ont besoin. Quatorze pour cent ont été formés. L'écart, c'est presque trois personnes sur quatre laissées sans rien.</p><details><summary>Réserve d’arguments — pour les questions du public</summary><p>Et regardez qui reste dehors, sur la même page du rapport : 45 % des 18-30 ans utilisent l'IA générative, contre 13 % des 50-64 ans ; 38 % des travailleurs hautement qualifiés, contre 10 % des faiblement qualifiés.</p><p>Ce n'est pas une question de technologie. C'est une <strong>fracture d'accès</strong>, par l'âge et par la qualification — exactement le terrain que vous connaissez le mieux, et exactement la population que vous accompagnez. C'est la raison pour laquelle cette heure vous est adressée à vous plutôt qu'à des informaticiens.</p></details></div>
+</div>
+</article>
+<article class="q" id="q10">
+<div class="num">Question 10</div>
+<h3>Où en sont les entreprises belges ?</h3>
+<p class="enonce">En 2025, quelle part des entreprises belges a utilisé au moins une technologie d'intelligence artificielle ?</p>
+<ol class="options"><li><span class="l">A</span> moins de 10 %</li><li><span class="l">B</span> environ 15 %</li><li class="bonne"><span class="l">C</span> près de 35 %</li><li><span class="l">D</span> plus de 60 %</li></ol>
+<div class="rep">
+<p class="bonne-rep"><span class="lab">Bonne réponse</span> <strong>C</strong> — près de 35 %.</p>
+<div class="source"><span class="lab">Source</span><ul><li>Conseil supérieur de l'emploi (BE), Synthèse, février 2026, p. 8 — <a href="https://cse.belgique.be/sites/default/files/content/download/files/2026_cse_ia_rapport.pdf">https://cse.belgique.be/sites/default/files/content/download/files/2026_cse_ia_rapport.pdf</a> (PDF consulté le <strong>2026-08-22</strong>) : « <strong>Près de 35 % des entreprises belges ont utilisé au moins une technologie d'intelligence artificielle en 2025.</strong> Cette adoption de l'IA par nos entreprises augmente très rapidement : en deux ans, elle a <strong>bondi de 20 points</strong>. […] les entreprises belges restent particulièrement bien classées selon ce critère. »</li><li>Eurostat, <em>Use of artificial intelligence in enterprises</em> (Statistics Explained, données extraites en décembre 2025) — <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises">https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises</a> (consulté le <strong>2026-08-22</strong>) : « <em>In 2025, 19.95 % of EU enterprises used AI technologies</em> », avec des parts nationales allant de 5,21 % (Roumanie) à 42,03 % (Danemark).</li></ul></div>
+<div class="comm"><span class="lab">Commentaire à lire en séance (≈ 35 s)</span><p class="dire">Près d'une entreprise belge sur trois. Et la Belgique n'est pas à la traîne : la moyenne européenne est de 20 %, d'après Eurostat. Nous sommes donc à près du double, dans le peloton de tête.</p><details><summary>Réserve d’arguments — pour les questions du public</summary><p>Ce chiffre est la vraie raison d'être de cette heure. Les employeurs chez qui vous envoyez vos bénéficiaires s'y sont déjà mis — et vite : vingt points en deux ans.</p><p>Une précaution d'usage, pour rester honnête : <em>utiliser au moins une technologie d'IA</em> recouvre des situations très inégales. Le même rapport précise que l'usage dominant, c'est l'<strong>automatisation de processus administratifs</strong> et la <strong>cybersécurité</strong>. Il n'y a pas un robot dans chaque bureau. Mais il y a, dans un bureau sur trois, quelqu'un qui attend d'un candidat qu'il sache de quoi on parle.</p></details></div>
+</div>
+</article>
+
+<section class="reserve">
+<h2>Deux questions de réserve</h2>
+<p><em>Le cahier des charges autorise 12 questions au maximum. Ces deux-là sont prêtes, mais hors des dix : à jouer si le temps le permet, ou à substituer.</em></p>
+<article class="q" id="ra">
+<div class="num">Réserve A</div>
+<h3>L'IA est-elle immatérielle ?</h3>
+<p class="enonce">Un centre de données dédié à l'IA consomme autant d'électricité que…</p>
+<ol class="options"><li><span class="l">A</span> 1 000 ménages</li><li><span class="l">B</span> 10 000 ménages</li><li class="bonne"><span class="l">C</span> 100 000 ménages</li><li><span class="l">D</span> 1 million de ménages</li></ol>
+<div class="rep">
+<p class="bonne-rep"><span class="lab">Bonne réponse</span> <strong>C</strong> — 100 000 ménages.</p>
+<div class="source"><span class="lab">Source</span><p>Agence internationale de l'énergie, <em>Energy and AI</em> (World Energy Outlook Special Report, 2025), <em>Executive summary</em> — <a href="https://www.iea.org/reports/energy-and-ai/executive-summary">https://www.iea.org/reports/energy-and-ai/executive-summary</a> (consulté le <strong>2026-08-22</strong>) : « <em>A typical AI-focused data centre consumes as much electricity as 100 000 households, but the largest ones under construction today will consume 20 times as much.</em> » ; « <em>Data centres accounted for around 1.5 % of the world's electricity consumption in 2024, or 415 terawatt-hours (TWh).</em> »</p></div>
+<div class="comm"><span class="lab">Commentaire à lire en séance (≈ 35 s)</span><p class="dire">On dit <em>le nuage</em>, <em>le cloud</em> — et on finit par croire que c'est immatériel. Ça ne l'est pas : un centre de données dédié à l'IA consomme autant qu'une ville de cent mille foyers, et les plus grands en construction, vingt fois plus.</p><details><summary>Réserve d’arguments — pour les questions du public</summary><p>Mise en proportion, parce que le catastrophisme n'aide personne : l'ensemble des centres de données du monde, tous usages confondus, représentait environ <strong>1,5 %</strong> de l'électricité mondiale en 2024. C'est beaucoup, et ce n'est pas encore l'essentiel. Les deux moitiés de la phrase se disent ensemble.</p></details></div>
+</div>
+</article>
+<article class="q" id="rb">
+<div class="num">Réserve B</div>
+<h3>Une machine est-elle neutre ?</h3>
+<p class="enonce">Un système d'IA entraîné sur les décisions passées d'une entreprise…</p>
+<ol class="options"><li><span class="l">A</span> est neutre, puisqu'il n'a pas d'opinion</li><li class="bonne"><span class="l">B</span> reproduit, et peut amplifier, les biais contenus dans ces décisions</li><li><span class="l">C</span> corrige automatiquement les discriminations</li><li><span class="l">D</span> ne peut pas être utilisé en Europe</li></ol>
+<div class="rep">
+<p class="bonne-rep"><span class="lab">Bonne réponse</span> <strong>B</strong> — il reproduit et peut amplifier.</p>
+<div class="source"><span class="lab">Source</span><p>NIST AI 600-1, § 2.6 « Harmful Bias and Homogenization », p. 8 — <a href="https://doi.org/10.6028/NIST.AI.600-1">https://doi.org/10.6028/NIST.AI.600-1</a> (PDF consulté le <strong>2026-08-22</strong>) : « <em>AI systems, including GAI systems, can increase the speed and scale at which harmful biases manifest and are acted upon, potentially perpetuating and amplifying harms to individuals, groups, communities, organizations, and society.</em> »</p></div>
+<div class="comm"><span class="lab">Commentaire à lire en séance (≈ 35 s)</span><p class="dire">La machine n'a pas d'opinion. Mais elle a une <strong>mémoire</strong> — et cette mémoire, c'est l'historique de ce qu'on a décidé avant elle. Un système qui apprend d'un passé où l'on n'a jamais embauché tel profil apprendra à ne pas l'embaucher, et il le fera plus vite et à plus grande échelle qu'un humain. C'est le mot du NIST : <em>perpétuer et amplifier</em>.</p><details><summary>Réserve d’arguments — pour les questions du public</summary><p>Vous voyez maintenant pourquoi le tri de CV est classé à haut risque à la question 8. Ce n'est pas de la précaution européenne : c'est la réponse à un mécanisme documenté.</p></details></div>
+</div>
+</article>
+</section>
+
+<h2>Contrôles de sortie du questionnaire</h2>
+<details><summary>Fiche de contrôle de la version 1 (22 août 2026) — huit vérifications</summary>
+<h3>Contrôles de sortie du questionnaire</h3>
+<div class="scroll"><table>
+<tr><th>#</th><th>Contrôle</th><th>Résultat mesuré</th></tr>
+<tr><td>1</td><td>Nombre de questions</td><td><strong>10</strong> + 2 de réserve = <strong>12</strong> — plafond du mandat respecté</td></tr>
+<tr><td>2</td><td>Questions sans source</td><td><strong>0</strong> — 12 sur 12 portent URL <strong>et</strong> date de consultation</td></tr>
+<tr><td>3</td><td>Questions contredisant une peur du travail social</td><td><strong>5</strong> (Q4, Q5, Q6, Q7, Q8) — exigence du mandat : ≥ 3</td></tr>
+<tr><td>4</td><td>Rang des sources</td><td>① institutions publiques et normalisation : <strong>12 citations</strong> (CSE ×4, CNIL ×2, NIST ×3, Commission UE, Eurostat, OIT, AIE) · ② académique : <strong>1</strong> (Dartmouth / <em>AI Magazine</em>, AAAI) · ③ éditeur : <strong>0</strong> · blog ou presse en source primaire : <strong>0</strong></td></tr>
+<tr><td>5</td><td>Réponse « ça dépend » déguisée en réponse tranchée</td><td><strong>0</strong> — la storyline « la compétence IA avantage un demandeur d'emploi » a été <strong>écartée</strong> du quiz : la revue A § 9 déclare qu'aucune étude du corpus ne l'a testée directement</td></tr>
+<tr><td>6</td><td>Cohérence avec la revue de littérature (A)</td><td><strong>Vérifiée</strong> — Q4 et Q5 reprennent la distinction <em>exposition ≠ suppression</em> (revue § 0) et le constat « aucune destruction nette observée » (revue § 8)</td></tr>
+<tr><td>7</td><td>Jouabilité téléphone</td><td>3 ou 4 propositions par question, énoncés d'une à deux lignes, aucun tableau, aucun calcul</td></tr>
+<tr><td>8</td><td>Tenue du gate de durée (10 min, 22/08 07h37)</td><td><strong>Compatible</strong> : 10 questions × 60 s, à condition de ne dire que le <strong>premier paragraphe</strong> de chaque commentaire ; ordre de coupe fourni au mode d'emploi</td></tr>
+</table></div>
+<p><em>Fin de la version 1.</em></p>
+</details>
+
+<footer>
+<p>Source de vérité : <code>QUESTIONNAIRE-QUIZ-v1.md</code> (version 1 arrêtée le 22 août 2026 à 07h31), dans ce même dossier. Cette page en est une vue générée par <code>gen-quiz-html.py</code> ; les seules adaptations sont les mentions internes de suivi, remplacées par leur sens (« l’orateur », « le cahier des charges »). Les sources sont citées avec leur date de consultation ; les traductions signalées sont celles du rédacteur du questionnaire.</p>
+<p>Dossier parent : <a href="../index.html">IA et emploi — ce que disent les sources publiques</a> · Le dispositif de jeu en salle : <a href="dispositif.html">page suivante</a>.</p>
+</footer>
+</div>
+<script>
+(function(){var c=document.getElementById('cache');c.addEventListener('change',function(){document.body.classList.toggle('cache',c.checked);});})();
+</script>
+</body>
+</html>

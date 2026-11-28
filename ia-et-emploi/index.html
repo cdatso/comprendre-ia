@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA et emploi — revue de littérature (UE, FR, BE, LU, NL, DE)</title>
+<style>
+  :root{
+    --encre:#12213b; --encre2:#40506b; --fond:#ffffff; --fond2:#f4f6fa;
+    --trait:#d6dced; --accent:#1f3864; --alerte:#8c3b1e; --vert:#1d6b4f;
+    --bas:#b8860b; --central:#1f3864; --haut:#7a1f4f;
+    --ue:#1f3864; --be:#c1440e; --lu:#1d6b4f; --nl:#7a1f4f; --de:#5b6770; --fr:#b8860b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fond);color:var(--encre);
+       font-family:Georgia,"Times New Roman",serif;line-height:1.62;font-size:17px}
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px 70px}
+  header{background:var(--accent);color:#fff;padding:34px 0 26px;margin-bottom:34px}
+  header .wrap{padding-bottom:0}
+  header h1{margin:0 0 6px;font-size:1.85rem;line-height:1.25}
+  header p{margin:0;color:#c9d4ea;font-size:.95rem}
+  nav{background:var(--fond2);border-bottom:1px solid var(--trait);
+      padding:11px 0;margin-bottom:30px;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:.9rem}
+  nav .wrap{padding-bottom:0}
+  nav a{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
+  nav a:hover{text-decoration:underline}
+  nav a.ici{color:var(--encre);border-bottom:2px solid var(--accent);padding-bottom:3px}
+  h2{font-size:1.4rem;margin:2.2em 0 .5em;color:var(--accent);
+     border-bottom:2px solid var(--trait);padding-bottom:.25em}
+  h3{font-size:1.1rem;margin:1.6em 0 .3em;color:var(--encre)}
+  p{margin:.7em 0}
+  .chapeau{font-size:1.06rem;color:var(--encre2);border-left:4px solid var(--accent);
+           padding:2px 0 2px 18px;margin:1.4em 0}
+  .cles{display:flex;flex-wrap:wrap;gap:14px;margin:1.6em 0}
+  .cle{flex:1 1 210px;background:var(--fond2);border:1px solid var(--trait);
+       border-left:4px solid var(--accent);padding:14px 16px}
+  .cle .n{display:block;font-size:1.75rem;font-weight:700;color:var(--accent);line-height:1.1}
+  .cle .t{display:block;font-size:.9rem;color:var(--encre2);margin-top:5px}
+  .cle .s{display:block;font-size:.76rem;color:var(--encre2);margin-top:7px;font-style:italic}
+  .avert{background:#fdf6ec;border:1px solid #e7cfa8;border-left:4px solid var(--alerte);
+         padding:14px 18px;margin:1.6em 0}
+  .avert strong{color:var(--alerte)}
+  .fig{margin:2em 0;border:1px solid var(--trait);background:var(--fond2);padding:16px}
+  .fig figcaption{font-size:.85rem;color:var(--encre2);margin-top:12px;line-height:1.5}
+  .fig svg{display:block;width:100%;height:auto}
+  .scroll{overflow-x:auto}
+  ul{margin:.7em 0;padding-left:1.3em}
+  li{margin:.4em 0}
+  code{background:var(--fond2);padding:1px 5px;border:1px solid var(--trait);
+       font-size:.86em;font-family:Consolas,Menlo,monospace}
+  a{color:var(--accent)}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--trait);
+         font-size:.84rem;color:var(--encre2)}
+  .leg{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:12px}
+  @media print{header{background:#fff;color:#000}nav{display:none}}
+</style>
+<style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body>
+
+<header><div class="wrap">
+  <div style="font:600 13px/1.5 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin:0 0 1.1rem"><a href="../index.html" style="display:inline-block;text-decoration:none;color:inherit;border:1px solid rgba(128,128,128,.35);border-radius:99px;padding:.3rem .9rem;opacity:.85">↑ Comprendre et discuter l’IA — portail du fonds</a></div>
+<h1>Intelligence artificielle et emploi : ce que disent les sources publiques</h1>
+  <p>Revue de littérature — Union européenne, France, Belgique, Luxembourg, Pays-Bas, Allemagne · version 1 du 22 août 2026</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="index.html" class="ici">Synthèse</a>
+  <a href="tableau.html">Les 18 sources</a>
+  <a href="methode.html">Méthode et sources écartées</a>
+  <a href="presentation.html">La présentation</a>
+  <a href="quiz/index.html">Quiz — les 10 questions</a>
+  <a href="quiz/dispositif.html">Quiz — le dispositif en salle</a>
+</div></nav>
+
+<div class="wrap">
+
+<p class="chapeau">Cette revue rassemble <strong>64 références</strong> collectées auprès des
+institutions publiques européennes et nationales. <strong>18</strong> ont été retenues et
+traitées ; <strong>14</strong> ont été écartées et consignées avec leur motif — parmi elles,
+toutes les études de cabinets de conseil, de banques d'affaires et de fournisseurs d'IA.
+La règle tient en une phrase : <em>quiconque vend le produit dont il projette la demande
+est écarté de l'argumentaire.</em></p>
+
+<h2>Trois choses à ne jamais confondre</h2>
+
+<p>C'est l'erreur la plus fréquente du débat public, et celle qui décrédibilise le plus
+vite une présentation devant un auditoire professionnel :</p>
+
+<ul>
+  <li><strong>L'exposition</strong> — la part des emplois dont les tâches <em>peuvent</em>
+      être touchées par l'IA. Ce n'est <strong>pas</strong> une prévision de destruction.</li>
+  <li><strong>L'adoption</strong> — la part des entreprises qui utilisent effectivement
+      l'IA. C'est un fait observé, mesuré par les instituts statistiques.</li>
+  <li><strong>La projection d'emploi</strong> — combien d'emplois en plus ou en moins, à
+      quelle date. C'est rare, toujours sous scénario, et jamais certain.</li>
+</ul>
+
+<div class="avert">
+<p><strong>Ce que le corpus établit solidement :</strong> l'adoption de l'IA par les
+entreprises est réelle, rapide et mesurée.<br>
+<strong>Ce qu'il n'établit pas :</strong> une destruction nette d'emplois observée à ce jour
+en Europe.</p>
+<p style="margin-bottom:0">Les deux énoncés tiennent ensemble. Dire le second est ce qui
+rend le premier crédible.</p>
+</div>
+
+<h2>Les chiffres qui portent l'argument</h2>
+
+<div class="cles">
+  <div class="cle">
+    <span class="n">20,0 %</span>
+    <span class="t">des entreprises de l'UE utilisaient au moins une technologie d'IA en 2025 — contre 13,5 % un an plus tôt</span>
+    <span class="s">Eurostat, 2026, p. 15</span>
+  </div>
+  <div class="cle">
+    <span class="n">34,5 %</span>
+    <span class="t">en Belgique : + 20 points en deux ans, dans le peloton de tête européen</span>
+    <span class="s">Conseil supérieur de l'emploi, 2026, p. 8 et 26</span>
+  </div>
+  <div class="cle">
+    <span class="n">59 %</span>
+    <span class="t">de l'emploi français du champ enquêté se trouve déjà dans une entreprise qui utilise l'IA</span>
+    <span class="s">INSEE, Insee Première n° 2120, p. 1</span>
+  </div>
+  <div class="cle">
+    <span class="n">39 % / 14 %</span>
+    <span class="t">des travailleurs belges déclarent avoir besoin de compétences en IA — mais seuls 14 % ont été formés dans l'année</span>
+    <span class="s">Conseil supérieur de l'emploi, 2026, p. 11, 62 et 66</span>
+  </div>
+  <div class="cle">
+    <span class="n">61 %</span>
+    <span class="t">des travailleurs européens estiment qu'ils auront besoin de nouvelles compétences ; 44 % jugent improbable d'être formés</span>
+    <span class="s">Cedefop, enquête 2024, n = 5 342, p. 10</span>
+  </div>
+  <div class="cle">
+    <span class="n">+ 4 %</span>
+    <span class="t">les entreprises intensives en IA sont plus susceptibles d'embaucher que les autres — observation, pas prévision</span>
+    <span class="s">Banque centrale européenne, mars 2026, enquête SAFE</span>
+  </div>
+</div>
+
+<h2>Graphique 1 — L'effet de l'IA sur l'emploi européen, à 1, 3 et 5 ans</h2>
+
+<figure class="fig">
+<div class="scroll">
+<svg viewBox="0 0 720 400" role="img" aria-label="Effet de l'IA sur l'emploi de l'UE en millions d'emplois, aux horizons 2027, 2029 et 2031, selon trois scénarios de la Commission européenne">
+  <rect x="0" y="0" width="720" height="400" fill="#f4f6fa"/>
+  <!-- grille -->
+  <g stroke="#d6dced" stroke-width="1">
+    <line x1="70" y1="42.6" x2="700" y2="42.6"/>
+    <line x1="70" y1="105.7" x2="700" y2="105.7"/>
+    <line x1="70" y1="168.7" x2="700" y2="168.7"/>
+    <line x1="70" y1="231.7" x2="700" y2="231.7"/>
+  </g>
+  <g class="leg" fill="#40506b" text-anchor="end">
+    <text x="62" y="46.6">20</text>
+    <text x="62" y="109.7">15</text>
+    <text x="62" y="172.7">10</text>
+    <text x="62" y="235.7">5</text>
+    <text x="62" y="298.8">0</text>
+  </g>
+  <!-- axe zero -->
+  <line x1="70" y1="294.8" x2="700" y2="294.8" stroke="#12213b" stroke-width="1.6"/>
+  <!-- scenario bas -->
+  <g fill="#b8860b">
+    <rect x="94" y="294.8" width="50" height="7.9"/>
+    <rect x="304" y="294.8" width="50" height="5.3"/>
+    <rect x="514" y="294.8" width="50" height="3.0"/>
+  </g>
+  <!-- scenario central -->
+  <g fill="#1f3864">
+    <rect x="150" y="229.9" width="50" height="64.9"/>
+    <rect x="360" y="211.7" width="50" height="83.1"/>
+    <rect x="570" y="196.9" width="50" height="97.9"/>
+  </g>
+  <!-- scenario haut -->
+  <g fill="#7a1f4f">
+    <rect x="206" y="111.2" width="50" height="183.6"/>
+    <rect x="416" y="74.0" width="50" height="220.8"/>
+    <rect x="626" y="44.8" width="50" height="250.0"/>
+  </g>
+  <!-- etiquettes de valeur -->
+  <g class="leg" fill="#12213b" text-anchor="middle" font-weight="600">
+    <text x="119" y="314">-0,6</text><text x="329" y="312">-0,4</text><text x="539" y="310">-0,2</text>
+    <text x="175" y="224">5,2</text><text x="385" y="206">6,6</text><text x="595" y="191">7,8</text>
+    <text x="231" y="105">14,6</text><text x="441" y="68">17,5</text><text x="651" y="39">19,8</text>
+  </g>
+  <!-- axe des horizons -->
+  <g class="leg" fill="#12213b" text-anchor="middle" font-weight="600">
+    <text x="175" y="340">1 an — 2027</text>
+    <text x="385" y="340">3 ans — 2029</text>
+    <text x="595" y="340">5 ans — 2031</text>
+  </g>
+  <text x="14" y="200" class="leg" fill="#40506b" transform="rotate(-90 14 200)" text-anchor="middle">millions d'emplois</text>
+  <!-- legende -->
+  <g class="leg">
+    <rect x="150" y="364" width="14" height="14" fill="#b8860b"/>
+    <text x="170" y="376" fill="#12213b">scénario bas</text>
+    <rect x="290" y="364" width="14" height="14" fill="#1f3864"/>
+    <text x="310" y="376" fill="#12213b">scénario central</text>
+    <rect x="450" y="364" width="14" height="14" fill="#7a1f4f"/>
+    <text x="470" y="376" fill="#12213b">scénario haut</text>
+  </g>
+</svg>
+</div>
+<figcaption>
+<strong>Lecture.</strong> Effet de l'IA et des technologies numériques émergentes sur
+l'emploi de l'Union européenne, <em>mesuré contre un scénario contrefactuel sans choc
+technologique</em>. Un chiffre négatif signifie « moins d'emplois qu'en l'absence du choc »,
+pas une destruction nette par rapport à aujourd'hui.<br>
+<strong>Source.</strong> Commission européenne, DG Emploi, Affaires sociales et Inclusion
+(F. Petit), <em>The future employment impact of artificial intelligence and emerging digital
+technologies in Europe</em>, 2026 — <strong>tableau page 21</strong>, colonne « Tech. impact
+(from counterfactual) », projection de référence.<br>
+<strong>Construction.</strong> La source ne publie que trois jalons (2025, 2030, 2040). Les
+valeurs à 2027, 2029 et 2031 sont obtenues par <strong>interpolation linéaire</strong> entre
+les deux jalons qui encadrent chaque année. Le détail figure dans la feuille « Méthode » du
+classeur <code>PROJECTIONS-IA-EMPLOI.xlsx</code>.<br>
+<strong>À dire au public.</strong> L'écart entre le scénario bas et le scénario haut est
+d'un facteur supérieur à 70 en 2040. La Commission publie ses cinq scénarios précisément
+parce qu'elle ne prétend pas trancher.
+</figcaption>
+</figure>
+
+<h2>Graphique 2 — L'adoption de l'IA par les entreprises : ce qui est déjà mesuré</h2>
+
+<figure class="fig">
+<div class="scroll">
+<svg viewBox="0 0 790 400" role="img" aria-label="Part des entreprises utilisant au moins une technologie d'IA, de 2021 à 2025, pour l'Union européenne, la Belgique, le Luxembourg, les Pays-Bas, l'Allemagne et la France">
+  <rect x="0" y="0" width="790" height="400" fill="#f4f6fa"/>
+  <g stroke="#d6dced" stroke-width="1">
+    <line x1="70" y1="40" x2="700" y2="40"/>
+    <line x1="70" y1="107.5" x2="700" y2="107.5"/>
+    <line x1="70" y1="175" x2="700" y2="175"/>
+    <line x1="70" y1="242.5" x2="700" y2="242.5"/>
+  </g>
+  <line x1="70" y1="310" x2="700" y2="310" stroke="#12213b" stroke-width="1.4"/>
+  <line x1="70" y1="40" x2="70" y2="310" stroke="#12213b" stroke-width="1.4"/>
+  <g class="leg" fill="#40506b" text-anchor="end">
+    <text x="62" y="44">40 %</text>
+    <text x="62" y="111.5">30 %</text>
+    <text x="62" y="179">20 %</text>
+    <text x="62" y="246.5">10 %</text>
+    <text x="62" y="314">0 %</text>
+  </g>
+  <g class="leg" fill="#12213b" text-anchor="middle">
+    <text x="70" y="330">2021</text>
+    <text x="385" y="330">2023</text>
+    <text x="542.5" y="330">2024</text>
+    <text x="700" y="330">2025</text>
+  </g>
+  <g fill="none" stroke-width="2.6">
+    <polyline stroke="#c1440e" points="70,240.3 385,216.8 542.5,143.2 700,76.9"/>
+    <polyline stroke="#1d6b4f" points="70,222.3 385,212.5 542.5,149.8 700,83.1"/>
+    <polyline stroke="#7a1f4f" points="70,221.6 385,214.8 542.5,154.3 700,85.8"/>
+    <polyline stroke="#5b6770" points="70,238.7 385,232.0 542.5,176.7 700,134.7"/>
+    <polyline stroke="#1f3864" stroke-width="3.6" points="70,258.4 385,255.6 542.5,219.0 700,175.3"/>
+    <polyline stroke="#b8860b" points="70,265.0 385,270.3 542.5,243.1 700,187.4"/>
+  </g>
+  <g class="leg" font-weight="600">
+    <text x="706" y="80" fill="#c1440e">BE 34,5</text>
+    <text x="706" y="94" fill="#1d6b4f">LU 33,6</text>
+    <text x="706" y="108" fill="#7a1f4f">NL 33,2</text>
+    <text x="706" y="138" fill="#5b6770">DE 26,0</text>
+    <text x="706" y="179" fill="#1f3864">UE 20,0</text>
+    <text x="706" y="191" fill="#b8860b">FR 18,2</text>
+  </g>
+</svg>
+</div>
+<figcaption>
+<strong>Lecture.</strong> Part des entreprises de 10 personnes occupées ou plus utilisant au
+moins une technologie d'IA. Ce sont des <strong>données observées</strong> — elles ne sont
+<strong>pas</strong> projetées au-delà de 2025.<br>
+<strong>Source.</strong> Eurostat, jeu de données <code>isoc_eb_ai</code> (indicateur
+<code>E_AI_TANY</code>, unité <code>PC_ENT</code>, classe <code>GE10</code>), interrogé le
+22 août 2026 ; valeurs 2025 également publiées pages 15 et 19 du rapport
+<em>KS-01-26-009-EN-N</em>.<br>
+<strong>Pourquoi aucune projection ici.</strong> La série ne compte que quatre points,
+Eurostat déclare une <strong>rupture de série en 2025</strong> (note 16, page 19), et un
+taux d'adoption est borné à 100 % : prolonger la pente belge (+ 9,8 points par an) donnerait
+plus de 64 % dès 2028, ce qui n'a pas de sens. Une case déclarée vide vaut mieux qu'un
+chiffre bricolé.<br>
+<strong>Aucune moyenne n'a été construite ici.</strong> La ligne « UE » est l'agrégat publié
+par Eurostat lui-même, pas une moyenne des cinq pays.
+</figcaption>
+</figure>
+
+<h2>Ce que le corpus ne dit pas — à savoir avant les questions</h2>
+
+<p>Un auditoire sceptique attaque par les manques. Mieux vaut les avoir énoncés soi-même :</p>
+
+<ul>
+  <li><strong>Aucune source ne projette l'emploi à 1, 3 et 5 ans pays par pays.</strong>
+      Les seules projections datées sont européennes (2025, 2030, 2040) et néerlandaise
+      (fin 2027, service public de l'emploi UWV).</li>
+  <li><strong>Aucune source ne mesure l'effet de l'IA sur l'insertion des demandeurs
+      d'emploi.</strong> L'idée qu'une compétence de base en IA avantage un demandeur
+      d'emploi est <em>cohérente</em> avec tout ce que le corpus montre — adoption rapide,
+      attente de compétences, sous-formation déclarée — mais aucune étude ne l'a testée
+      directement. Le dire est ce qui rendra l'argument crédible.</li>
+  <li><strong>Aucune donnée sur les micro-entreprises.</strong> Eurostat et l'INSEE
+      commencent à 10 salariés. Or beaucoup d'employeurs qui recrutent le public accompagné
+      par les services sociaux sont sous ce seuil.</li>
+  <li><strong>Les données belges d'exposition sont dérivées</strong>, pas mesurées : des
+      indices internationaux appliqués à la structure professionnelle belge.</li>
+  <li><strong>Le Luxembourg et Bruxelles ne reposent chacun que sur une seule source.</strong></li>
+</ul>
+
+<h2>Le piège de lecture le plus fréquent</h2>
+
+<p>La presse luxembourgeoise a titré « 64 000 emplois menacés » à partir de l'étude du
+STATEC. L'étude, elle, écrit <strong>potentiellement</strong> menacés — et dit dans la même
+phrase que <strong>55 %</strong> des travailleurs verraient leur métier
+<strong>augmenté</strong> par l'IA. Le raccourci de presse inverse le message de l'étude.
+C'est exactement pourquoi les relais de presse sont écartés du corpus et ne comptent jamais
+comme source.</p>
+
+<footer>
+<p>Revue de littérature produite pour la conférence « Sensibilisation à l'IA en milieu social
+et de formation professionnelle ». Documents complets :
+<code>REVUE-LITTERATURE-IA-EMPLOI-v1.md</code>,
+<code>ANNEXE-REFERENCES-COMPLETE.md</code>,
+<code>ANNEXE-SOURCES-REJETEES.md</code>,
+<code>PROJECTIONS-IA-EMPLOI.xlsx</code>.</p>
+<p>Page autoportée : aucune ressource externe n'est chargée. Les liens de citation vers les
+sources sont des liens de texte, ils ne chargent rien.</p>
+</footer>
+
+</div>
+</body>
+</html>

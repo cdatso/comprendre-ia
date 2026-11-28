@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA et emploi — la présentation, diapositive par diapositive</title>
+<style>
+  :root{--encre:#12213b;--encre2:#40506b;--fond:#ffffff;--fond2:#f4f6fa;--trait:#d6dced;--accent:#1f3864;--alerte:#8c3b1e;--vert:#1d6b4f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fond);color:var(--encre);font-family:Georgia,"Times New Roman",serif;line-height:1.62;font-size:17px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px 70px}
+  header{background:var(--accent);color:#fff;padding:34px 0 26px}
+  header .wrap{padding-bottom:0}
+  header h1{margin:0 0 6px;font-size:1.85rem;line-height:1.25}
+  header p{margin:0;color:#c9d4ea;font-size:.95rem}
+  nav{background:var(--fond2);border-bottom:1px solid var(--trait);padding:11px 0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:.9rem}
+  nav .wrap{padding-bottom:0}
+  nav a{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
+  nav a:hover{text-decoration:underline}
+  nav a.ici{color:var(--encre);border-bottom:2px solid var(--accent);padding-bottom:3px}
+  .barre{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--trait);padding:8px 0;margin-bottom:26px;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:.9rem}
+  .barre .wrap{padding-bottom:0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .barre label{cursor:pointer;user-select:none;white-space:nowrap;font-weight:600}
+  .sommaire{display:flex;flex-wrap:wrap;gap:5px}
+  .sommaire a{display:inline-block;min-width:2em;text-align:center;text-decoration:none;border:1px solid var(--trait);background:var(--fond2);border-radius:6px;padding:.15rem .4rem;color:var(--accent);font-weight:600}
+  .sommaire a:hover{border-color:var(--accent)}
+  .chapeau{font-size:1.06rem;color:var(--encre2);border-left:4px solid var(--accent);padding:2px 0 2px 18px;margin:1.4em 0}
+  .diapo{margin:2.4em 0;page-break-inside:avoid}
+  .diapo h2{font-size:1.15rem;margin:0 0 .5em;color:var(--accent);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+  .diapo h2 .n{display:inline-block;min-width:1.9em;text-align:center;background:var(--accent);color:#fff;border-radius:6px;padding:.05em .3em;margin-right:.4em;font-size:.95em}
+  figure{margin:0;border:1px solid var(--trait);box-shadow:0 2px 12px rgba(18,33,59,.08);background:#faf9f6}
+  figure img{display:block;width:100%;height:auto}
+  .notes{border-left:4px solid var(--trait);padding:2px 0 2px 18px;margin:1em 0 0;color:var(--encre2);font-size:.97rem}
+  .notes p{margin:.6em 0} .notes strong{color:var(--encre)}
+  .notes ul{margin:.5em 0;padding-left:1.3em}
+  body.projection .notes,body.projection .chapeau{display:none}
+  body.projection .diapo{margin:1.2em 0}
+  code{background:var(--fond2);padding:1px 5px;border:1px solid var(--trait);font-size:.86em;font-family:Consolas,Menlo,monospace}
+  a{color:var(--accent)}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--trait);font-size:.84rem;color:var(--encre2)}
+  @media print{header{background:#fff;color:#000}nav,.barre{display:none}.diapo{page-break-after:always}}
+</style>
+<style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body>
+
+<header><div class="wrap">
+  <div style="font:600 13px/1.5 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin:0 0 1.1rem"><a href="../index.html" style="display:inline-block;text-decoration:none;color:inherit;border:1px solid rgba(128,128,128,.35);border-radius:99px;padding:.3rem .9rem;opacity:.85">↑ Comprendre et discuter l’IA — portail du fonds</a></div>
+<h1>Sensibilisation à l’IA en milieu social et de formation professionnelle</h1>
+  <p>La présentation, diapositive par diapositive, avec le fil de parole et la source de chaque chiffre · version 1 du 22 août 2026, accents et images du 8 septembre 2026 10h02</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="index.html">Synthèse</a>
+  <a href="tableau.html">Les 18 sources</a>
+  <a href="methode.html">Méthode et sources écartées</a>
+  <a href="presentation.html" class="ici">La présentation</a>
+  <a href="quiz/index.html">Quiz — les 10 questions</a>
+  <a href="quiz/dispositif.html">Quiz — le dispositif en salle</a>
+</div></nav>
+
+<div class="barre"><div class="wrap">
+  <label><input type="checkbox" id="projection"> Masquer les notes (mode projection)</label>
+  <div class="sommaire"><a href="#d01" title="Titre">1</a><a href="#d02" title="Une question, avant les chiffres">2</a><a href="#d03" title="Le déroulé de l&#x27;heure">3</a><a href="#d04" title="La storyline">4</a><a href="#d05" title="Trois mots, trois choses différentes">5</a><a href="#d06" title="Commission européenne : la seule projection UE officielle">6</a><a href="#d07" title="Eurostat : l&#x27;adoption est réelle, rapide, mesurée">7</a><a href="#d08" title="Belgique : l&#x27;écart qui parle directement à ce public">8</a><a href="#d09" title="Allemagne : un solde nul, un brassage énorme">9</a><a href="#d10" title="France : la majorité de l&#x27;emploi est déjà concernée">10</a><a href="#d11" title="Luxembourg : exposition élevée, pas suppression annoncée">11</a><a href="#d12" title="BCE : la seule mesure de ce que l&#x27;IA a déjà fait à l&#x27;embauche">12</a><a href="#d13" title="Cedefop : l&#x27;écart le plus utile de toute la revue">13</a><a href="#d14" title="Ce que ce corpus NE dit PAS">14</a><a href="#d15" title="Un chiffre qui a été mal lu par la presse">15</a><a href="#d16" title="Pourquoi les cabinets de conseil ont été écartés">16</a><a href="#d17" title="Ce que ça change pour l&#x27;accompagnement (1)">17</a><a href="#d18" title="Ce que ça change pour l&#x27;accompagnement (2)">18</a><a href="#d19" title="Transition vers le quiz">19</a><a href="#d20" title="Clôture et questions">20</a></div>
+</div></div>
+
+<div class="wrap">
+
+<p class="chapeau">Vingt diapositives, une heure avec les questions ; le déroulé est annoncé à la troisième. Sous chaque image : <strong>ce qui se dit</strong>, <strong>la source exacte du chiffre affiché</strong> et, pour les diapositives sensibles, <strong>la réponse préparée à l’objection prévisible</strong>. Toute la matière vient de la <a href="index.html">revue de littérature</a> du même dossier — jamais d’ajout. Le quiz de dix minutes (diapositive 19) est préparé sur <a href="quiz/index.html">sa propre page</a>. Cliquer sur une image l’ouvre en pleine taille.</p>
+
+<section class="diapo" id="d01">
+<h2><span class="n">1</span> Titre</h2>
+<figure><a href="diapositives/diapo-01.png"><img src="diapositives/diapo-01.png" alt="Diapositive 1 — Titre" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> « Sensibilisation à l'IA en milieu social et de formation professionnelle » / « Ce que disent les sources publiques sur l'IA et l'emploi ».</p>
+<p><strong>Ce qui se dit :</strong> aucun chiffre sur cette diapositive — pas de source à citer. Se présenter, annoncer le format (une heure, questions comprises) et le principe directeur : toute la matière vient de sources publiques nommées, jamais d'un cabinet de conseil (diapositive dédiée plus loin).</p></div>
+</section>
+
+<section class="diapo" id="d02">
+<h2><span class="n">2</span> Une question, avant les chiffres</h2>
+<figure><a href="diapositives/diapo-02.png"><img src="diapositives/diapo-02.png" alt="Diapositive 2 — Une question, avant les chiffres" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> « À quoi sert l'IA pour vous, qui accompagnez chaque jour des demandeurs d'emploi ? » / « Cette présentation part de vos sources publiques — pas de promesses commerciales. »</p>
+<p><strong>Ce qui se dit :</strong> question ouverte au public, ne pas répondre à sa place.</p>
+<p><strong>Objection prévisible — « l'IA c'est du marketing »</strong> : toute la matière vient de sources publiques nommées à l'écran (institutions européennes et nationales, instituts de recherche publics) ; les cabinets de conseil ont été écartés — voir la diapositive dédiée (16).</p></div>
+</section>
+
+<section class="diapo" id="d03">
+<h2><span class="n">3</span> Le déroulé de l'heure</h2>
+<figure><a href="diapositives/diapo-03.png"><img src="diapositives/diapo-03.png" alt="Diapositive 3 — Le déroulé de l&#x27;heure" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> sept lignes — 1. Ouverture : une question, une thèse à vérifier (5 min) · 2. Trois mots à ne pas confondre (3 min) · 3. Ce que disent les sources publiques, pays par pays (20 min) · 4. Les limites du corpus et la règle de méthode (7 min) · 5. Ce que ça change pour l'accompagnement (5 min) · 6. Quiz « idées reçues sur l'IA », sur votre téléphone (10 min) · 7. Vos questions (10 min).</p>
+<p><strong>Ce qui se dit :</strong> aucun chiffre. Annoncer le déroulé et les durées : environ 40 minutes de présentation (diapositives 4 à 18), dix minutes de quiz anonyme sur téléphone — un QR code sera projeté —, puis les questions du public. Dire dès maintenant que toute la matière vient de sources publiques nommées, avec leurs limites (point 4 du déroulé).</p>
+<p><strong>Ajoutée le 8 septembre 2026</strong> : la version du 22 août n'annonçait pas son plan ; les lettres A, B, C des notes de préparation désignaient les lots de travail (revue, PowerPoint, quiz), pas des parties de la conférence.</p></div>
+</section>
+
+<section class="diapo" id="d04">
+<h2><span class="n">4</span> La storyline</h2>
+<figure><a href="diapositives/diapo-04.png"><img src="diapositives/diapo-04.png" alt="Diapositive 4 — La storyline" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> « Une compétence de base en IA offre un avantage aux demandeurs d'emploi pour l'insertion professionnelle. » / « Le monde du travail attend de plus en plus des employés une compétence en outils IA. »</p>
+<p><strong>Source :</strong> formulation de l'orateur (note d'intention du 21 août 2026). Aucun chiffre sur cette diapositive.</p>
+<p><strong>Point de vigilance à garder en tête pour toute la suite :</strong> aucune étude du corpus ne teste directement cette storyline (la revue de littérature, section 9, point 2) — elle est plausible et cohérente avec le corpus, ce n'est pas un résultat mesuré. Ce point est repris explicitement à la diapositive 14. Ne jamais la présenter comme un fait prouvé.</p></div>
+</section>
+
+<section class="diapo" id="d05">
+<h2><span class="n">5</span> Trois mots, trois choses différentes</h2>
+<figure><a href="diapositives/diapo-05.png"><img src="diapositives/diapo-05.png" alt="Diapositive 5 — Trois mots, trois choses différentes" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> exposition (tâches qui <em>peuvent</em> être touchées — pas une prévision de suppression) / adoption (part d'entreprises qui utilisent l'IA — un fait mesuré) / projection d'emploi (combien d'emplois en plus ou en moins — rare, toujours sous scénario).</p>
+<p><strong>Source :</strong> la revue de littérature, section 0 (avertissement de lecture). Aucun chiffre propre à cette diapositive — c'est le cadrage qui sert à lire toutes les diapositives suivantes.</p>
+<p><strong>Objection prévisible — « l'IA va supprimer des emplois »</strong> : le corpus établit une adoption réelle et rapide ; il n'établit pas de destruction nette d'emplois observée à ce jour en Europe. Les deux énoncés tiennent ensemble.</p></div>
+</section>
+
+<section class="diapo" id="d06">
+<h2><span class="n">6</span> Commission européenne : la seule projection UE officielle</h2>
+<figure><a href="diapositives/diapo-06.png"><img src="diapositives/diapo-06.png" alt="Diapositive 6 — Commission européenne : la seule projection UE officielle" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> graphique en barres (3 scénarios × 3 horizons) + « Commission européenne, DG Emploi (F. Petit), 2026 — p. 21. »</p>
+<p><strong>Chiffres exacts</strong> (jalons <strong>publiés</strong> par la source, tableau p. 21, colonne « Tech. impact from counterfactual ») : scénario central +3,71 M (2025) / +7,31 M (2030) / +11,82 M (2040) ; borne basse (Lower 95 %) +0,37 M en 2040 ; borne haute (Higher 95 %) +27,52 M en 2040. Les valeurs à 1/3/5 ans affichées sur le graphique sont <strong>interpolées linéairement</strong> entre ces jalons — méthode déclarée à la feuille « Méthode » du classeur (colonne E de la feuille « Projection-emploi-UE ») : ce n'est pas une série inventée, c'est le graphique 1 du classeur produit lors de la revue de littérature, reproduit à l'identique.</p>
+<p><strong>Limite à dire explicitement :</strong> l'écart entre le scénario bas et le scénario haut est de plus de 70 fois en 2040 ; sans hypothèse de migration, le scénario central devient négatif (−0,21 M).</p>
+<p><strong>Objection prévisible — « ces chiffres sont truqués »</strong> : la Commission publie cinq scénarios précisément parce qu'elle ne tranche pas ; le scénario central est positif, ce n'est pas un fait établi, c'est une hypothèse centrale assumée comme telle.</p></div>
+</section>
+
+<section class="diapo" id="d07">
+<h2><span class="n">7</span> Eurostat : l'adoption est réelle, rapide, mesurée</h2>
+<figure><a href="diapositives/diapo-07.png"><img src="diapositives/diapo-07.png" alt="Diapositive 7 — Eurostat : l&#x27;adoption est réelle, rapide, mesurée" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> graphique en courbes (6 périmètres × 4 années) + « Eurostat, jeu de données isoc_eb_ai, 2026 — p. 15/19. »</p>
+<p><strong>Chiffres exacts</strong> (la revue de littérature section 1.3, p. 15 et p. 19 ; feuille « Adoption-entreprises » du classeur) : UE-27 20,0 % en 2025 (+6,5 points sur 2024, +11,9 points sur 2023) ; Belgique 34,5 %, Luxembourg 33,6 %, Pays-Bas 33,2 % — tous au-dessus de la moyenne UE ; Allemagne 26,0 %, France 18,2 %.</p>
+<p><strong>Limites déclarées par Eurostat :</strong> rupture de série en 2025 pour plusieurs pays (note 16, p. 19) — comparabilité limitée avec les années antérieures ; seuil de 10 salariés qui exclut les micro-entreprises.</p>
+<p><strong>Point de méthode à dire si la question vient :</strong> la ligne « Union européenne » n'est <strong>pas</strong> une moyenne calculée — c'est l'agrégat publié par Eurostat lui-même (choix de l'orateur du 22 août 2026, feuille « Méthode » du classeur : aucune moyenne maison n'est calculée nulle part dans ce dossier).</p></div>
+</section>
+
+<section class="diapo" id="d08">
+<h2><span class="n">8</span> Belgique : l'écart qui parle directement à ce public</h2>
+<figure><a href="diapositives/diapo-08.png"><img src="diapositives/diapo-08.png" alt="Diapositive 8 — Belgique : l&#x27;écart qui parle directement à ce public" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> 39 % des travailleurs belges déclarent avoir besoin d'approfondir leurs compétences en IA ; seuls 14 % ont suivi une formation en ce sens au cours de l'année écoulée.</p>
+<p><strong>Source exacte :</strong> Conseil supérieur de l'emploi, Belgique, février 2026, p. 11, 62 et 66 (la revue de littérature section 3.1) — chiffre cité par cette source : enquête Cedefop 2025.</p>
+<p><strong>C'est la source que la revue elle-même désigne comme « centrale » pour cette conférence</strong> : elle chiffre, pour le pays du public, l'écart entre le besoin de compétences IA et la formation reçue — démonstration directe de la storyline.</p>
+<p><strong>Constat complémentaire de la même source (p. 8/26) :</strong> près de 35 % des entreprises belges ont utilisé l'IA en 2025, +20 points en deux ans, et pas de perte massive d'emplois constatée à ce jour.</p>
+<p><strong>Objection prévisible — « ce ne sont que des déclarations »</strong> : oui, c'est une enquête, elle est nommée comme telle — et c'est exactement le décalage entre ressenti et offre de formation qui intéresse un accompagnement à l'insertion.</p></div>
+</section>
+
+<section class="diapo" id="d09">
+<h2><span class="n">9</span> Allemagne : un solde nul, un brassage énorme</h2>
+<figure><a href="diapositives/diapo-09.png"><img src="diapositives/diapo-09.png" alt="Diapositive 9 — Allemagne : un solde nul, un brassage énorme" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> à 15 ans, environ 790 000 emplois créés ET environ 790 000 emplois disparus (scénario IA contre scénario de référence) ; environ 1,6 million d'emplois concernés.</p>
+<p><strong>Source exacte :</strong> IAB, BIBB et GWS, <code>IAB-Forschungsbericht 23/2025</code>, Allemagne, p. 29 (solde 790 000/790 000 à 15 ans) et p. 3 (1,6 million d'emplois concernés, +0,8 point de croissance annuelle, 4 500 milliards d'euros de valeur ajoutée cumulée) — la revue de littérature section 4.1.</p>
+<p><strong>Limite à dire explicitement :</strong> c'est un <strong>scénario</strong> sous hypothèses explicites (section 2.2 du rapport source), pas une prévision. L'horizon de 15 ans n'est pas décomposé en 1/3/5 ans par la source — ne pas l'affirmer.</p>
+<p><strong>Phrase à retenir, écrite dans la revue elle-même :</strong> le solde est nul, le brassage est énorme — ce n'est pas « l'IA détruit l'emploi », c'est « l'IA déplace l'emploi ». C'est le pont direct vers la diapositive 17.</p></div>
+</section>
+
+<section class="diapo" id="d10">
+<h2><span class="n">10</span> France : la majorité de l'emploi est déjà concernée</h2>
+<figure><a href="diapositives/diapo-10.png"><img src="diapositives/diapo-10.png" alt="Diapositive 10 — France : la majorité de l&#x27;emploi est déjà concernée" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> 18 % des entreprises françaises utilisent l'IA en 2025 (+8 points sur 2024) ; elles concentrent 59 % de l'emploi du champ observé, contre 40 % en 2024.</p>
+<p><strong>Source exacte :</strong> INSEE, <em>Insee Première</em> n° 2120, 21 juillet 2026, p. 1 (la revue de littérature section 2.2).</p>
+<p><strong>Le chiffre à retenir devant le public,</strong> tel que la revue le souligne : 59 % de l'emploi français du champ se trouve déjà dans une entreprise qui utilise l'IA — ce n'est pas une projection, c'est un état mesuré.</p>
+<p><strong>Limite déclarée :</strong> la France reste sous la moyenne UE (20,0 %, cf. diapositive 7) ; le seuil de 10 salariés exclut les micro-entreprises ; « utiliser une technologie d'IA » recouvre des usages très inégaux en profondeur.</p></div>
+</section>
+
+<section class="diapo" id="d11">
+<h2><span class="n">11</span> Luxembourg : exposition élevée, pas suppression annoncée</h2>
+<figure><a href="diapositives/diapo-11.png"><img src="diapositives/diapo-11.png" alt="Diapositive 11 — Luxembourg : exposition élevée, pas suppression annoncée" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> plus de 90 % des travailleurs pourraient voir leurs activités évoluer avec l'IA ; 55 % verraient leur métier augmenté, 14 % automatisé — soit environ 64 000 postes potentiellement menacés.</p>
+<p><strong>Source exacte :</strong> STATEC, <em>Note de conjoncture 2-25</em>, étude thématique 7.1, 2025, p. 1 et p. 3, graphique A (la revue de littérature section 6.1). L'étude qualifie systématiquement ses résultats au conditionnel (« seraient », « risqueraient ») — c'est une exposition potentielle, pas une prévision de suppression.</p>
+<p><strong>Piège de lecture à désamorcer explicitement</strong> (la revue le nomme ainsi) : la presse luxembourgeoise a titré « 64 000 emplois menacés » en isolant une moitié de la phrase — l'étude dit, dans la même phrase, que 55 % des travailleurs verraient leur métier augmenté.</p>
+<p><strong>Objection prévisible — « j'ai lu que 64 000 emplois sont menacés »</strong> : la même étude dit que la majorité des travailleurs concernés voient leur métier transformé, pas supprimé — le raccourci de presse inverse le message de l'étude.</p></div>
+</section>
+
+<section class="diapo" id="d12">
+<h2><span class="n">12</span> BCE : la seule mesure de ce que l'IA a déjà fait à l'embauche</h2>
+<figure><a href="diapositives/diapo-12.png"><img src="diapositives/diapo-12.png" alt="Diapositive 12 — BCE : la seule mesure de ce que l&#x27;IA a déjà fait à l&#x27;embauche" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> les entreprises intensives en IA sont environ 4 % plus susceptibles d'embaucher du personnel supplémentaire ; effet porté par les petites entreprises, neutre pour les grandes.</p>
+<p><strong>Source exacte :</strong> Banque centrale européenne, <em>The ECB Blog</em>, 4 mars 2026, enquête SAFE, ~5 000 entreprises de la zone euro (la revue de littérature section 1.6).</p>
+<p><strong>C'est la seule observation <em>ex post</em> du corpus</strong> sur données d'entreprises européennes — ce que l'IA a déjà fait à l'embauche, pas ce qu'elle pourrait faire. Chiffres complets si la question vient : deux tiers des entreprises déclarent que leurs salariés utilisent l'IA (90 % des entreprises de 250 salariés ou plus contre 60 % des moins de dix) ; ~2 % de propension supplémentaire à embaucher pour celles qui investissent dans l'IA ; seules 15 % des entreprises utilisatrices citent la réduction du coût du travail comme motif.</p>
+<p><strong>Limites dites par les auteurs eux-mêmes :</strong> effet porté par les petites entreprises, neutre pour les grandes ; ne vaut pas à cinq ans ou plus ; écart signalé avec les études américaines.</p></div>
+</section>
+
+<section class="diapo" id="d13">
+<h2><span class="n">13</span> Cedefop : l'écart le plus utile de toute la revue</h2>
+<figure><a href="diapositives/diapo-13.png"><img src="diapositives/diapo-13.png" alt="Diapositive 13 — Cedefop : l&#x27;écart le plus utile de toute la revue" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> 61 % des travailleurs européens estiment avoir besoin de nouvelles compétences face à l'IA ; 44 % jugent improbable que leur employeur les forme.</p>
+<p><strong>Source exacte :</strong> Cedefop, <em>AI skills survey</em> (premiers résultats), 2024, p. 10, n = 5 342 travailleurs, 11 pays de l'UE, février-mai 2024 (la revue de littérature section 1.4, méthode p. 2).</p>
+<p><strong>La revue désigne elle-même cette source comme « la plus utile de la conférence »</strong> : elle documente l'écart entre le besoin de compétences et l'offre de formation — exactement l'espace dans lequel travaillent des assistants sociaux chargés d'insertion.</p>
+<p><strong>Limites déclarées :</strong> enquête déclarative (perception, pas mesure d'effet) ; 11 pays seulement ; antérieure à la vague d'adoption de 2025.</p>
+<p><strong>Pont direct vers la section suivante :</strong> c'est cet écart que le métier de l'accompagnement peut combler.</p></div>
+</section>
+
+<section class="diapo" id="d14">
+<h2><span class="n">14</span> Ce que ce corpus NE dit PAS</h2>
+<figure><a href="diapositives/diapo-14.png"><img src="diapositives/diapo-14.png" alt="Diapositive 14 — Ce que ce corpus NE dit PAS" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> aucune projection nationale à 1/3/5 ans · aucune mesure de l'effet de l'IA sur l'insertion des demandeurs d'emploi · aucune donnée sur les micro-entreprises · la storyline est plausible, pas mesurée.</p>
+<p><strong>Source :</strong> la revue de littérature, section 9.</p>
+<p><strong>C'est la diapositive la plus importante de la présentation devant ce public</strong> : c'est elle qui achète la crédibilité de tout le reste. Aucun chiffre nouveau ici — reprise assumée des limites que le corpus déclare lui-même.</p>
+<p><strong>À dire explicitement, sans détour :</strong> la storyline énoncée en ouverture n'a été testée par aucune étude retenue ; elle est un raisonnement étayé (adoption rapide + attentes des employeurs + travailleurs qui se disent sous-formés), pas un fait mesuré.</p>
+<p><strong>Objection prévisible — « vous n'avez pas de preuve »</strong> : exact, et c'est pour cela qu'on vous le dit avant que vous ne le demandiez — un chiffre dont on montre la limite est plus crédible qu'un chiffre rond.</p></div>
+</section>
+
+<section class="diapo" id="d15">
+<h2><span class="n">15</span> Un chiffre qui a été mal lu par la presse</h2>
+<figure><a href="diapositives/diapo-15.png"><img src="diapositives/diapo-15.png" alt="Diapositive 15 — Un chiffre qui a été mal lu par la presse" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> rappel du cas STATEC (diapositive 11) comme exemple de méthode de lecture, avant la diapositive suivante sur les cabinets de conseil.</p>
+<p><strong>Ce qui se dit :</strong> la même discipline de traçabilité qui protège contre les raccourcis de presse protège aussi contre les projections commerciales. Les deux relais de presse luxembourgeois qui ont titré ce raccourci sont eux-mêmes écartés de l'argumentaire (l'annexe des sources écartées, catégorie B, motif : relais de presse — on remonte toujours à l'étude d'origine).</p></div>
+</section>
+
+<section class="diapo" id="d16">
+<h2><span class="n">16</span> Pourquoi les cabinets de conseil ont été écartés</h2>
+<figure><a href="diapositives/diapo-16.png"><img src="diapositives/diapo-16.png" alt="Diapositive 16 — Pourquoi les cabinets de conseil ont été écartés" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> règle appliquée — « quiconque vend le produit dont il projette la demande est écarté de l'argumentaire » ; liste des types d'émetteurs écartés ; renvoi à l'annexe.</p>
+<p><strong>Diapositive factuelle, sans polémique</strong>.</p>
+<p><strong>Émetteurs commerciaux effectivement rejetés et nommés dans l'annexe</strong> (l'annexe des sources écartées, catégorie A) : McKinsey Global Institute, Institut de l'Entreprise (coproduction avec McKinsey), PwC France, Goldman Sachs Research, Rabobank, Coface, Bitkom.</p>
+<p><strong>Choix délibéré, à assumer si la question est posée :</strong> ne pas réciter ici les chiffres précis que ces émetteurs avancent (ils circulent, mais aucun chiffre issu d'une source rejetée ne doit figurer dans cette présentation — c'est une règle de sortie de cette présentation) ; seuls les noms des émetteurs et la règle de tri sont donnés, exactement comme l'annexe elle-même les documente.</p>
+<p><strong>Objection prévisible — « vous ignorez McKinsey »</strong> : non, on le documente — on ne s'en sert simplement pas comme preuve, parce qu'il vend ce qu'il mesure.</p>
+<p><strong>Cas limites gérés avec transparence dans l'annexe, à mentionner si la question vient :</strong> le World Economic Forum (partie prenante déclarée, retenu et étiqueté comme tel, chiffres visibles dans la revue section 1.8, non repris dans cette présentation) et l'OIT + NASK (institut public, non rejeté).</p></div>
+</section>
+
+<section class="diapo" id="d17">
+<h2><span class="n">17</span> Ce que ça change pour l'accompagnement (1)</h2>
+<figure><a href="diapositives/diapo-17.png"><img src="diapositives/diapo-17.png" alt="Diapositive 17 — Ce que ça change pour l&#x27;accompagnement (1)" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> l'IA ne détruit pas l'emploi en solde, elle le déplace (Allemagne : 790 000 créés, 790 000 disparus) ; un déplacement d'emploi, ça s'accompagne.</p>
+<p><strong>Ce qui se dit :</strong> reprise directe de la diapositive 9, mêmes chiffres, aucune donnée nouvelle. Le solde « quasi nul » à 15 ans en Allemagne masque un brassage de 1,6 million de postes — c'est ce brassage, pas une destruction nette, qui crée un besoin d'accompagnement.</p></div>
+</section>
+
+<section class="diapo" id="d18">
+<h2><span class="n">18</span> Ce que ça change pour l'accompagnement (2)</h2>
+<figure><a href="diapositives/diapo-18.png"><img src="diapositives/diapo-18.png" alt="Diapositive 18 — Ce que ça change pour l&#x27;accompagnement (2)" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> 39 % des travailleurs belges se disent en besoin de compétences IA, 14 % formés (Belgique) ; 61 % anticipent ce besoin, 44 % doutent d'être formés (Europe).</p>
+<p><strong>Ce qui se dit :</strong> reprise directe des diapositives 8 et 13, aucune donnée nouvelle — mise en regard assumée des deux échelles (nationale belge et européenne) parce qu'elles documentent le même écart. C'est la diapositive de bouclage de la storyline : l'écart mesuré entre besoin et formation est précisément le champ d'action d'un accompagnement à l'insertion professionnelle.</p></div>
+</section>
+
+<section class="diapo" id="d19">
+<h2><span class="n">19</span> Transition vers le quiz</h2>
+<figure><a href="diapositives/diapo-19.png"><img src="diapositives/diapo-19.png" alt="Diapositive 19 — Transition vers le quiz" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> dix minutes de quiz, sur téléphone : une dizaine de questions pour tester ses connaissances et débusquer quelques idées reçues sur l'IA ; le quiz précède les questions du public.</p>
+<p><strong>Ce qui se dit :</strong> diapositive de transition vers le quiz. Le contenu du quiz est préparé à part (voir <a href="quiz/index.html">la page des dix questions</a>) — ne rien improviser sur son contenu.</p>
+<p><strong>Séquence et durée confirmées par l'orateur le 22 août 2026 :</strong> quiz de 10 minutes, placé juste après cette diapositive et avant la séquence de questions du public (diapositive 20). Minutage indicatif de l'heure complète : ~35-40 minutes de présentation (diapositives 1 à 18) + 10 minutes de quiz + le reste en questions-réponses.</p></div>
+</section>
+
+<section class="diapo" id="d20">
+<h2><span class="n">20</span> Clôture et questions</h2>
+<figure><a href="diapositives/diapo-20.png"><img src="diapositives/diapo-20.png" alt="Diapositive 20 — Clôture et questions" loading="lazy" width="1920" height="1080"></a></figure>
+<div class="notes"><p><strong>À l'écran :</strong> remerciement, rappel que toute la matière vient de sources publiques nommées, avec leurs limites déclarées.</p>
+<p><strong>Ce qui se dit :</strong> clôture. Rappeler en une phrase, si le temps le permet, la diapositive 14 (« ce que ce corpus ne dit pas ») avant d'ouvrir les questions — c'est elle qui protège la crédibilité de l'échange qui suit.</p></div>
+</section>
+
+<footer>
+<p>Images exportées de <a><code>PRESENTATION-IMPACT-IA-EMPLOI-v1.pptx</code></a> (20 diapositives, 1920 × 1080) après remise des accents le 8 septembre 2026 ; fil de parole repris de <code>PRESENTATION-NOTES-ORATEUR.md</code>, source de vérité des notes — les seules adaptations sont les mentions internes de suivi, remplacées par leur sens. Page générée par <code>gen-presentation-html.py</code>.</p>
+<p>Dossier parent : <a href="index.html">IA et emploi — ce que disent les sources publiques</a>.</p>
+</footer>
+</div>
+<script>
+(function(){var c=document.getElementById('projection');c.addEventListener('change',function(){document.body.classList.toggle('projection',c.checked);});})();
+</script>
+</body>
+</html>

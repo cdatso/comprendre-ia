@@ -6,12 +6,12 @@
 
 | | |
 |---|---:|
-| Fichiers copies depuis la source | 147 |
+| Fichiers copies depuis la source | 173 |
 | Pages neuves ecrites par la session | 3 |
-| Liens internes reecrits | 1118 |
+| Liens internes reecrits | 1211 |
 | Liens renvoyes vers `fonds-sep.html` | 15 |
-| Attributs `href` RETIRES (texte conserve) | 38 |
-| Poids des fichiers copies | 7273321 octets |
+| Attributs `href` RETIRES (texte conserve) | 30 |
+| Poids des fichiers copies | 8214123 octets |
 
 ## 2. Liens retires -- page, texte du lien, cible exclue
 
@@ -19,18 +19,9 @@
 
 | Page de l'export | Lien d'origine | Cible exclue |
 |---|---|---|
-| `index.html` | `conference-sensibilisation-ia/html/index.html` | `conference-sensibilisation-ia/html/index.html` |
-| `index.html` | `conference-sensibilisation-ia/html/presentation.html` | `conference-sensibilisation-ia/html/presentation.html` |
-| `index.html` | `conference-sensibilisation-ia/quiz/index.html` | `conference-sensibilisation-ia/quiz/index.html` |
-| `index.html` | `conference-sensibilisation-ia/quiz/dispositif.html` | `conference-sensibilisation-ia/quiz/dispositif.html` |
-| `index.html` | `conference-sensibilisation-ia/html/index.html` | `conference-sensibilisation-ia/html/index.html` |
-| `index.html` | `conference-sensibilisation-ia/html/presentation.html` | `conference-sensibilisation-ia/html/presentation.html` |
-| `index.html` | `conference-sensibilisation-ia/quiz/index.html` | `conference-sensibilisation-ia/quiz/index.html` |
-| `index.html` | `conference-sensibilisation-ia/quiz/dispositif.html` | `conference-sensibilisation-ia/quiz/dispositif.html` |
 | `index.html` | `../CDC/John R. Searle's book/SYNTHESE-MYSTERY-OF-CONSCIOUSNESS-2026-09-09.html` | `../CDC/John R. Searle's book/SYNTHESE-MYSTERY-OF-CONSCIOUSNESS-2026-09-09.html` |
 | `index.html` | `IA/NotebookLM/index.html` | `IA/NotebookLM/index.html` |
 | `index.html` | `conference-afrofuturisme/site/index.html` | `conference-afrofuturisme/site/index.html` |
-| `provenance-licences.html` | `conference-sensibilisation-ia/html/index.html` | `conference-sensibilisation-ia/html/index.html` |
 | `provenance-licences.html` | `conference-afrofuturisme/site/index.html` | `conference-afrofuturisme/site/index.html` |
 | `concepts/concept-01-tokens.html` | `demos-complementaires/demo-tokens.py` | `CAFE-PHILO-I/demos-complementaires/demo-tokens.py` |
 | `concepts/concept-01-tokens.html` | `demos-complementaires/resultat-tokens.txt` | `CAFE-PHILO-I/demos-complementaires/resultat-tokens.txt` |
@@ -57,6 +48,7 @@
 | `cinema-ia-conscience/index.html` | `donnees/films-ia-x-conscience_2026-08-30.csv` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/films-ia-x-conscience_2026-08-30.csv` |
 | `cinema-ia-conscience/index.html` | `donnees/positions-llm-conscience_2026-08-30.csv` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/positions-llm-conscience_2026-08-30.csv` |
 | `cinema-ia-conscience/index.html` | `donnees/positions-x-films_2026-08-30.csv` | `NDBI conférence IA 3 décembre 2026/mini-site/donnees/positions-x-films_2026-08-30.csv` |
+| `ia-et-emploi/presentation.html` | `../PRESENTATION-IMPACT-IA-EMPLOI-v1.pptx` | `conference-sensibilisation-ia/PRESENTATION-IMPACT-IA-EMPLOI-v1.pptx` |
 
 ## 3. Pages neuves
 
@@ -68,9 +60,9 @@
 
 | Source (sous `CNF\`) | Export | Octets | SHA-256 |
 |---|---|---:|---|
-| `index.html` | `index.html` | 26681 | `7aa8c7b09e6e9e6e5716f3accd08f8f0fd83820acccb68760fb502631d29f0d3` |
+| `index.html` | `index.html` | 25212 | `57cea98b64758c1f24309d55ce6c929bbff34aa547450e8feaf0f3f0c9e4d8ab` |
 | `pieces-recurrentes.html` | `pieces-recurrentes.html` | 18537 | `910636c1dec2bfee2bc7df7253b7ceb4b8053223a323d3489bad801f58ef38ef` |
-| `provenance-licences.html` | `provenance-licences.html` | 16712 | `5e860bb53122d664589c6b8e9e095be676b2d0307852fe132450ea061e397d53` |
+| `provenance-licences.html` | `provenance-licences.html` | 16743 | `0fa65d72054cb2c54e016df7a152e7114d0bbe586b0dffb0dc7a925c32e5c5de` |
 | `IA/top-5-experiences-de-pensee.html` | `top-5-experiences-de-pensee.html` | 49465 | `31970047749345ff2e493f44dfbb4b13e470d0ef5cde0624614a1623bd8b4587` |
 | `CAFE-PHILO-I/concept-01-tokens.html` | `concepts/concept-01-tokens.html` | 14741 | `1f0cd6794d46515be155ba819aff755d3bc69a15f654f9d3d2feafcde90780d4` |
 | `CAFE-PHILO-I/concept-02-vecteurs.html` | `concepts/concept-02-vecteurs.html` | 18397 | `6b313758aebf43a19cfc0a1aed85e7a4a547570747a702dbf3f6a35f933f7c1d` |
@@ -212,7 +204,33 @@
 | `NDBI conférence IA 3 décembre 2026/mini-site/experiences-pensee-conscience_2026-08-30.html` | `cinema-ia-conscience/experiences-pensee-conscience_2026-08-30.html` | 149401 | `581046e5e30fabc51d8cd73f625ce36d78347b03ff5193bde4b92fa27e52315e` |
 | `NDBI conférence IA 3 décembre 2026/mini-site/films-ia-corpus_2026-08-30.html` | `cinema-ia-conscience/films-ia-corpus_2026-08-30.html` | 145248 | `e4313398324b9a2679d429c3330339a8c55e04268580fa96d15bd4989a657fb3` |
 | `NDBI conférence IA 3 décembre 2026/mini-site/films-ia-x-conscience_2026-08-30.html` | `cinema-ia-conscience/films-ia-x-conscience_2026-08-30.html` | 41230 | `6ec31c4d36ed0d304cbc11f9777fc7c3c6bbf96c367b20e360436edec99dbcc5` |
-| `NDBI conférence IA 3 décembre 2026/mini-site/index.html` | `cinema-ia-conscience/index.html` | 23421 | `12932f33fc53247154082bff352f8221dfd62d54fb7ecb341e487d55e89ab57b` |
+| `NDBI conférence IA 3 décembre 2026/mini-site/index.html` | `cinema-ia-conscience/index.html` | 23687 | `90f48af959aa5964acf3bf59b073acf60ba935901909f2334f2cd6cbacf90909` |
 | `NDBI conférence IA 3 décembre 2026/mini-site/positions-llm-conscience_2026-08-30.html` | `cinema-ia-conscience/positions-llm-conscience_2026-08-30.html` | 45383 | `3fb65d06635a404d31577ee031a3235bc6e2c0f7ab3da62083661a0f633b3e1f` |
 | `NDBI conférence IA 3 décembre 2026/mini-site/positions-x-films_2026-08-30.html` | `cinema-ia-conscience/positions-x-films_2026-08-30.html` | 53567 | `8f266b6f71ce710bec7ccc5bd461ce77319a51305cb86e9a32c457b208db7b24` |
+| `conference-sensibilisation-ia/html/index.html` | `ia-et-emploi/index.html` | 17550 | `b0b453c6d33167da7d60876ee586a32603ada57a0e77debdb8dd91ca4eb6e025` |
+| `conference-sensibilisation-ia/html/methode.html` | `ia-et-emploi/methode.html` | 13953 | `62438690b5e269a34622ba4360e740bd93b0ba2c015d1bbebd92d66aa1f44200` |
+| `conference-sensibilisation-ia/html/presentation.html` | `ia-et-emploi/presentation.html` | 32460 | `d65ea22fb22e0e59e725b9dc985ff1b70de370f189692a0639f1cd86fe28c205` |
+| `conference-sensibilisation-ia/html/tableau.html` | `ia-et-emploi/tableau.html` | 19446 | `3e284e8b5b2bf7882f4ba22f708f079e63cf7944b02c34282e4c075bc4c72753` |
+| `conference-sensibilisation-ia/quiz/index.html` | `ia-et-emploi/quiz/index.html` | 46963 | `fcc2bae851696cd3c5c7ee2d1d63d10cc2ddb7d984363bebbf58a79269811ee6` |
+| `conference-sensibilisation-ia/quiz/dispositif.html` | `ia-et-emploi/quiz/dispositif.html` | 13252 | `895320fa50d2eb6da063ac8d5adf7e9696c66f39c50ec023914be6bda33198f4` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-01.png` | `ia-et-emploi/diapositives/diapo-01.png` | 21422 | `57cd8be04c945170d804e2b9e4f7fa05e13d0562853f104ba83ac58705cbb945` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-02.png` | `ia-et-emploi/diapositives/diapo-02.png` | 25727 | `9bc5439e2dfa9acf7897f1a0f26e88e3f50103b5de330a51bbea27a833f21dd4` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-03.png` | `ia-et-emploi/diapositives/diapo-03.png` | 40234 | `a670cc2eae2ba351aa273af683c7c4812b41daf006a7fd9b652ed81db0f2421f` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-04.png` | `ia-et-emploi/diapositives/diapo-04.png` | 27625 | `76fc433584f9ad8fbd862ae86565937e5ab86b28930c263406c601fa241384b5` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-05.png` | `ia-et-emploi/diapositives/diapo-05.png` | 36591 | `c2d4af4cc5c554b4be0b70fedcf4c3190cffdc1c5fb53d659e769655851a48f2` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-06.png` | `ia-et-emploi/diapositives/diapo-06.png` | 38249 | `5962450f6bbc4cb29e4d2862ffd4523a67a9a26d9c421cad5164c2246e59a336` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-07.png` | `ia-et-emploi/diapositives/diapo-07.png` | 82383 | `35a5d180973706a2c3659513ec963834eda3a381db80688d55a85f00ee62105d` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-08.png` | `ia-et-emploi/diapositives/diapo-08.png` | 45281 | `305224d6f4651db66ad7d3e9cd0cc91e41f9d60a88963d6542b9d58f09390e22` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-09.png` | `ia-et-emploi/diapositives/diapo-09.png` | 35844 | `a1a7a4634330be4470e1182b7710cd1f95367b9e92b2bbff0260e290c043dc9f` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-10.png` | `ia-et-emploi/diapositives/diapo-10.png` | 42108 | `3a89df82e9a7a9e7d34b95e2451cc51168fbf0f8419b5098177660d3fcfa5831` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-11.png` | `ia-et-emploi/diapositives/diapo-11.png` | 44145 | `724a7bd20bc3344c22316c08e2f7b950ea2c640ce9e6fc04bc61f847e25313f1` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-12.png` | `ia-et-emploi/diapositives/diapo-12.png` | 39623 | `c90cc7d8c965615a92dc5d73de5087f35b6ae8487237ec40f98e165d77881668` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-13.png` | `ia-et-emploi/diapositives/diapo-13.png` | 32954 | `50203360b40dbdd4df12d34d7a7c9caa8d0d0d012d8d7a9d25210741581ee22c` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-14.png` | `ia-et-emploi/diapositives/diapo-14.png` | 36559 | `b7e0fd23cbbcebf06c49541ae31ab3cc311aa5b6b807e24f99290518b7fb7c76` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-15.png` | `ia-et-emploi/diapositives/diapo-15.png` | 42897 | `185cf573454d636d3d15755f0e5f7076609a29096d42e4ef78b6ccddcfa4a7d2` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-16.png` | `ia-et-emploi/diapositives/diapo-16.png` | 62087 | `43791af969275d7bca662b080924f6cc02cd00d4c6ff5aa54fab94e940f52f1c` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-17.png` | `ia-et-emploi/diapositives/diapo-17.png` | 37774 | `b63b307f6b8e6d9b7730ea610913d53991ca61ea9607bd5cdbfb26be278ed4fd` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-18.png` | `ia-et-emploi/diapositives/diapo-18.png` | 42657 | `d2d25acdf7305baf479d2ce7eccd067def5befb3123e5da6e1caa651701b1db7` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-19.png` | `ia-et-emploi/diapositives/diapo-19.png` | 25650 | `142c6704f4302dd2c7cc16e593e9facde77e78bed5fd244a970fa2122fa50284` |
+| `conference-sensibilisation-ia/html/diapositives/diapo-20.png` | `ia-et-emploi/diapositives/diapo-20.png` | 38540 | `b1423031b6d3dc5f181f213b54df1b4969c7362dcdd969c154c9f204fa3da7b0` |
 

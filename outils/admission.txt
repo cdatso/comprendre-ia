@@ -17,9 +17,10 @@
 #
 # N'ENTRENT PAS, et le rappeler est le but de ce fichier : le fonds SEP, NotebookLM, les
 # donnees et les PDF du mini-site NDBI « Cinema, IA et conscience » (ses 7 pages HTML entrent
-# depuis le 03/11/2026, voir la fin du fichier), la conference de sensibilisation et son quiz,
-# l'afrofuturisme, les transcriptions (.srt), le livre de Searle (hors CNF\), et tout
-# .pdf .mp4 .m4a .pptx .docx .xlsx .py .txt .md non converti.
+# depuis le 03/11/2026, voir la fin du fichier), les sources du dossier « IA et emploi »
+# (.pptx, .xlsx, .md, .py, sources\ ; ses 6 pages HTML et 20 images entrent depuis le
+# 28/11/2026, voir la fin du fichier), l'afrofuturisme, les transcriptions (.srt), le livre
+# de Searle (hors CNF\), et tout .pdf .mp4 .m4a .pptx .docx .xlsx .py .txt .md non converti.
 #
 # PAGES NEUVES, ecrites par la session et donc absentes de cette liste (voir textes.json) :
 #   fonds-sep.html . 404.html . concepts/cafephilo-lecture-jansma/lecture-critique-jansma.html
@@ -175,3 +176,32 @@ NDBI conférence IA 3 décembre 2026/mini-site/films-ia-x-conscience_2026-08-30.
 NDBI conférence IA 3 décembre 2026/mini-site/index.html  ->  cinema-ia-conscience/index.html
 NDBI conférence IA 3 décembre 2026/mini-site/positions-llm-conscience_2026-08-30.html  ->  cinema-ia-conscience/positions-llm-conscience_2026-08-30.html
 NDBI conférence IA 3 décembre 2026/mini-site/positions-x-films_2026-08-30.html  ->  cinema-ia-conscience/positions-x-films_2026-08-30.html
+
+# Dossier « IA et emploi » : 6 pages HTML et 20 images, admis le 28/11/2026. N'entrent pas :
+# le .pptx, le .xlsx, les .md, les .py, sources\.
+conference-sensibilisation-ia/html/index.html  ->  ia-et-emploi/index.html
+conference-sensibilisation-ia/html/methode.html  ->  ia-et-emploi/methode.html
+conference-sensibilisation-ia/html/presentation.html  ->  ia-et-emploi/presentation.html
+conference-sensibilisation-ia/html/tableau.html  ->  ia-et-emploi/tableau.html
+conference-sensibilisation-ia/quiz/index.html  ->  ia-et-emploi/quiz/index.html
+conference-sensibilisation-ia/quiz/dispositif.html  ->  ia-et-emploi/quiz/dispositif.html
+conference-sensibilisation-ia/html/diapositives/diapo-01.png  ->  ia-et-emploi/diapositives/diapo-01.png
+conference-sensibilisation-ia/html/diapositives/diapo-02.png  ->  ia-et-emploi/diapositives/diapo-02.png
+conference-sensibilisation-ia/html/diapositives/diapo-03.png  ->  ia-et-emploi/diapositives/diapo-03.png
+conference-sensibilisation-ia/html/diapositives/diapo-04.png  ->  ia-et-emploi/diapositives/diapo-04.png
+conference-sensibilisation-ia/html/diapositives/diapo-05.png  ->  ia-et-emploi/diapositives/diapo-05.png
+conference-sensibilisation-ia/html/diapositives/diapo-06.png  ->  ia-et-emploi/diapositives/diapo-06.png
+conference-sensibilisation-ia/html/diapositives/diapo-07.png  ->  ia-et-emploi/diapositives/diapo-07.png
+conference-sensibilisation-ia/html/diapositives/diapo-08.png  ->  ia-et-emploi/diapositives/diapo-08.png
+conference-sensibilisation-ia/html/diapositives/diapo-09.png  ->  ia-et-emploi/diapositives/diapo-09.png
+conference-sensibilisation-ia/html/diapositives/diapo-10.png  ->  ia-et-emploi/diapositives/diapo-10.png
+conference-sensibilisation-ia/html/diapositives/diapo-11.png  ->  ia-et-emploi/diapositives/diapo-11.png
+conference-sensibilisation-ia/html/diapositives/diapo-12.png  ->  ia-et-emploi/diapositives/diapo-12.png
+conference-sensibilisation-ia/html/diapositives/diapo-13.png  ->  ia-et-emploi/diapositives/diapo-13.png
+conference-sensibilisation-ia/html/diapositives/diapo-14.png  ->  ia-et-emploi/diapositives/diapo-14.png
+conference-sensibilisation-ia/html/diapositives/diapo-15.png  ->  ia-et-emploi/diapositives/diapo-15.png
+conference-sensibilisation-ia/html/diapositives/diapo-16.png  ->  ia-et-emploi/diapositives/diapo-16.png
+conference-sensibilisation-ia/html/diapositives/diapo-17.png  ->  ia-et-emploi/diapositives/diapo-17.png
+conference-sensibilisation-ia/html/diapositives/diapo-18.png  ->  ia-et-emploi/diapositives/diapo-18.png
+conference-sensibilisation-ia/html/diapositives/diapo-19.png  ->  ia-et-emploi/diapositives/diapo-19.png
+conference-sensibilisation-ia/html/diapositives/diapo-20.png  ->  ia-et-emploi/diapositives/diapo-20.png

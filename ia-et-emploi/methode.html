@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthode et sources écartées — IA et emploi</title>
+<style>
+  :root{--encre:#12213b;--encre2:#40506b;--fond:#fff;--fond2:#f4f6fa;
+        --trait:#d6dced;--accent:#1f3864;--alerte:#8c3b1e;--vert:#1d6b4f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fond);color:var(--encre);
+       font-family:Georgia,"Times New Roman",serif;line-height:1.62;font-size:17px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px 70px}
+  header{background:var(--accent);color:#fff;padding:30px 0 24px}
+  header h1{margin:0 0 6px;font-size:1.7rem}
+  header p{margin:0;color:#c9d4ea;font-size:.94rem}
+  nav{background:var(--fond2);border-bottom:1px solid var(--trait);padding:11px 0;
+      margin-bottom:28px;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:.9rem}
+  nav a{color:var(--accent);text-decoration:none;margin-right:20px;font-weight:600}
+  nav a:hover{text-decoration:underline}
+  nav a.ici{color:var(--encre);border-bottom:2px solid var(--accent);padding-bottom:3px}
+  h2{font-size:1.32rem;margin:2.1em 0 .5em;color:var(--accent);
+     border-bottom:2px solid var(--trait);padding-bottom:.25em}
+  h3{font-size:1.05rem;margin:1.6em 0 .3em}
+  p{margin:.7em 0}
+  .chapeau{color:var(--encre2);border-left:4px solid var(--accent);padding-left:18px;margin:1.3em 0}
+  .regle{background:var(--fond2);border:1px solid var(--trait);border-left:4px solid var(--alerte);
+         padding:16px 20px;margin:1.6em 0;font-size:1.08rem}
+  .scroll{overflow-x:auto;border:1px solid var(--trait);margin:1.5em 0}
+  table{border-collapse:collapse;min-width:820px;width:100%;
+        font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:.85rem;line-height:1.45}
+  th{background:var(--accent);color:#fff;text-align:left;padding:9px 10px;font-weight:600}
+  td{padding:9px 10px;border-top:1px solid var(--trait);vertical-align:top}
+  tr:nth-child(even) td{background:var(--fond2)}
+  .ref{white-space:nowrap;font-weight:700;color:var(--accent)}
+  .motif{color:var(--alerte)}
+  .garde{background:#eef5f0;border:1px solid #bcd8c8;border-left:4px solid var(--vert);
+         padding:14px 18px;margin:1.5em 0}
+  .garde strong{color:var(--vert)}
+  ul{margin:.7em 0;padding-left:1.3em}
+  li{margin:.45em 0}
+  code{background:var(--fond2);padding:1px 5px;border:1px solid var(--trait);
+       font-size:.86em;font-family:Consolas,Menlo,monospace}
+  .chiffres{display:flex;flex-wrap:wrap;gap:12px;margin:1.5em 0}
+  .ch{flex:1 1 150px;background:var(--fond2);border:1px solid var(--trait);padding:12px 14px;text-align:center}
+  .ch b{display:block;font-size:1.6rem;color:var(--accent)}
+  .ch span{font-size:.85rem;color:var(--encre2)}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--trait);
+         font-size:.84rem;color:var(--encre2)}
+  @media print{header{background:#fff;color:#000}nav{display:none}}
+</style>
+<style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body>
+
+<header><div class="wrap">
+  <h1>Méthode et sources écartées</h1>
+  <p>Comment le tri a été fait, ce qui a été calculé, et ce qui a été volontairement laissé de côté</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="index.html">Synthèse</a>
+  <a href="tableau.html">Les 18 sources</a>
+  <a href="methode.html" class="ici">Méthode et sources écartées</a>
+  <a href="presentation.html">La présentation</a>
+  <a href="quiz/index.html">Quiz — les 10 questions</a>
+  <a href="quiz/dispositif.html">Quiz — le dispositif en salle</a>
+</div></nav>
+
+<div class="wrap">
+
+<div class="chiffres">
+  <div class="ch"><b>64</b><span>références rencontrées</span></div>
+  <div class="ch"><b>18</b><span>retenues et traitées</span></div>
+  <div class="ch"><b>14</b><span>écartées, avec motif</span></div>
+  <div class="ch"><b>32</b><span>collectées en contexte</span></div>
+</div>
+
+<h2>La règle de tri</h2>
+
+<div class="regle">
+Quiconque <strong>vend le produit dont il projette la demande</strong> est écarté de
+l'argumentaire — mais il est <strong>consigné</strong>, avec son motif. Le rejet se
+documente, il ne se tait pas.
+</div>
+
+<p>Sont écartés : les cabinets de conseil et d'audit commerciaux, les banques d'affaires,
+les groupes d'intérim et de recrutement, les éditeurs et fournisseurs de solutions d'IA. Une
+règle distincte écarte aussi les <strong>articles de presse relayant une étude</strong> : un
+relais ne compte jamais comme source, il faut remonter à l'étude elle-même.</p>
+
+<p>Sont retenus, par ordre de priorité : les <strong>institutions publiques</strong>
+(européennes, internationales, offices statistiques et services publics de l'emploi) ; les
+travaux <strong>académiques</strong>, étiquetés comme tels ; et les <strong>parties prenantes
+déclarées</strong> (syndicats, organisations patronales, ONG) — retenues uniquement sous cette
+étiquette et avec leur intérêt nommé.</p>
+
+<p><strong>Conséquence tenue jusqu'au bout :</strong> aucun chiffre issu des entrées
+ci-dessous ne figure dans la synthèse, dans le tableau des 18 sources, ni dans le classeur.
+Ils sont reproduits ici uniquement parce qu'ils circulent — un auditoire peut les citer, et
+il vaut mieux savoir d'où ils viennent.</p>
+
+<h2>A. Émetteurs commerciaux écartés</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Réf.</th><th>Émetteur</th><th>Ce que la source avance</th><th>Motif d'écartement</th></tr></thead>
+<tbody>
+<tr><td class="ref">R-31</td><td>McKinsey Global Institute</td>
+<td>L'IA générative et l'avenir du travail en Allemagne</td>
+<td class="motif"><strong>Cabinet de conseil commercial.</strong> Vend des prestations de transformation IA aux entreprises dont il projette l'adoption de l'IA.</td></tr>
+<tr><td class="ref">R-62</td><td>McKinsey Global Institute</td>
+<td>Plus de 30&nbsp;% des heures travaillées en Europe et aux États-Unis automatisables d'ici 2030</td>
+<td class="motif"><strong>Cabinet de conseil commercial</strong> (même émetteur que R-31). Chiffre très largement repris dans la presse : consigné pour que sa provenance soit connue, pas pour être utilisé.</td></tr>
+<tr><td class="ref">R-60</td><td>Institut de l'Entreprise <em>en partenariat avec McKinsey &amp; Company</em></td>
+<td>≈ 27&nbsp;% des tâches des salariés français confiables à l'IA d'ici 2030 ; jusqu'à 45&nbsp;% d'ici 2035 en adoption rapide</td>
+<td class="motif"><strong>Co-production avec un cabinet de conseil commercial.</strong> Le partenariat est déclaré par l'émetteur lui-même ; il contamine la chaîne d'estimation.</td></tr>
+<tr><td class="ref">R-49</td><td>PwC France</td>
+<td><em>AI Jobs Barometer</em> — « l'IA transforme le marché de l'emploi »</td>
+<td class="motif"><strong>Cabinet d'audit et de conseil commercial</strong> (Big Four). Baromètre produit par un vendeur de services IA et de conseil en transformation.</td></tr>
+<tr><td class="ref">R-61</td><td>Goldman Sachs Research</td>
+<td>300 millions d'emplois exposés dans le monde (2023) ; 6-7&nbsp;% de la population active américaine déplacée à long terme (2025)</td>
+<td class="motif"><strong>Banque d'investissement commerciale.</strong> Ne relève d'aucun des trois référentiels retenus ; recherche produite au service d'une activité de marché. Périmètre par ailleurs hors champ (mondial et États-Unis).</td></tr>
+<tr><td class="ref">R-28</td><td>Rabobank (RaboResearch)</td>
+<td>Baisse de l'emploi des jeunes néerlandais en concurrence avec l'IA générative</td>
+<td class="motif"><strong>Banque commerciale.</strong> Émetteur commercial hors des référentiels retenus.</td></tr>
+<tr><td class="ref">R-47</td><td>Coface (assureur-crédit) + Observatoire des métiers menacés et émergents</td>
+<td>≈ 16&nbsp;% des tâches exposées en France, jusqu'à 5 millions d'emplois concernés</td>
+<td class="motif"><strong>Assureur-crédit commercial.</strong> Le chiffre « 5 millions » circule largement en France et se rencontrera en questions-réponses — d'où sa consignation.</td></tr>
+<tr><td class="ref">R-30</td><td>Bitkom e.&nbsp;V.</td>
+<td>Une entreprise allemande sur trois utilise l'IA ; 5&nbsp;% recrutent spécifiquement des compétences IA</td>
+<td class="motif"><strong>Fédération professionnelle des éditeurs et fournisseurs de numérique et d'IA.</strong> L'émetteur représente ceux qui vendent le produit dont il mesure la diffusion. Le chiffre allemand équivalent est pris chez l'<strong>IAB</strong>, source publique.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>B. Relais de presse écartés</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Réf.</th><th>Relais</th><th>Étude d'origine</th><th>Motif d'écartement</th></tr></thead>
+<tbody>
+<tr><td class="ref">R-10</td><td>Bloomberg</td><td>Billet de la <strong>BCE</strong> du 4 mars 2026</td>
+<td class="motif">Relais de presse. Remonté à la source : la BCE elle-même est retenue (R-37). Article derrière un mur payant, non archivable.</td></tr>
+<tr><td class="ref">R-16</td><td>La Libre Belgique</td><td>Rapport du <strong>Conseil supérieur de l'emploi</strong>, février 2026</td>
+<td class="motif">Relais de presse. Remonté à la source : R-15, retenue et archivée.</td></tr>
+<tr><td class="ref">R-27</td><td>ICT Magazine (NL)</td><td>Enquête <strong>CBS</strong> « Belevingen 2025 »</td>
+<td class="motif">Relais de presse. Remonté à la source : CBS (R-25), consultée.</td></tr>
+<tr><td class="ref">R-50</td><td>L'essentiel (LU)</td><td>Étude <strong>STATEC</strong> NDC 2-25, étude 7.1</td>
+<td class="motif">Relais de presse. Le titre « 64 000 emplois menacés » est un raccourci du relais, pas la formulation de l'étude.</td></tr>
+<tr><td class="ref">R-51</td><td>Le Quotidien (LU)</td><td>Étude <strong>STATEC</strong> NDC 2-25, étude 7.1</td>
+<td class="motif">Relais de presse. Même source d'origine que R-50 → R-41.</td></tr>
+<tr><td class="ref">R-52</td><td>Paperjam (LU)</td><td>Étude <strong>LISER</strong> sur 75 millions d'offres d'emploi</td>
+<td class="motif">Relais de presse. L'étude LISER est consignée en R-29 ; le relais ne compte pas.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>C. Ce qui n'est PAS un motif d'écartement</h2>
+
+<div class="garde">
+<p>Trois sources ont été <strong>retenues</strong> alors qu'un tri hâtif les aurait écartées.
+La transparence exige de le dire.</p>
+<ul>
+  <li><strong>World Economic Forum</strong> (R-42) — ce n'est ni un cabinet de conseil ni un
+      vendeur d'IA, mais un <strong>forum d'entreprises</strong>, donc une partie prenante
+      déclarée. Retenu <em>uniquement</em> sous cette étiquette et avec son intérêt nommé :
+      ses chiffres viennent d'anticipations d'employeurs. Motif de la rétention : ce sont les
+      chiffres les plus cités au monde ; les taire devant un public qui les connaît coûterait
+      plus cher que les présenter étiquetés.</li>
+  <li><strong>NASK</strong>, co-signataire de l'étude de l'OIT (R-35) — institut de recherche
+      <strong>public</strong> polonais, pas un prestataire privé.</li>
+  <li><strong>LISER</strong> (R-29) — institut public luxembourgeois de recherche
+      socio-économique, à production scientifique publiée.</li>
+</ul>
+</div>
+
+<h2>Ce qui a été calculé — et ce qui ne l'a pas été</h2>
+
+<h3>Aucune moyenne n'a été construite</h3>
+<p>C'est un arbitrage explicite. Le graphique d'adoption affiche les six périmètres côte à
+côte, et la ligne « Union européenne » est <strong>l'agrégat publié par Eurostat lui-même</strong>,
+pas une moyenne des cinq pays. Une moyenne pondérée par la population active et une moyenne
+simple ont toutes deux été proposées et écartées : la première aurait introduit une donnée
+extérieure au corpus, la seconde aurait donné au Luxembourg le même poids qu'à l'Allemagne.</p>
+
+<h3>Une seule interpolation, déclarée</h3>
+<p>La projection d'emploi européenne ne publie que trois jalons : 2025, 2030 et 2040. Les
+valeurs à 2027, 2029 et 2031 sont obtenues par <strong>interpolation linéaire</strong> entre
+les deux jalons qui encadrent chaque année. Dans le classeur, chaque cellule interpolée porte
+sur sa propre ligne les deux jalons dont elle est issue.</p>
+
+<h3>Aucune extrapolation des taux d'adoption</h3>
+<p>Les taux d'adoption s'arrêtent à 2025, dernière année observée. Trois raisons : la série
+ne compte que quatre points ; Eurostat déclare une <strong>rupture de série en 2025</strong>
+(note 16, page 19) ; un taux d'adoption est borné à 100&nbsp;% et suit une courbe saturante —
+prolonger la pente belge (+ 9,8 points par an) donnerait plus de 64&nbsp;% dès 2028, ce qui
+n'a pas de sens.</p>
+
+<h3>Deux sources retenues ne fournissent aucun chiffre au classeur</h3>
+<p>Le document du <strong>JRC</strong> (R-02) n'a pas pu être téléchargé depuis le poste de
+travail, et le <strong>Skills Forecast</strong> de Cedefop (R-04) est servi par un outil
+interactif sans pagination. Elles sont citées comme cadre méthodologique — jamais comme
+source de nombre. C'est dit plutôt que masqué.</p>
+
+<h3>Les points nationaux isolés ne sont pas agrégés</h3>
+<p>Les chiffres de l'IAB, de l'UWV, du STATEC, du Conseil supérieur de l'emploi et d'Actiris
+ne forment pas des séries comparables entre elles : périmètres, indicateurs et horizons
+diffèrent. Ils figurent au tableau des 18 sources, pas dans les graphiques.</p>
+
+<footer>
+<p>Le détail complet de la méthode figure dans la feuille « Méthode » du classeur
+<code>PROJECTIONS-IA-EMPLOI.xlsx</code> et dans <code>ANNEXE-SOURCES-REJETEES.md</code>.
+L'inventaire des 64 références est dans <code>ANNEXE-REFERENCES-COMPLETE.md</code>.</p>
+<p>Page autoportée : aucune ressource externe n'est chargée.</p>
+</footer>
+
+</div>
+</body>
+</html>
