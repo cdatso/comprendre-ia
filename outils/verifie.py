@@ -21,6 +21,9 @@ LOCAL = re.compile(r'[A-Za-z]:\\|\\Users\\|/Users/|file:///')
 EXCLUS = ('.pdf', '.mp4', '.m4a', '.pptx', '.docx', '.xlsx', '.srt', '.py', '.md', '.txt')
 NOMS_INTERDITS = ('SEP/', 'NotebookLM', 'afrofuturisme', 'sensibilisation',
                   'transcriptions', 'NDBI conf', 'Searle')
+# Exception nommee (03/12/2026) : le PDF public de la conference du 03/12/2026, seul fichier
+# a extension exclue admis hors outils/. Tout autre .pdf reste refuse.
+ADMIS_PAR_EXCEPTION = ('conference-ndbi-2026-12-03/ia-et-conscience-ndbi-2026-12-03.pdf',)
 
 IGNORE = {'.git'}
 
@@ -71,7 +74,8 @@ def main():
 
     # --- V7 : aucun exclu par extension ni par nom ----------------------------------
     par_ext = [p for p in presents if p.lower().endswith(EXCLUS)
-               and not p.startswith('outils/') and p != 'README.md']
+               and not p.startswith('outils/') and p != 'README.md'
+               and p not in ADMIS_PAR_EXCEPTION]
     if par_ext:
         echecs.append('fichiers a extension exclue : %s' % par_ext)
     par_nom = [p for p in presents for n in NOMS_INTERDITS if n.lower() in p.lower()]

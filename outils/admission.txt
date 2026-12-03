@@ -205,3 +205,6 @@ conference-sensibilisation-ia/html/diapositives/diapo-17.png  ->  ia-et-emploi/d
 conference-sensibilisation-ia/html/diapositives/diapo-18.png  ->  ia-et-emploi/diapositives/diapo-18.png
 conference-sensibilisation-ia/html/diapositives/diapo-19.png  ->  ia-et-emploi/diapositives/diapo-19.png
 conference-sensibilisation-ia/html/diapositives/diapo-20.png  ->  ia-et-emploi/diapositives/diapo-20.png
+
+# PDF public de la conference « IA et conscience » du 03/12/2026 (images de tiers retirees) : seul PDF admis.
+IA-Conscience-Final/publication/ia-et-conscience-ndbi-2026-12-03-version-publique.pdf  ->  conference-ndbi-2026-12-03/ia-et-conscience-ndbi-2026-12-03.pdf

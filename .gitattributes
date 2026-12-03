@@ -20,4 +20,5 @@
 *.PNG binary
 *.jpg binary
 *.jpeg binary
+*.pdf binary
 .gitattributes text eol=lf

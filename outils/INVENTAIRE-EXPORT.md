@@ -6,12 +6,12 @@
 
 | | |
 |---|---:|
-| Fichiers copies depuis la source | 173 |
+| Fichiers copies depuis la source | 174 |
 | Pages neuves ecrites par la session | 3 |
-| Liens internes reecrits | 1211 |
+| Liens internes reecrits | 1212 |
 | Liens renvoyes vers `fonds-sep.html` | 15 |
 | Attributs `href` RETIRES (texte conserve) | 30 |
-| Poids des fichiers copies | 8214123 octets |
+| Poids des fichiers copies | 10822618 octets |
 
 ## 2. Liens retires -- page, texte du lien, cible exclue
 
@@ -60,7 +60,7 @@
 
 | Source (sous `CNF\`) | Export | Octets | SHA-256 |
 |---|---|---:|---|
-| `index.html` | `index.html` | 25212 | `57cea98b64758c1f24309d55ce6c929bbff34aa547450e8feaf0f3f0c9e4d8ab` |
+| `index.html` | `index.html` | 25670 | `adb6ae7a9965ca45ca8aa05d9b4d06c8fee2dbacb2086548ea5446d722026c96` |
 | `pieces-recurrentes.html` | `pieces-recurrentes.html` | 18537 | `910636c1dec2bfee2bc7df7253b7ceb4b8053223a323d3489bad801f58ef38ef` |
 | `provenance-licences.html` | `provenance-licences.html` | 16743 | `0fa65d72054cb2c54e016df7a152e7114d0bbe586b0dffb0dc7a925c32e5c5de` |
 | `IA/top-5-experiences-de-pensee.html` | `top-5-experiences-de-pensee.html` | 49465 | `31970047749345ff2e493f44dfbb4b13e470d0ef5cde0624614a1623bd8b4587` |
@@ -233,4 +233,5 @@
 | `conference-sensibilisation-ia/html/diapositives/diapo-18.png` | `ia-et-emploi/diapositives/diapo-18.png` | 42657 | `d2d25acdf7305baf479d2ce7eccd067def5befb3123e5da6e1caa651701b1db7` |
 | `conference-sensibilisation-ia/html/diapositives/diapo-19.png` | `ia-et-emploi/diapositives/diapo-19.png` | 25650 | `142c6704f4302dd2c7cc16e593e9facde77e78bed5fd244a970fa2122fa50284` |
 | `conference-sensibilisation-ia/html/diapositives/diapo-20.png` | `ia-et-emploi/diapositives/diapo-20.png` | 38540 | `b1423031b6d3dc5f181f213b54df1b4969c7362dcdd969c154c9f204fa3da7b0` |
+| `IA-Conscience-Final/publication/ia-et-conscience-ndbi-2026-12-03-version-publique.pdf` | `conference-ndbi-2026-12-03/ia-et-conscience-ndbi-2026-12-03.pdf` | 2608037 | `71251205b0efd4dd532350725835f9dfd168ea0850c102be406b7f4bd80d3172` |
 
