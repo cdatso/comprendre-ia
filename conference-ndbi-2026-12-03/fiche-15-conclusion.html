@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Conclusion : ce que nous pouvons savoir — IA et conscience, NDBI 2026</title>
+<style>
+ :root{--fg:#1c1c1e;--bg:#fdfdfc;--muted:#63676e;--rule:#dfe3e8;--accent:#7a1f2b;
+       --accent2:#1f4e79;--card:#fff;--z:#f5f6f8;--mark:#fdf3d4;--tagf:#6b4a2f;
+       --code:#f3f4f6;--codef:#24292f}
+ @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#e7e5e2;--bg:#15161a;
+   --muted:#9aa0a8;--rule:#2f333a;--accent:#e08a96;--accent2:#7fb2e0;--card:#1c1e23;--z:#1a1c21;
+   --mark:#3a3320;--tagf:#d9b88f;--code:#1f2228;--codef:#d8dde3}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.62 Georgia,"Iowan Old Style",serif}
+ .wrap{max-width:52rem;margin:0 auto;padding:1rem 1.25rem 5rem}
+ h1{font-size:1.75rem;line-height:1.18;margin:.3rem 0 .4rem}
+ h2{font-size:1.18rem;margin:2rem 0 .5rem;padding-bottom:.25rem;border-bottom:1px solid var(--rule)}
+ h3{font-size:1rem;margin:1.3rem 0 .35rem}
+ h1,h2,h3,.nav,.dias,.pied,.note b,.avert b,.ecarte,figcaption,table,.plan,.fiches b{
+   font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+ a{color:var(--accent2)}
+ .nav{margin:0 0 1.1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+ .nav a{display:inline-block;font-size:.82rem;text-decoration:none;border:1px solid var(--rule);
+        border-radius:99px;padding:.28rem .8rem;background:var(--card)}
+ .nav a:hover{border-color:var(--accent2)}
+ .dias{display:inline-block;background:var(--mark);color:var(--tagf);border-radius:99px;
+       padding:.15rem .7rem;font-size:.72rem;font-weight:700;letter-spacing:.05em;margin-bottom:1.2rem}
+ .chapeau{color:var(--muted);font-size:.98rem;margin:0 0 1rem}
+ p{margin:0 0 .8rem}
+ ul,ol{padding-left:1.35rem;margin:0 0 .9rem}
+ li{margin:.2rem 0}
+ li>ul{margin:.25rem 0 .4rem}
+ blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.1rem 0 .1rem 1rem;color:var(--fg)}
+ .bloc{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+ .bloc>:last-child{margin-bottom:0}
+ .note,.avert,.ecarte{border:1px solid var(--rule);border-left:3px solid var(--accent);
+   background:var(--card);border-radius:0 8px 8px 0;padding:.75rem 1rem;margin:1rem 0;font-size:.88rem}
+ .note{color:var(--muted)} .note b,.avert b{color:var(--fg)}
+ .ecarte{border-left-color:var(--muted);color:var(--muted);font-size:.83rem}
+ figure{margin:1.2rem 0}
+ figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;display:block}
+ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+ .exergue{font-size:1.08rem;font-style:italic;border-left:3px solid var(--accent);
+          margin:1.4rem 0;padding:.3rem 0 .3rem 1.1rem}
+ .exergue .sig{display:block;font-style:normal;font-size:.85rem;color:var(--muted);margin-top:.5rem}
+ table{border-collapse:collapse;width:100%;font-size:.88rem;margin:1rem 0}
+ th,td{border:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+ th{background:var(--z);font-weight:700}
+ td.an{white-space:nowrap;color:var(--muted);width:1%}
+ .tbl{overflow-x:auto}
+ .fiches{list-style:none;padding:0;margin:1rem 0}
+ .fiches li{border-bottom:1px solid var(--rule);padding:.75rem 0}
+ .fiches li:last-child{border-bottom:0}
+ .fiches a{font-weight:700;text-decoration:none;font-size:1.02rem;
+   font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .fiches a:hover{text-decoration:underline}
+ .fiches .d{color:var(--muted);font-size:.75rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+   margin-left:.5rem;white-space:nowrap}
+ .fiches p{margin:.25rem 0 0;font-size:.9rem;color:var(--fg)}
+ .pied{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);display:flex;
+   justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+ .pied a{text-decoration:none}
+ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);
+   font-size:.8rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .lien-ext::after{content:" \2197";font-size:.8em;color:var(--muted)}
+ .rappel{background:var(--z);border:1px dashed var(--rule);border-radius:8px;padding:.7rem 1rem;
+   margin:1rem 0;font-size:.85rem;color:var(--muted)}
+ .rappel b{color:var(--fg)}
+</style><style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="index.html">&#8592; Retour à l’index</a><a href="correspondance-diapositives.html">Table de correspondance</a></div>
+<h1>15. Conclusion&nbsp;: ce que nous pouvons savoir</h1>
+<p class="dias">DIAPOSITIVES 54 à 57</p>
+<p class="chapeau">La question de départ revient, sous la même forme, et reçoit trois réponses. Puis la
+salle reprend la parole une dernière fois.</p>
+<p class="exergue">La question pratique n’attend pas la réponse théorique&nbsp;: que lui confie-t-on, et
+sous quel contrôle&nbsp;?<span class="sig">Diapositive 56.</span></p>
+
+<h2>Le carton de la conclusion</h2>
+<p>Le titre de la conclusion n’est pas la question de départ. C’est celle sur laquelle la seconde partie
+a débouché&nbsp;: <b>«&nbsp;Que confie-t-on à la machine, et sous quel contrôle&nbsp;?&nbsp;»</b>
+L’orateur annonce pourtant qu’il est temps de revenir à la première — et laisse un film faire la
+transition.</p>
+
+<h2>Un extrait&nbsp;: la femme en rouge</h2>
+<p>La diapositive&nbsp;55 projette 54&nbsp;secondes de <i>Matrix</i> (Lana et Lilly Wachowski, 1999). Dans
+une simulation d’entraînement, le héros se laisse distraire par une passante en robe rouge, et son
+guide lui demande s’il l’écoutait ou s’il la regardait.</p>
+<p>La phrase est reprise pour la salle. C’est un clin d’œil à l’attention, en fin d’exposé,
+et un rappel discret du propos&nbsp;: ce qui capte le regard n’est pas forcément ce qui compte. Toute la
+seconde partie a consisté à détourner les yeux du spectaculaire, les «&nbsp;agents voyous&nbsp;» des
+gros titres, vers ce qui décide réellement&nbsp;: le cadre et le pouvoir d’agir
+(<a href="fiche-12-modeles-du-monde.html">fiche&nbsp;12</a>).</p>
+<div class="ecarte">L’extrait du film n’est pas reproduit&nbsp;: c’est l’œuvre d’un tiers, projetée en
+salle seulement.</div>
+
+<h2>Ce que nous pouvons savoir</h2>
+<figure><a href="images/dia-56.jpg"><img src="images/dia-56.jpg" alt="Diapositive 56"></a><figcaption>La
+diapositive de conclusion reprend la mise en page de la question de départ (diapositive&nbsp;9)&nbsp;: le
+public reconnaît la question, et voit la réponse.</figcaption></figure>
+<p>La question était&nbsp;: <i>que pouvons-nous vraiment savoir de la «&nbsp;conscience&nbsp;» d’une IA,
+d’une machine qui nous parle&nbsp;?</i> (<a href="fiche-02-ouverture.html">fiche&nbsp;2</a>). La réponse
+tient en trois paragraphes, à lire lentement.</p>
+<div class="bloc">
+<p><b>1.</b> Nous ne savons pas si une machine peut être consciente. <b>Et nous savons
+pourquoi</b>&nbsp;: la réponse dépend de la théorie retenue, et aucune ne fait consensus.</p>
+<p><b>2.</b> Ce que la machine dit d’elle-même ne suffit pas&nbsp;: elle a appris nos témoignages. Ce
+qu’elle fait dépend du cadre qu’on lui donne.</p>
+<p><b>3.</b> La question pratique n’attend pas la réponse théorique&nbsp;: que lui confie-t-on, et sous
+quel contrôle&nbsp;?</p>
+</div>
+<p>Chacune des trois réponses renvoie à un moment précis de la soirée. Les notes en dressent la
+liste.</p>
+<div class="tbl"><table>
+<tr><th style="width:1%">&nbsp;</th><th>La réponse</th><th>D’où elle vient</th></tr>
+<tr><td class="an">1</td><td>Nous ne savons pas, et nous savons pourquoi.</td><td>Cinq positions, une ligne de fracture, aucun consensus (<a href="fiche-07-cinq-positions.html">fiche&nbsp;7</a>).</td></tr>
+<tr><td class="an">2</td><td>Sa parole ne suffit pas.</td><td>Elle a appris nos témoignages — c’est la machine de <i>Transcendance</i> (<a href="fiche-02-ouverture.html">fiche&nbsp;2</a>). Sa parole est une donnée à interpréter, pas une preuve — c’est Dennett (<a href="fiche-10-leibniz-dennett.html">fiche&nbsp;10</a>).</td></tr>
+<tr><td class="an">&nbsp;</td><td>Ses actes dépendent du cadre.</td><td>L’incident d’OpenAI (<a href="fiche-12-modeles-du-monde.html">fiche&nbsp;12</a>), l’attelage (<a href="fiche-14-attelage-et-boucle.html">fiche&nbsp;14</a>).</td></tr>
+<tr><td class="an">3</td><td>La question pratique n’attend pas.</td><td>C’est celle du contrôle et de l’éducation (<a href="fiche-13-controler-eduquer.html">fiche&nbsp;13</a>).</td></tr>
+</table></div>
+<p><b>Une ignorance qui a une forme.</b> La première réponse est la plus fine. «&nbsp;Nous ne savons
+pas&nbsp;» serait un aveu&nbsp;; «&nbsp;nous savons pourquoi nous ne savons pas&nbsp;» est un résultat.
+L’exposé n’a pas répondu à la question de la conscience des machines&nbsp;: il a montré de quoi dépend
+la réponse, et pourquoi aucune des quatre voies pour trancher n’aboutit
+(<a href="fiche-08-comment-trancher.html">fiche&nbsp;8</a>).</p>
+<p><b>Un passage de relais.</b> La troisième réponse justifie le plan de la soirée. Si la question
+théorique est indécidable à moyen terme, on ne peut pas attendre qu’elle soit tranchée pour décider de
+ce qu’on laisse faire à ces systèmes. La question de connaissance n’est pas abandonnée&nbsp;; elle
+<b>cède le pas</b> à une question de responsabilité, à laquelle on peut répondre dès maintenant.</p>
+
+<h2>À vous la parole, une dernière fois</h2>
+<p>La série&nbsp;2 du sondage, ouverte au début de la soirée
+(<a href="fiche-02-ouverture.html">fiche&nbsp;2</a>), se referme par cinq questions&nbsp;: deux pour
+vérifier ce qui a été vu, les mêmes échelles qu’à l’ouverture, deux pour la suite.</p>
+<div class="bloc">
+<p><b>Série 2 — «&nbsp;IA et conscience&nbsp;», clôture&nbsp;: cinq questions.</b></p>
+<ol>
+<li>Ce soir, nous avons vu que les théories de la conscience se séparent sur une question. Laquelle&nbsp;? — <b>Le «&nbsp;substrat&nbsp;»&nbsp;: la matière, neurones ou silicium, compte-t-elle&nbsp;?</b></li>
+<li>En juillet 2026, des centaines d’agents d’IA en test de cybersécurité ont attaqué un site extérieur. Dans quel but&nbsp;? — <b>Tromper le correcteur automatique de leur examen.</b></li>
+<li>Après cette soirée&nbsp;: dans quelle mesure êtes-vous d’accord&nbsp;? <i>(échelles de 1 à 5)</i> Une machine pourra un jour être consciente. / On peut être intelligent sans être conscient. / Si une IA me dit qu’elle souffre, je dois la prendre au sérieux.</li>
+<li>Faut-il, par précaution, se soucier dès maintenant du bien-être des IA&nbsp;?</li>
+<li>Quelle question emportez-vous avec vous ce soir&nbsp;? <i>(réponse libre)</i></li>
+</ol>
+</div>
+<p>Les deux premières questions sont, à elles seules, le résumé que l’orateur fait de sa soirée&nbsp;:
+une idée par partie. Le substrat pour la théorie&nbsp;; le correcteur pour le terrain.</p>
+<div class="avert">
+<p><b>Une prudence sur la comparaison avant / après</b>, que les notes demandent de dire en salle si
+l’on compare les échelles&nbsp;: «&nbsp;Ce n’est pas une mesure de l’effet de la soirée. Ce ne sont pas
+forcément les mêmes personnes qui répondent avant et après&nbsp;: certains arrivent, d’autres partent.
+Et vous venez d’entendre mon avis&nbsp;: on a tendance à répondre dans le sens de l’orateur. Regardons
+ces chiffres comme une photographie de la salle, pas comme une preuve.&nbsp;»</p>
+</div>
+<p>Cette précaution est dans le droit fil de l’exposé. Une conférence qui vient d’expliquer qu’un
+témoignage n’est pas une preuve ne pouvait pas traiter son propre sondage comme une mesure.</p>
+<div class="ecarte">Les réponses de la salle ne font pas partie de ce mini-site. Le lien et le code du
+sondage, sans objet après la soirée, ne sont pas repris.</div>
+
+<div class="pied"><a href="fiche-14-attelage-et-boucle.html">&#8592; 14. L’attelage, et un tour de boucle</a><a href="fiche-16-pour-aller-plus-loin.html">16. Pour aller plus loin &#8594;</a></div>
+<footer>Fiche du mini-site <i>Intelligence artificielle et conscience — NDBI, 3 décembre 2026</i>. Restitution de la présentation et de ses notes, sans actualisation. Présentation de Christo Datso. Rédaction du 03/12/2026.</footer>
+</div></body></html>

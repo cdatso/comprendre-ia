@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Cinq positions, une ligne de fracture — IA et conscience, NDBI 2026</title>
+<style>
+ :root{--fg:#1c1c1e;--bg:#fdfdfc;--muted:#63676e;--rule:#dfe3e8;--accent:#7a1f2b;
+       --accent2:#1f4e79;--card:#fff;--z:#f5f6f8;--mark:#fdf3d4;--tagf:#6b4a2f;
+       --code:#f3f4f6;--codef:#24292f}
+ @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#e7e5e2;--bg:#15161a;
+   --muted:#9aa0a8;--rule:#2f333a;--accent:#e08a96;--accent2:#7fb2e0;--card:#1c1e23;--z:#1a1c21;
+   --mark:#3a3320;--tagf:#d9b88f;--code:#1f2228;--codef:#d8dde3}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.62 Georgia,"Iowan Old Style",serif}
+ .wrap{max-width:52rem;margin:0 auto;padding:1rem 1.25rem 5rem}
+ h1{font-size:1.75rem;line-height:1.18;margin:.3rem 0 .4rem}
+ h2{font-size:1.18rem;margin:2rem 0 .5rem;padding-bottom:.25rem;border-bottom:1px solid var(--rule)}
+ h3{font-size:1rem;margin:1.3rem 0 .35rem}
+ h1,h2,h3,.nav,.dias,.pied,.note b,.avert b,.ecarte,figcaption,table,.plan,.fiches b{
+   font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+ a{color:var(--accent2)}
+ .nav{margin:0 0 1.1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+ .nav a{display:inline-block;font-size:.82rem;text-decoration:none;border:1px solid var(--rule);
+        border-radius:99px;padding:.28rem .8rem;background:var(--card)}
+ .nav a:hover{border-color:var(--accent2)}
+ .dias{display:inline-block;background:var(--mark);color:var(--tagf);border-radius:99px;
+       padding:.15rem .7rem;font-size:.72rem;font-weight:700;letter-spacing:.05em;margin-bottom:1.2rem}
+ .chapeau{color:var(--muted);font-size:.98rem;margin:0 0 1rem}
+ p{margin:0 0 .8rem}
+ ul,ol{padding-left:1.35rem;margin:0 0 .9rem}
+ li{margin:.2rem 0}
+ li>ul{margin:.25rem 0 .4rem}
+ blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.1rem 0 .1rem 1rem;color:var(--fg)}
+ .bloc{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+ .bloc>:last-child{margin-bottom:0}
+ .note,.avert,.ecarte{border:1px solid var(--rule);border-left:3px solid var(--accent);
+   background:var(--card);border-radius:0 8px 8px 0;padding:.75rem 1rem;margin:1rem 0;font-size:.88rem}
+ .note{color:var(--muted)} .note b,.avert b{color:var(--fg)}
+ .ecarte{border-left-color:var(--muted);color:var(--muted);font-size:.83rem}
+ figure{margin:1.2rem 0}
+ figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;display:block}
+ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+ .exergue{font-size:1.08rem;font-style:italic;border-left:3px solid var(--accent);
+          margin:1.4rem 0;padding:.3rem 0 .3rem 1.1rem}
+ .exergue .sig{display:block;font-style:normal;font-size:.85rem;color:var(--muted);margin-top:.5rem}
+ table{border-collapse:collapse;width:100%;font-size:.88rem;margin:1rem 0}
+ th,td{border:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+ th{background:var(--z);font-weight:700}
+ td.an{white-space:nowrap;color:var(--muted);width:1%}
+ .tbl{overflow-x:auto}
+ .fiches{list-style:none;padding:0;margin:1rem 0}
+ .fiches li{border-bottom:1px solid var(--rule);padding:.75rem 0}
+ .fiches li:last-child{border-bottom:0}
+ .fiches a{font-weight:700;text-decoration:none;font-size:1.02rem;
+   font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .fiches a:hover{text-decoration:underline}
+ .fiches .d{color:var(--muted);font-size:.75rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+   margin-left:.5rem;white-space:nowrap}
+ .fiches p{margin:.25rem 0 0;font-size:.9rem;color:var(--fg)}
+ .pied{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);display:flex;
+   justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+ .pied a{text-decoration:none}
+ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);
+   font-size:.8rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .lien-ext::after{content:" \2197";font-size:.8em;color:var(--muted)}
+ .rappel{background:var(--z);border:1px dashed var(--rule);border-radius:8px;padding:.7rem 1rem;
+   margin:1rem 0;font-size:.85rem;color:var(--muted)}
+ .rappel b{color:var(--fg)}
+</style><style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="index.html">&#8592; Retour à l’index</a><a href="correspondance-diapositives.html">Table de correspondance</a></div>
+<h1>7. Cinq positions, une ligne de fracture</h1>
+<p class="dias">DIAPOSITIVES 28 à 31</p>
+<p class="chapeau">Le cœur théorique de la soirée. Cinq réponses à la même question, et un seul point
+qui les sépare&nbsp;: la matière dont la chose est faite.</p>
+<p class="exergue">Aucune théorie de la conscience ne fait consensus&nbsp;: le verdict sur l’IA dépend de
+la théorie retenue.<span class="sig">Diapositive 28, d’après Schwitzgebel (2025).</span></p>
+
+<h2>La ligne de fracture</h2>
+<figure><a href="images/dia-28.jpg"><img src="images/dia-28.jpg" alt="Diapositive 28"></a><figcaption>Deux
+positions à gauche, deux à droite, une cinquième en surplomb.</figcaption></figure>
+<p>Les notes la désignent comme la diapositive la plus claire de la partie théorique, et demandent de
+commencer par un mot que rien n’explique ailleurs&nbsp;: <b>le substrat, c’est la matière dont c’est
+fait — des neurones ou du silicium</b>.</p>
+<p>Une fois le mot posé, la carte se lit d’un coup d’œil. À gauche, ceux pour qui la matière est
+indifférente. À droite, ceux pour qui elle compte. Au-dessus, celui qui pense qu’on ne saura pas
+départager les quatre autres.</p>
+<p>Tout le reste en découle. Les mêmes systèmes seront bientôt conscients <b>selon certaines théories
+dominantes et pas selon d’autres</b>&nbsp;: c’est la thèse d’Eric Schwitzgebel dans <i>AI and
+Consciousness</i> (2025), que les notes donnent comme vérifiée.</p>
+
+<h2>Le tableau des cinq positions</h2>
+<p>La diapositive&nbsp;29 ouvre un visuel de quatre minutes, «&nbsp;Cinq positions, un tableau&nbsp;», qui
+déroule une ligne par position puis une carte de leurs rapports.</p>
+<div class="tbl"><table>
+<tr><th style="width:1%">&nbsp;</th><th style="width:1%">Position</th><th>En une phrase</th></tr>
+<tr><td class="an">1</td><td class="an">Le fonctionnalisme</td><td>C’est l’organisation qui compte, pas la matière.</td></tr>
+<tr><td class="an">2</td><td class="an">Les indicateurs</td><td>Une liste de propriétés à vérifier sous le capot.</td></tr>
+<tr><td class="an">3</td><td class="an">L’information intégrée</td><td>Le verdict porte sur le matériel, non sur le logiciel.</td></tr>
+<tr><td class="an">4</td><td class="an">Le naturalisme biologique</td><td>La conscience, affaire de vivants.</td></tr>
+<tr><td class="an">5</td><td class="an">Le scepticisme</td><td>Nous ne saurons pas trancher à temps.</td></tr>
+<tr><td class="an">—</td><td class="an">La carte</td><td>Un appui, deux oppositions&nbsp;: tout se joue sur le substrat.</td></tr>
+</table></div>
+
+<div class="note">
+<p><b>Ce que la salle n’a pas vu — diapositives 30 et 31.</b> Deux diapositives masquées donnaient les
+mêmes cinq positions en version fixe, au cas où le visuel n’aurait pas pu s’ouvrir. Elles sont plus
+complètes que lui sur un point&nbsp;: pour chaque position, elles donnent la thèse, les figures et
+surtout <b>le verdict sur les grands modèles de langage actuels</b>. Les voici, transcrites.</p>
+</div>
+
+<h3>Le substrat est indifférent</h3>
+<div class="tbl"><table>
+<tr><th style="width:1%">&nbsp;</th><th>Position</th><th>Thèse</th><th>Figures</th><th>Verdict sur les LLM actuels</th></tr>
+<tr><td class="an">1</td><td><b>Fonctionnalisme computationnel</b></td><td>La conscience tient à l’organisation fonctionnelle, non au substrat. Une IA «&nbsp;bien câblée&nbsp;» serait consciente.</td><td>Chalmers, Dennett</td><td><b>Peu probable aujourd’hui, mais aucun obstacle de principe.</b></td></tr>
+<tr><td class="an">2</td><td><b>Approche par indicateurs</b></td><td>Traduire les théories scientifiques de la conscience en propriétés vérifiables sur une machine&nbsp;: espace de travail global, pensées d’ordre supérieur, traitement récurrent, schéma attentionnel.</td><td>Butlin, Long, Bengio et al. (2023)</td><td><b>Aucun candidat sérieux aujourd’hui&nbsp;; rien n’empêche techniquement d’en construire.</b></td></tr>
+</table></div>
+
+<h3>Le substrat compte, ou l’on ne sait pas</h3>
+<div class="tbl"><table>
+<tr><th style="width:1%">&nbsp;</th><th>Position</th><th>Thèse</th><th>Figures</th><th>Verdict sur les LLM actuels</th></tr>
+<tr><td class="an">3</td><td><b>Information intégrée (IIT)</b></td><td>La conscience tient à la structure physique du système (Φ), pas à ce qu’il calcule. Simuler un cerveau ne suffit pas.</td><td>Tononi, Koch (Findlay et al., 2024)</td><td><b>Non, par construction&nbsp;: même si elle agit exactement comme nous.</b></td></tr>
+<tr><td class="an">4</td><td><b>Naturalisme biologique</b></td><td>La conscience dépend du vivant&nbsp;: un corps qui doit se maintenir en vie. Chez le vivant, le «&nbsp;logiciel&nbsp;» ne se sépare pas du «&nbsp;matériel&nbsp;».</td><td>Searle, Seth (2025)</td><td><b>Improbable sur la trajectoire actuelle&nbsp;; plus plausible si l’IA se rapproche du vivant.</b></td></tr>
+<tr><td class="an">5</td><td><b>Scepticisme épistémique</b></td><td>Les arguments pour et contre échouent tous. Nous ne saurons pas trancher entre les théories.</td><td>Schwitzgebel</td><td><b>Indécidable à moyen terme.</b></td></tr>
+</table></div>
+
+<h2>Ce que le tableau montre</h2>
+<p><b>Aucune des cinq ne dit «&nbsp;oui, aujourd’hui&nbsp;».</b> La colonne des verdicts est le résultat
+le plus net de la partie théorique. Elle va de «&nbsp;peu probable&nbsp;» à «&nbsp;non, par
+construction&nbsp;», en passant par «&nbsp;indécidable&nbsp;». Le désaccord ne porte donc pas sur l’état
+présent des machines&nbsp;: il porte sur <b>ce qui est possible</b>, et sur <b>ce qui suffirait</b>.</p>
+<p><b>Les deux positions de gauche laissent la porte ouverte.</b> Pour le fonctionnalisme comme pour
+l’approche par indicateurs, rien n’interdit en principe qu’une machine soit un jour consciente&nbsp;: il
+faudrait qu’elle soit organisée comme il faut.</p>
+<p><b>Les deux de droite la referment, mais pas de la même façon.</b> L’information intégrée répond non
+quel que soit le comportement, parce qu’elle juge le matériel. Le naturalisme biologique répond
+«&nbsp;improbable&nbsp;», et précise la condition qui changerait la réponse&nbsp;: que l’IA se rapproche
+du vivant, d’un corps qui doit se maintenir en vie.</p>
+<p><b>La cinquième n’est pas une position de plus.</b> Elle porte sur les quatre autres&nbsp;: tous les
+arguments échouent, et nous ne saurons pas départager les théories à temps. C’est elle qui prépare la
+question suivante — si l’on ne peut pas savoir, comment trancher&nbsp;?
+(<a href="fiche-08-comment-trancher.html">fiche&nbsp;8</a>).</p>
+
+<div class="note">
+<p><b>Sources données par les notes comme vérifiées.</b> Schwitzgebel, <i>AI and Consciousness</i>
+(2025). Findlay, Marshall, Albantakis, David, Mayner, Koch et Tononi, prépublication arXiv 2412.04571
+(décembre 2024), pour l’information intégrée. Seth, <i>Behavioral and Brain Sciences</i> (2025), pour la
+formule «&nbsp;improbable sur la trajectoire actuelle, plus plausible si l’IA se rapproche du
+vivant&nbsp;». Butlin, Long et al. (2023), pour les indicateurs
+(<a href="fiche-05-le-champ.html">fiche&nbsp;5</a>).</p>
+</div>
+
+<div class="pied"><a href="fiche-06-champ-de-bataille.html">&#8592; 6. Le champ de bataille</a><a href="fiche-08-comment-trancher.html">8. Comment trancher&nbsp;? &#8594;</a></div>
+<footer>Fiche du mini-site <i>Intelligence artificielle et conscience — NDBI, 3 décembre 2026</i>. Restitution de la présentation et de ses notes, sans actualisation. Présentation de Christo Datso. Rédaction du 03/12/2026.</footer>
+</div></body></html>

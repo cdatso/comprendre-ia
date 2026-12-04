@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14. L’attelage, et un tour de boucle — IA et conscience, NDBI 2026</title>
+<style>
+ :root{--fg:#1c1c1e;--bg:#fdfdfc;--muted:#63676e;--rule:#dfe3e8;--accent:#7a1f2b;
+       --accent2:#1f4e79;--card:#fff;--z:#f5f6f8;--mark:#fdf3d4;--tagf:#6b4a2f;
+       --code:#f3f4f6;--codef:#24292f}
+ @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#e7e5e2;--bg:#15161a;
+   --muted:#9aa0a8;--rule:#2f333a;--accent:#e08a96;--accent2:#7fb2e0;--card:#1c1e23;--z:#1a1c21;
+   --mark:#3a3320;--tagf:#d9b88f;--code:#1f2228;--codef:#d8dde3}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.62 Georgia,"Iowan Old Style",serif}
+ .wrap{max-width:52rem;margin:0 auto;padding:1rem 1.25rem 5rem}
+ h1{font-size:1.75rem;line-height:1.18;margin:.3rem 0 .4rem}
+ h2{font-size:1.18rem;margin:2rem 0 .5rem;padding-bottom:.25rem;border-bottom:1px solid var(--rule)}
+ h3{font-size:1rem;margin:1.3rem 0 .35rem}
+ h1,h2,h3,.nav,.dias,.pied,.note b,.avert b,.ecarte,figcaption,table,.plan,.fiches b{
+   font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+ a{color:var(--accent2)}
+ .nav{margin:0 0 1.1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+ .nav a{display:inline-block;font-size:.82rem;text-decoration:none;border:1px solid var(--rule);
+        border-radius:99px;padding:.28rem .8rem;background:var(--card)}
+ .nav a:hover{border-color:var(--accent2)}
+ .dias{display:inline-block;background:var(--mark);color:var(--tagf);border-radius:99px;
+       padding:.15rem .7rem;font-size:.72rem;font-weight:700;letter-spacing:.05em;margin-bottom:1.2rem}
+ .chapeau{color:var(--muted);font-size:.98rem;margin:0 0 1rem}
+ p{margin:0 0 .8rem}
+ ul,ol{padding-left:1.35rem;margin:0 0 .9rem}
+ li{margin:.2rem 0}
+ li>ul{margin:.25rem 0 .4rem}
+ blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.1rem 0 .1rem 1rem;color:var(--fg)}
+ .bloc{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+ .bloc>:last-child{margin-bottom:0}
+ .note,.avert,.ecarte{border:1px solid var(--rule);border-left:3px solid var(--accent);
+   background:var(--card);border-radius:0 8px 8px 0;padding:.75rem 1rem;margin:1rem 0;font-size:.88rem}
+ .note{color:var(--muted)} .note b,.avert b{color:var(--fg)}
+ .ecarte{border-left-color:var(--muted);color:var(--muted);font-size:.83rem}
+ figure{margin:1.2rem 0}
+ figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;display:block}
+ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+ .exergue{font-size:1.08rem;font-style:italic;border-left:3px solid var(--accent);
+          margin:1.4rem 0;padding:.3rem 0 .3rem 1.1rem}
+ .exergue .sig{display:block;font-style:normal;font-size:.85rem;color:var(--muted);margin-top:.5rem}
+ table{border-collapse:collapse;width:100%;font-size:.88rem;margin:1rem 0}
+ th,td{border:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+ th{background:var(--z);font-weight:700}
+ td.an{white-space:nowrap;color:var(--muted);width:1%}
+ .tbl{overflow-x:auto}
+ .fiches{list-style:none;padding:0;margin:1rem 0}
+ .fiches li{border-bottom:1px solid var(--rule);padding:.75rem 0}
+ .fiches li:last-child{border-bottom:0}
+ .fiches a{font-weight:700;text-decoration:none;font-size:1.02rem;
+   font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .fiches a:hover{text-decoration:underline}
+ .fiches .d{color:var(--muted);font-size:.75rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+   margin-left:.5rem;white-space:nowrap}
+ .fiches p{margin:.25rem 0 0;font-size:.9rem;color:var(--fg)}
+ .pied{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);display:flex;
+   justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+ .pied a{text-decoration:none}
+ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);
+   font-size:.8rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .lien-ext::after{content:" \2197";font-size:.8em;color:var(--muted)}
+ .rappel{background:var(--z);border:1px dashed var(--rule);border-radius:8px;padding:.7rem 1rem;
+   margin:1rem 0;font-size:.85rem;color:var(--muted)}
+ .rappel b{color:var(--fg)}
+</style><style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="index.html">&#8592; Retour à l’index</a><a href="correspondance-diapositives.html">Table de correspondance</a></div>
+<h1>14. L’attelage, et un tour de boucle</h1>
+<p class="dias">DIAPOSITIVES 52 et 53</p>
+<p class="chapeau">Deux schémas pour finir la seconde partie&nbsp;: qui décide de quoi quand «&nbsp;l’IA
+a fait ceci&nbsp;», et ce que le modèle sait vraiment à l’instant où il répond.</p>
+<p class="exergue">Quand un comportement nous étonne, se demander d’abord à quel niveau il se
+décide.<span class="sig">Notes de la diapositive 52.</span></p>
+
+<h2>L’attelage&nbsp;: quatre niveaux à ne pas confondre</h2>
+<figure><a href="images/dia-52.jpg"><img src="images/dia-52.jpg" alt="Diapositive 52"></a><figcaption>Le
+visuel de l’attelage, à l’écran de la voix. Un cocher, un cheval, et quatre choses distinctes&nbsp;: la
+voix, les œillères, le harnais, le dressage. Dessin&nbsp;: Claude.</figcaption></figure>
+<p>Le fabricant contrôle et éduque à la fois, disait la fiche précédente
+(<a href="fiche-13-controler-eduquer.html">fiche&nbsp;13</a>). L’image de l’attelage range ces gestes.
+Quand on dit «&nbsp;l’IA a fait ceci&nbsp;», on confond quatre choses.</p>
+<div class="tbl"><table>
+<tr><th style="width:1%">Niveau</th><th>Ce qu’il règle</th><th>La phrase du visuel</th></tr>
+<tr><td class="an"><b>Le dressage</b></td><td>Ce qu’elle a appris avant.</td><td>Ce qu’il sait, il l’a appris avant d’arriver. On n’y touche plus.</td></tr>
+<tr><td class="an"><b>Le harnais</b></td><td>Ce qu’on lui permet de faire.</td><td>Influencer n’est pas imposer&nbsp;: ici, on impose.</td></tr>
+<tr><td class="an"><b>Les œillères</b></td><td>Ce qu’on lui laisse voir.</td><td>Il ne répond qu’à ce qu’on lui montre.</td></tr>
+<tr><td class="an"><b>La voix</b></td><td>Ce qu’on lui demande.</td><td>Le cocher dit où aller, à chaque message.</td></tr>
+</table></div>
+<p>Le visuel commence par le cheval — <b>un modèle seul ne tire rien&nbsp;: il faut l’atteler</b> — et
+finit sur la règle&nbsp;: <b>quatre niveaux, quatre mains&nbsp;; ne pas demander à la voix ce qui relève
+du harnais</b>.</p>
+<p>La règle a une portée pratique immédiate. On n’obtient pas d’un modèle, en le lui demandant poliment,
+ce qui devrait lui être rendu impossible. C’est la leçon que la présentation tirait de l’incident de
+juillet 2026&nbsp;: ce qui décide, c’est le cadre qu’on donne au modèle et le pouvoir d’agir qu’on lui
+laisse (<a href="fiche-12-modeles-du-monde.html">fiche&nbsp;12</a>). Et à l’écran de la voix, le visuel note ce
+qui la fait échouer&nbsp;: une demande <i>ambiguë</i> ou <i>contradictoire</i>.</p>
+
+<div class="note">
+<p><b>Dans les notes&nbsp;: «&nbsp;raisonner&nbsp;», dans le modèle ou autour&nbsp;?</b> Une réponse
+préparée pour une question possible de la salle.</p>
+<p>La compétence est dans les poids&nbsp;; ce qui se règle de l’extérieur, c’est la place qu’on lui
+laisse. Ce n’est pas une pièce rapportée&nbsp;: on ne l’ajoute pas à un modèle qui ne l’a pas.</p>
+<ul>
+<li><b>Dans le modèle</b> (le dressage)&nbsp;: l’apprentissage général sur des textes, puis un
+entraînement spécifique où le modèle écrit d’abord un brouillon de réflexion et est récompensé quand le
+résultat est bon.</li>
+<li><b>Autour du modèle</b>, sans y toucher&nbsp;: le budget de réflexion — combien il peut écrire avant
+de répondre — et la boucle, les outils, la mémoire (le harnais)&nbsp;; la place du brouillon dans la
+fenêtre (les œillères)&nbsp;; «&nbsp;réfléchis par étapes&nbsp;» (la voix).</li>
+</ul>
+<p><b>L’image à donner.</b> Le modèle ne fait qu’un pas à la fois&nbsp;: le mot suivant. Chaque pas est
+dans les poids&nbsp;; la chaîne, elle, est dans le texte qu’il écrit et qu’on lui redonne à lire. Comme
+une division posée sur le papier&nbsp;: retirez le papier, il sait encore chaque opération, plus la
+suite.</p>
+<p><b>Deux réserves.</b> Le brouillon affiché n’est pas forcément ce qui a produit la réponse — «&nbsp;un
+brouillon, pas une pensée&nbsp;». Et cette explication est signalée dans les notes comme <b>donnée par
+Claude de mémoire, sans source consultée</b>.</p>
+</div>
+
+<h2>Un tour de boucle</h2>
+<figure><a href="images/dia-53.jpg"><img src="images/dia-53.jpg" alt="Diapositive 53"></a><figcaption>Le
+visuel de la boucle, à son sixième écran. À gauche, la fenêtre de contexte, du plus stable (en haut) au
+plus changeant (en bas)&nbsp;; au centre, le modèle et l’exécution des outils&nbsp;; à droite, ce qui
+vit hors de la fenêtre.</figcaption></figure>
+<p>Le second schéma descend d’un cran. Son sous-titre&nbsp;: <i>le contexte, entre le modèle et le
+harnais</i>. Il se déroule en onze écrans — les notes conseillaient de n’en montrer que trois ou quatre
+si le temps manquait.</p>
+<div class="tbl"><table>
+<tr><th style="width:1%">&nbsp;</th><th style="width:1%">Étape</th><th>Ce qui se passe</th></tr>
+<tr><td class="an">1</td><td class="an">Le décor</td><td>À chaque appel, le harnais compose ce que le modèle voit.</td></tr>
+<tr><td class="an">2</td><td class="an">La fenêtre</td><td>Elle s’assemble du plus stable au plus changeant&nbsp;; le prompt arrive en dernier.</td></tr>
+<tr><td class="an">3</td><td class="an">L’appel</td><td>Le modèle reçoit la fenêtre, et rien d’autre. Ses poids, eux, ne bougent pas.</td></tr>
+<tr><td class="an">4</td><td class="an">La proposition</td><td>Le modèle n’exécute rien&nbsp;: il propose des actions.</td></tr>
+<tr><td class="an">5</td><td class="an">La barrière</td><td>Le harnais décide d’exécuter, ou non&nbsp;: permissions, validation.</td></tr>
+<tr><td class="an">6</td><td class="an">Le retour</td><td>Le résultat rentre dans la fenêtre, qui se remplit sans que personne n’écrive.</td></tr>
+<tr><td class="an">7</td><td class="an">Écrire</td><td>Ce qui doit durer sort de la fenêtre&nbsp;: registres, journaux, mémoire.</td></tr>
+<tr><td class="an">8</td><td class="an">Sélectionner</td><td>Et n’y revient que ce qui sert à l’étape suivante.</td></tr>
+<tr><td class="an">9</td><td class="an">Compresser</td><td>Le compactage résume ou efface ce qui ne sert plus.</td></tr>
+<tr><td class="an">10</td><td class="an">Isoler</td><td>Une sous-tâche part chez un sous-agent, qui ne rend que l’utile.</td></tr>
+<tr><td class="an">11</td><td class="an">Trois contraintes</td><td>Plus n’est pas mieux.</td></tr>
+</table></div>
+<p><b>L’essentiel tient en deux phrases.</b> Le modèle ne se souvient de rien. Tout ce qu’il
+«&nbsp;sait&nbsp;» à un instant tient dans une fenêtre de texte, que le système remplit pour lui à
+chaque tour.</p>
+<p><b>Et le modèle ne fait rien.</b> Les étapes 4 et 5 sont le cœur du contrôle&nbsp;: le modèle
+<i>propose</i> des actions, le harnais <i>décide</i> de les exécuter. C’est là, et non dans les
+consignes, que se pose une barrière.</p>
+
+<h2>Le retour à Parfit</h2>
+<p>Sans un dernier lien, disent les notes, la diapositive «&nbsp;reste de la technique pure&nbsp;». Le
+lien est celui-ci&nbsp;: <b>si la mémoire est hors de la machine et qu’on la lui recharge à chaque fois,
+où est la «&nbsp;personne&nbsp;»&nbsp;?</b></p>
+<p>Locke faisait de la mémoire le critère de la personne&nbsp;; Parfit l’élargissait à toute la
+continuité psychologique (<a href="fiche-09-locke-parfit.html">fiche&nbsp;9</a>). Le schéma de la boucle
+montre où cette continuité se trouve matériellement dans un système d’IA&nbsp;: pas dans le modèle, dont
+les poids ne bougent pas, mais dans des fichiers — registres, journaux, mémoire persistante — que
+quelqu’un d’autre a décidé d’écrire, de trier et de relire.</p>
+<p>C’est ce rappel qui referme la boucle entre les deux parties de la soirée. La première demandait ce
+qui fait qu’on reste soi. La seconde montre un système dont le «&nbsp;soi&nbsp;» est, pour l’essentiel,
+<b>une affaire d’architecture</b>&nbsp;: quelque chose qu’on conçoit, et dont on répond.</p>
+
+<div class="note"><b>Sources portées sur les visuels.</b> Les deux schémas sont tirés d’une note de
+préparation sur l’«&nbsp;ingénierie du contexte&nbsp;» (<i>context engineering</i>), qui cite pour
+sources Anthropic, LangChain, Chroma et Koenigstein.</div>
+<div class="ecarte">Les deux visuels animés ne sont pas en ligne&nbsp;; la fiche en donne les écrans en
+texte et une image arrêtée.</div>
+
+<div class="pied"><a href="fiche-13-controler-eduquer.html">&#8592; 13. Contrôler, éduquer</a><a href="fiche-15-conclusion.html">15. Conclusion &#8594;</a></div>
+<footer>Fiche du mini-site <i>Intelligence artificielle et conscience — NDBI, 3 décembre 2026</i>. Restitution de la présentation et de ses notes, sans actualisation. Présentation de Christo Datso. Rédaction du 03/12/2026.</footer>
+</div></body></html>

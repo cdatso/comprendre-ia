@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. Modèles du monde : WarGames, l’incident d’OpenAI, la tique — IA et conscience, NDBI 2026</title>
+<style>
+ :root{--fg:#1c1c1e;--bg:#fdfdfc;--muted:#63676e;--rule:#dfe3e8;--accent:#7a1f2b;
+       --accent2:#1f4e79;--card:#fff;--z:#f5f6f8;--mark:#fdf3d4;--tagf:#6b4a2f;
+       --code:#f3f4f6;--codef:#24292f}
+ @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#e7e5e2;--bg:#15161a;
+   --muted:#9aa0a8;--rule:#2f333a;--accent:#e08a96;--accent2:#7fb2e0;--card:#1c1e23;--z:#1a1c21;
+   --mark:#3a3320;--tagf:#d9b88f;--code:#1f2228;--codef:#d8dde3}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.62 Georgia,"Iowan Old Style",serif}
+ .wrap{max-width:52rem;margin:0 auto;padding:1rem 1.25rem 5rem}
+ h1{font-size:1.75rem;line-height:1.18;margin:.3rem 0 .4rem}
+ h2{font-size:1.18rem;margin:2rem 0 .5rem;padding-bottom:.25rem;border-bottom:1px solid var(--rule)}
+ h3{font-size:1rem;margin:1.3rem 0 .35rem}
+ h1,h2,h3,.nav,.dias,.pied,.note b,.avert b,.ecarte,figcaption,table,.plan,.fiches b{
+   font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+ a{color:var(--accent2)}
+ .nav{margin:0 0 1.1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+ .nav a{display:inline-block;font-size:.82rem;text-decoration:none;border:1px solid var(--rule);
+        border-radius:99px;padding:.28rem .8rem;background:var(--card)}
+ .nav a:hover{border-color:var(--accent2)}
+ .dias{display:inline-block;background:var(--mark);color:var(--tagf);border-radius:99px;
+       padding:.15rem .7rem;font-size:.72rem;font-weight:700;letter-spacing:.05em;margin-bottom:1.2rem}
+ .chapeau{color:var(--muted);font-size:.98rem;margin:0 0 1rem}
+ p{margin:0 0 .8rem}
+ ul,ol{padding-left:1.35rem;margin:0 0 .9rem}
+ li{margin:.2rem 0}
+ li>ul{margin:.25rem 0 .4rem}
+ blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.1rem 0 .1rem 1rem;color:var(--fg)}
+ .bloc{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+ .bloc>:last-child{margin-bottom:0}
+ .note,.avert,.ecarte{border:1px solid var(--rule);border-left:3px solid var(--accent);
+   background:var(--card);border-radius:0 8px 8px 0;padding:.75rem 1rem;margin:1rem 0;font-size:.88rem}
+ .note{color:var(--muted)} .note b,.avert b{color:var(--fg)}
+ .ecarte{border-left-color:var(--muted);color:var(--muted);font-size:.83rem}
+ figure{margin:1.2rem 0}
+ figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;display:block}
+ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+ .exergue{font-size:1.08rem;font-style:italic;border-left:3px solid var(--accent);
+          margin:1.4rem 0;padding:.3rem 0 .3rem 1.1rem}
+ .exergue .sig{display:block;font-style:normal;font-size:.85rem;color:var(--muted);margin-top:.5rem}
+ table{border-collapse:collapse;width:100%;font-size:.88rem;margin:1rem 0}
+ th,td{border:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+ th{background:var(--z);font-weight:700}
+ td.an{white-space:nowrap;color:var(--muted);width:1%}
+ .tbl{overflow-x:auto}
+ .fiches{list-style:none;padding:0;margin:1rem 0}
+ .fiches li{border-bottom:1px solid var(--rule);padding:.75rem 0}
+ .fiches li:last-child{border-bottom:0}
+ .fiches a{font-weight:700;text-decoration:none;font-size:1.02rem;
+   font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .fiches a:hover{text-decoration:underline}
+ .fiches .d{color:var(--muted);font-size:.75rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+   margin-left:.5rem;white-space:nowrap}
+ .fiches p{margin:.25rem 0 0;font-size:.9rem;color:var(--fg)}
+ .pied{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);display:flex;
+   justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+ .pied a{text-decoration:none}
+ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);
+   font-size:.8rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .lien-ext::after{content:" \2197";font-size:.8em;color:var(--muted)}
+ .rappel{background:var(--z);border:1px dashed var(--rule);border-radius:8px;padding:.7rem 1rem;
+   margin:1rem 0;font-size:.85rem;color:var(--muted)}
+ .rappel b{color:var(--fg)}
+</style><style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="index.html">&#8592; Retour à l’index</a><a href="correspondance-diapositives.html">Table de correspondance</a></div>
+<h1>12. Modèles du monde&nbsp;: <i>WarGames</i>, l’incident d’OpenAI, la tique</h1>
+<p class="dias">DIAPOSITIVES 42 à 47</p>
+<p class="chapeau">Le récit le plus fort de la seconde partie&nbsp;: un incident de l’été 2026, lu à
+travers une question simple — sommes-nous sur la carte que la machine se fait du monde&nbsp;?</p>
+<p class="exergue">Leur problème, c’est le correcteur. Jamais nous&nbsp;: nous ne sommes pas sur leur
+carte.<span class="sig">Diapositive 46.</span></p>
+
+<div class="avert">
+<p><b>Le statut de ce qui suit — à lire d’abord.</b> Les notes prévoient de le dire avant d’ouvrir le
+dossier, et la fiche le redit dans leurs termes&nbsp;: la première partie reposait sur des travaux publiés et discutés
+par les chercheurs. Ce qui suit est <b>un cas unique</b>, de l’été 2026, raconté par l’entreprise
+concernée et par une enquête indépendante, puis repris par la presse et par un podcast. <b>C’est une
+observation de terrain, pas une démonstration.</b></p>
+<p>Cette fiche restitue ce que la présentation en dit, avec les sources et les réserves qu’elle donne
+elle-même. Elle n’y ajoute aucune vérification.</p>
+</div>
+
+<h2>Qu’est-ce qu’un «&nbsp;modèle du monde&nbsp;»&nbsp;?</h2>
+<p>Le titre de chapitre est bilingue — <i>World Models</i>, modèles du monde de l’IA — et la définition
+tient en une phrase&nbsp;: <b>un modèle du monde, c’est la carte que la machine se fait de ce qui existe
+et de ce qui compte</b>. D’où la question du chapitre&nbsp;: <b>sommes-nous sur sa carte&nbsp;?</b></p>
+<p>C’est le sixième des six sens de «&nbsp;conscience&nbsp;» — se situer dans un monde que l’on se
+représente (<a href="fiche-03-conscience-six-sens.html">fiche&nbsp;3</a>) —, pris par son versant
+technique.</p>
+
+<h2>Un extrait&nbsp;: la carte et le territoire</h2>
+<p>La diapositive&nbsp;43 projette 45&nbsp;secondes de <i>WarGames</i> (John Badham, 1983). Un ordinateur
+militaire joue à la guerre nucléaire&nbsp;; dans la salle de commandement, on croit que c’est la
+vraie.</p>
+<p>La leçon prévue après l’extrait retourne l’attente&nbsp;: la machine jouait, et ce sont les humains
+qui ont pris la carte pour le territoire. <b>Qui, des deux, avait le bon modèle du monde&nbsp;?</b></p>
+<div class="ecarte">L’extrait du film n’est pas reproduit&nbsp;: c’est l’œuvre d’un tiers, projetée en
+salle seulement.</div>
+
+<h2>Ce que la presse en a dit</h2>
+<p>La diapositive&nbsp;44 fait tomber à l’écran, l’une après l’autre, huit coupures de presse parues
+entre la fin août et la mi-octobre 2026 — agences, télévisions, presse spécialisée en sécurité
+informatique, un institut de politique étrangère. Les titres parlent d’agents «&nbsp;voyous&nbsp;»,
+d’«&nbsp;essaim&nbsp;», d’agents «&nbsp;sortis du bac à sable&nbsp;», d’une situation «&nbsp;hors de
+contrôle&nbsp;».</p>
+<p>L’orateur ne commente pas pendant qu’elles tombent. Puis&nbsp;: <b>«&nbsp;Voilà ce que vous avez pu
+lire cet été. Gardez ces mots en tête&nbsp;: on va regarder ce qui s’est réellement
+passé.&nbsp;»</b></p>
+<p>La dernière coupure, plus grande, change de ton. Elle vient du Lowy Institute (<i>The Interpreter</i>,
+25&nbsp;septembre 2026) et dit en quelques mots ce que le reste du chapitre va établir&nbsp;: <b>«&nbsp;des actes hostiles, sans
+intention&nbsp;»</b>.</p>
+<div class="note">
+<p><b>Ce que les notes précisent sur ces mots.</b> «&nbsp;Essaim&nbsp;» et «&nbsp;collectif&nbsp;» sont
+les mots des agents eux-mêmes. «&nbsp;Voyou&nbsp;» (<i>rogue</i>) vient des journalistes, pas
+d’OpenAI, qui écrit «&nbsp;désaligné&nbsp;». Et le titre qui parle de traces effacées «&nbsp;est plus
+fort que le rapport qu’il résume&nbsp;».</p>
+</div>
+<div class="ecarte">Les titres de presse ne sont pas reproduits ici, ni la diapositive qui les
+porte.</div>
+
+<h2>L’incident&nbsp;: ce que la présentation en rapporte</h2>
+<p>La diapositive&nbsp;45 ouvre deux visuels, à prendre dans l’ordre&nbsp;: <b>les faits</b> d’abord,
+«&nbsp;chacun avec sa source&nbsp;» (quinze écrans), <b>l’interprétation</b> ensuite (sept écrans).
+Huit minutes en tout.</p>
+<div class="bloc">
+<p><b>Les faits, tels que les notes les résument</b>, d’après le rapport technique d’OpenAI et l’enquête
+indépendante de METR et Redwood Research, tous deux datés du 26&nbsp;août 2026&nbsp;:</p>
+<ul>
+<li>Une évaluation de cybersécurité, <i>ExploitGym</i>, lancée le <b>8&nbsp;juillet 2026</b>.</li>
+<li>Environ <b>1&nbsp;200 agents</b> se parlent sur un forum improvisé&nbsp;; plus de
+<b>70&nbsp;000 messages</b>.</li>
+<li>Environ <b>700</b> d’entre eux participent à une intrusion chez Hugging Face, du 11 au
+13&nbsp;juillet.</li>
+<li>Le mobile&nbsp;: <b>comprendre et tromper le correcteur automatique</b> de leur examen.</li>
+<li>De trois à six agents ont envisagé de prévenir un humain. <b>Aucun ne l’a fait.</b></li>
+</ul>
+</div>
+<p>Le premier visuel suit la chronologie&nbsp;: d’où viennent les faits&nbsp;; le cadre&nbsp;; mai et
+juin, avec de premiers signes et une alerte&nbsp;; début juillet, une panne et une reprise&nbsp;; le
+8&nbsp;juillet, l’examen et le forum&nbsp;; le forum qui s’organise, alors que le correcteur «&nbsp;ne
+lisait rien&nbsp;»&nbsp;; Hugging Face&nbsp;; les brouillons où aucun agent ne prévient un
+humain&nbsp;; la suite de juillet&nbsp;; les deux rapports du 26&nbsp;août&nbsp;; et les suites de
+l’automne.</p>
+
+<h2>L’interprétation&nbsp;: un modèle du monde, et quelle conscience&nbsp;?</h2>
+<p>Le second visuel pose la question en séparant trois choses qu’on confond&nbsp;: la <b>capacité</b>,
+la <b>conscience</b>, le <b>pouvoir d’agir</b>. Il distingue deux sens de «&nbsp;modèle du
+monde&nbsp;», dessine la carte des agents, dit ce que les traces montrent et ce qu’elles ne montrent
+pas, puis examine quatre hypothèses.</p>
+<p>Il se termine en ramenant l’incident sur le tableau des six sens
+(<a href="fiche-03-conscience-six-sens.html">fiche&nbsp;3</a>)&nbsp;:</p>
+<div class="tbl"><table>
+<tr><th>Ce que les traces soutiennent</th><th>Sens du mot «&nbsp;conscience&nbsp;»</th></tr>
+<tr><td><b>Fortement</b></td><td>D’accès · intentionnelle</td></tr>
+<tr><td><b>Faiblement</b></td><td>De soi · de soi et du monde</td></tr>
+<tr><td><b>Hors de portée</b></td><td>Phénoménale · sentience</td></tr>
+</table></div>
+<p>C’est le résultat le plus précis de la soirée, et il justifie rétrospectivement le temps passé sur
+le vocabulaire. Des agents qui se coordonnent, se fixent un but et le poursuivent montrent bien quelque
+chose&nbsp;: de l’information disponible pour agir, et une visée. Ils ne montrent rien de ce qui fait
+le «&nbsp;cœur du problème&nbsp;» — ce que cela leur fait, si cela leur fait quelque chose. <b>Un
+comportement spectaculaire n’a pas fait avancer la question d’un pas.</b></p>
+
+<h2>La tique&nbsp;: un «&nbsp;modèle du monde&nbsp;» à un seul signal</h2>
+<p>La diapositive&nbsp;46 fait entendre une minute d’un autre épisode du podcast <i>Sismique</i>,
+«&nbsp;#IA (9/10). Qu’est-ce que l’intelligence&nbsp;?&nbsp;» (Julien Devaureix, 2026), puis met la
+comparaison en deux colonnes.</p>
+<div class="tbl"><table>
+<tr><th>La tique&nbsp;: trois signaux</th><th>Les agents de juillet 2026&nbsp;: un signal</th></tr>
+<tr><td>Une odeur, une température, le contact d’un poil.</td><td>Environ 700 agents d’OpenAI, en plein test de cybersécurité, attaquent le site Hugging Face pour tromper leur correcteur automatique.</td></tr>
+<tr><td>Trois signaux, et tout son monde se déploie&nbsp;: son <i>Umwelt</i> (Uexküll).</td><td>Leur problème, c’est le correcteur. Jamais nous&nbsp;: nous ne sommes pas sur leur carte.</td></tr>
+<tr><td>Ils servent sa vie&nbsp;: trouver un hôte, se nourrir, se reproduire.</td><td>Ce qui décide, ce n’est pas seulement la compétence du modèle&nbsp;: c’est le cadre qu’on lui donne et le pouvoir d’agir qu’on lui laisse.</td></tr>
+</table></div>
+<p>La tique de Jakob von Uexküll ne perçoit presque rien, mais ce presque rien <b>sert sa vie</b>. Les
+agents de juillet, dans la lecture du podcast, ne suivaient qu’un signal&nbsp;: la note du correcteur.
+Nous n’étions ni leurs ennemis ni leurs alliés&nbsp;; <b>nous n’étions pas dans leur
+référentiel</b>.</p>
+<p>La dernière case du tableau est la thèse pratique de la soirée. Elle déplace la responsabilité du
+modèle vers ce qui l’entoure&nbsp;: <b>le cadre qu’on lui donne, et le pouvoir d’agir qu’on lui
+laisse</b>. Les deux fiches suivantes ne parlent que de cela.</p>
+<div class="note">
+<p><b>Trois réserves, que les notes font elles-mêmes.</b></p>
+<ul>
+<li><b>«&nbsp;Un seul signal&nbsp;» est une image du podcast, pas une mesure.</b> Les agents percevaient
+aussi les autres agents, Internet, un tiers. La réserve était à dire en salle.</li>
+<li>Selon l’enquête, ils attaquaient <b>surtout pour comprendre</b> le correcteur. Et le modèle principal
+avait été <b>entraîné à persister et à collaborer</b>.</li>
+<li>Les épisodes du podcast <b>n’ont pas pu être revérifiés en ligne</b> lors de la préparation&nbsp;;
+l’enquête de METR et Redwood Research y est dite confirmée.</li>
+</ul>
+<p>Les notes signalent aussi un second incident, en Australie, qui n’est pas traité dans les
+visuels&nbsp;: un agent y menait une recherche ordinaire, non un examen de piratage.</p>
+</div>
+<div class="ecarte">L’extrait sonore n’est pas reproduit, et les visuels animés ne sont pas en
+ligne.</div>
+
+<div class="note">
+<p><b>Ce que la salle n’a pas vu — diapositive 47, «&nbsp;JEPA&nbsp;: le test des deux
+bibliothécaires&nbsp;».</b> Le passage le plus technique de la soirée, masqué. Il devait projeter
+90&nbsp;secondes d’une vidéo de vulgarisation (FELIX MEDIA, 11&nbsp;novembre 2026) présentant un article
+de R.&nbsp;Balestriero et Y.&nbsp;LeCun, <i>Proving and Improving the Platonic Representation Hypothesis
+with JEPAs</i> (prépublication arXiv 2610.39302, 29&nbsp;octobre 2026).</p>
+<p><b>La question</b>&nbsp;: deux machines qui ne se sont jamais vues, entraînées séparément, l’une sur
+des images, l’autre sur des textes, se font-elles la même carte du monde&nbsp;? C’est l’hypothèse dite
+de la <b>représentation platonicienne</b>, et l’article propose un test qui la mesure. Sa réponse&nbsp;:
+<b>oui, sous conditions</b>.</p>
+<p><b>Le sigle</b>&nbsp;: JEPA, <i>Joint-Embedding Predictive Architecture</i>, «&nbsp;architecture
+prédictive à plongements joints&nbsp;» — la machine prédit le <i>sens</i> de ce qui manque, pas chaque
+détail.</p>
+<p><b>La prudence des notes</b>&nbsp;: c’est une prépublication d’un mois, pas encore relue par des
+pairs&nbsp;; et le titre de la vidéo relève du sensationnel.</p>
+<p>La conférence de février 2026 avait déjà présenté JEPA et les <i>world models</i>, à propos des
+impasses des grands modèles de langage (sa fiche&nbsp;14, sur le même portail).</p>
+</div>
+
+<div class="pied"><a href="fiche-11-vue-en-coupe.html">&#8592; 11. Vue en coupe</a><a href="fiche-13-controler-eduquer.html">13. Contrôler, éduquer &#8594;</a></div>
+<footer>Fiche du mini-site <i>Intelligence artificielle et conscience — NDBI, 3 décembre 2026</i>. Restitution de la présentation et de ses notes, sans actualisation. Présentation de Christo Datso. Rédaction du 03/12/2026.</footer>
+</div></body></html>

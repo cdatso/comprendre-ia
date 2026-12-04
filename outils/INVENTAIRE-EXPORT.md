@@ -6,12 +6,12 @@
 
 | | |
 |---|---:|
-| Fichiers copies depuis la source | 174 |
+| Fichiers copies depuis la source | 203 |
 | Pages neuves ecrites par la session | 3 |
-| Liens internes reecrits | 1212 |
+| Liens internes reecrits | 1482 |
 | Liens renvoyes vers `fonds-sep.html` | 15 |
 | Attributs `href` RETIRES (texte conserve) | 30 |
-| Poids des fichiers copies | 10822618 octets |
+| Poids des fichiers copies | 12393912 octets |
 
 ## 2. Liens retires -- page, texte du lien, cible exclue
 
@@ -60,7 +60,7 @@
 
 | Source (sous `CNF\`) | Export | Octets | SHA-256 |
 |---|---|---:|---|
-| `index.html` | `index.html` | 25670 | `adb6ae7a9965ca45ca8aa05d9b4d06c8fee2dbacb2086548ea5446d722026c96` |
+| `index.html` | `index.html` | 25513 | `d8e63c0e6e63f5476dd4cf45eb0c6fffc2d7beecd1f44c321971afc24cff68bf` |
 | `pieces-recurrentes.html` | `pieces-recurrentes.html` | 18537 | `910636c1dec2bfee2bc7df7253b7ceb4b8053223a323d3489bad801f58ef38ef` |
 | `provenance-licences.html` | `provenance-licences.html` | 16743 | `0fa65d72054cb2c54e016df7a152e7114d0bbe586b0dffb0dc7a925c32e5c5de` |
 | `IA/top-5-experiences-de-pensee.html` | `top-5-experiences-de-pensee.html` | 49465 | `31970047749345ff2e493f44dfbb4b13e470d0ef5cde0624614a1623bd8b4587` |
@@ -234,4 +234,33 @@
 | `conference-sensibilisation-ia/html/diapositives/diapo-19.png` | `ia-et-emploi/diapositives/diapo-19.png` | 25650 | `142c6704f4302dd2c7cc16e593e9facde77e78bed5fd244a970fa2122fa50284` |
 | `conference-sensibilisation-ia/html/diapositives/diapo-20.png` | `ia-et-emploi/diapositives/diapo-20.png` | 38540 | `b1423031b6d3dc5f181f213b54df1b4969c7362dcdd969c154c9f204fa3da7b0` |
 | `IA-Conscience-Final/publication/ia-et-conscience-ndbi-2026-12-03-version-publique.pdf` | `conference-ndbi-2026-12-03/ia-et-conscience-ndbi-2026-12-03.pdf` | 2608037 | `71251205b0efd4dd532350725835f9dfd168ea0850c102be406b7f4bd80d3172` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/correspondance-diapositives.html` | `conference-ndbi-2026-12-03/correspondance-diapositives.html` | 18768 | `1e1358db0e1d05545de45c1e4f7f6db4717c7f640b06bd538bd327bcd1da7632` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-01-avant-la-conference.html` | `conference-ndbi-2026-12-03/fiche-01-avant-la-conference.html` | 11598 | `0ff37b049cdc1e59957c4716b300b45876c36b174d6dfcc142ae829fcb76dced` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-02-ouverture.html` | `conference-ndbi-2026-12-03/fiche-02-ouverture.html` | 14721 | `d768aacec14ae1fc7bf8b0c60d7962114ac72f698d39eb2c5ea9e6fb602788bc` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-03-conscience-six-sens.html` | `conference-ndbi-2026-12-03/fiche-03-conscience-six-sens.html` | 13398 | `a2346af035055cb298cf1f6fc5e8a849cf959723167b1b1e56f76e533016476b` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-04-ia-huit-sens.html` | `conference-ndbi-2026-12-03/fiche-04-ia-huit-sens.html` | 13167 | `3f1f9ade238e7f13eb81fa0f766621d523e875ae52ccc2e63f78dfd297452c35` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-05-le-champ.html` | `conference-ndbi-2026-12-03/fiche-05-le-champ.html` | 11311 | `d62548313405c4e50a66c3b99a6ca392a704ee62ce4751a478e1938d91cb72de` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-06-champ-de-bataille.html` | `conference-ndbi-2026-12-03/fiche-06-champ-de-bataille.html` | 9179 | `3be9a25333d98805f89613b89f0ef781baf4575d77a40e13a2e47882cabd5038` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-07-cinq-positions.html` | `conference-ndbi-2026-12-03/fiche-07-cinq-positions.html` | 12326 | `b9a16b9ab4bbf2e9321684701c9c4a8db61448ff0d0057d47b8307d41e6814cb` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-08-comment-trancher.html` | `conference-ndbi-2026-12-03/fiche-08-comment-trancher.html` | 11356 | `8db9eb095949599e4a8b689ddc90d843e4e17b02d0bafad5c0a3f90593f9e832` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-09-locke-parfit.html` | `conference-ndbi-2026-12-03/fiche-09-locke-parfit.html` | 12201 | `1f1576cfd0d2d2a0e7078473865d85acc45ba8c74be5000636aff1ec4e2927b0` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-10-leibniz-dennett.html` | `conference-ndbi-2026-12-03/fiche-10-leibniz-dennett.html` | 11605 | `4dfc7e79afa1f2c63db8edcb33afbddbbae5e922809b8770c1fbdd90f567332f` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-11-vue-en-coupe.html` | `conference-ndbi-2026-12-03/fiche-11-vue-en-coupe.html` | 11523 | `eed9f3dc3e8f969e367844ed9c03272b5e7f5e59baffa34a7eae33e74e458e65` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-12-modeles-du-monde.html` | `conference-ndbi-2026-12-03/fiche-12-modeles-du-monde.html` | 16238 | `3764080fe031df2ed276e888eef5b25cd130971a4f09421235a7cf9e81c77051` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-13-controler-eduquer.html` | `conference-ndbi-2026-12-03/fiche-13-controler-eduquer.html` | 11178 | `377974675ae1580a333a02bd16fd1ca86a6fe97fd8c4f804ee1a7f985b75bedf` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-14-attelage-et-boucle.html` | `conference-ndbi-2026-12-03/fiche-14-attelage-et-boucle.html` | 13509 | `b1a41d44297aefe5d5223e3252c6930b6a1db8868b2ae5465bb545c58ae3f5e2` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-15-conclusion.html` | `conference-ndbi-2026-12-03/fiche-15-conclusion.html` | 12534 | `2d0ef66d0cf9429cbe264039ad00f3527f877f708de9c972004e72c23225a5b6` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/fiche-16-pour-aller-plus-loin.html` | `conference-ndbi-2026-12-03/fiche-16-pour-aller-plus-loin.html` | 11937 | `74414f6fe25072926b4b804d6df5d33c2eb31111a22da0246f22a79076da9170` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/index.html` | `conference-ndbi-2026-12-03/index.html` | 23007 | `115aef1dc8f6c8abae487183f74ec42c761bdff68951e8d58ee944c951eda57a` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/images/dia-09.jpg` | `conference-ndbi-2026-12-03/images/dia-09.jpg` | 66321 | `8d36ba66dcb403178c86584c489f860ece073a219daca453a18ee4e5ff779d54` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/images/dia-18.jpg` | `conference-ndbi-2026-12-03/images/dia-18.jpg` | 131825 | `dc5a9480f542d583cf97af1d9dfa8f5368bb06aa769b4f0e61ce2418a61b6ed0` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/images/dia-19.jpg` | `conference-ndbi-2026-12-03/images/dia-19.jpg` | 136034 | `aee8c9a170e90c7fa687c414ff16fdc9d40430817975c5070264afa67c0eca8d` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/images/dia-22.jpg` | `conference-ndbi-2026-12-03/images/dia-22.jpg` | 131189 | `716bf6b4575fca961f47472164e8fc0f90d6af43c323a53b9134b0dd6b7eb244` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/images/dia-25.jpg` | `conference-ndbi-2026-12-03/images/dia-25.jpg` | 148341 | `9d079e1023365963f139bcae93b8c46ecb3e13afff29afdb2783130d45917d28` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/images/dia-27.jpg` | `conference-ndbi-2026-12-03/images/dia-27.jpg` | 145539 | `054e46bba17d6b54c13b9e59a7a33e5f3234059adf7f2b594fc4b3e737cf1a03` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/images/dia-28.jpg` | `conference-ndbi-2026-12-03/images/dia-28.jpg` | 122612 | `6ae0e7a3905a95caac857887cac94e774916c3067cd0a3bb4adb8da199e94575` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/images/dia-32.jpg` | `conference-ndbi-2026-12-03/images/dia-32.jpg` | 65968 | `26117b76691ce517b64a44c3aad7e05d8e976db520bb354195bf7e1ded97fbbe` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/images/dia-52.jpg` | `conference-ndbi-2026-12-03/images/dia-52.jpg` | 121763 | `6359cb5d2d66905850462f50b5601b21220958e293985b91f256af2368fcc833` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/images/dia-53.jpg` | `conference-ndbi-2026-12-03/images/dia-53.jpg` | 154830 | `83c624811733000b502a2234ebe98876f83a9ce2d25f7dcf3004f557c54d8e16` |
+| `IA/export de la conférence NDBI du 3 décembre 2026/images/dia-56.jpg` | `conference-ndbi-2026-12-03/images/dia-56.jpg` | 107473 | `ec2428e71241c6914fa5671502e6c8a6d92995398ea89d3a17e5b871ba59d181` |
 

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Comment trancher ? Dix limites, trois sortes — IA et conscience, NDBI 2026</title>
+<style>
+ :root{--fg:#1c1c1e;--bg:#fdfdfc;--muted:#63676e;--rule:#dfe3e8;--accent:#7a1f2b;
+       --accent2:#1f4e79;--card:#fff;--z:#f5f6f8;--mark:#fdf3d4;--tagf:#6b4a2f;
+       --code:#f3f4f6;--codef:#24292f}
+ @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#e7e5e2;--bg:#15161a;
+   --muted:#9aa0a8;--rule:#2f333a;--accent:#e08a96;--accent2:#7fb2e0;--card:#1c1e23;--z:#1a1c21;
+   --mark:#3a3320;--tagf:#d9b88f;--code:#1f2228;--codef:#d8dde3}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.62 Georgia,"Iowan Old Style",serif}
+ .wrap{max-width:52rem;margin:0 auto;padding:1rem 1.25rem 5rem}
+ h1{font-size:1.75rem;line-height:1.18;margin:.3rem 0 .4rem}
+ h2{font-size:1.18rem;margin:2rem 0 .5rem;padding-bottom:.25rem;border-bottom:1px solid var(--rule)}
+ h3{font-size:1rem;margin:1.3rem 0 .35rem}
+ h1,h2,h3,.nav,.dias,.pied,.note b,.avert b,.ecarte,figcaption,table,.plan,.fiches b{
+   font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+ a{color:var(--accent2)}
+ .nav{margin:0 0 1.1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+ .nav a{display:inline-block;font-size:.82rem;text-decoration:none;border:1px solid var(--rule);
+        border-radius:99px;padding:.28rem .8rem;background:var(--card)}
+ .nav a:hover{border-color:var(--accent2)}
+ .dias{display:inline-block;background:var(--mark);color:var(--tagf);border-radius:99px;
+       padding:.15rem .7rem;font-size:.72rem;font-weight:700;letter-spacing:.05em;margin-bottom:1.2rem}
+ .chapeau{color:var(--muted);font-size:.98rem;margin:0 0 1rem}
+ p{margin:0 0 .8rem}
+ ul,ol{padding-left:1.35rem;margin:0 0 .9rem}
+ li{margin:.2rem 0}
+ li>ul{margin:.25rem 0 .4rem}
+ blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.1rem 0 .1rem 1rem;color:var(--fg)}
+ .bloc{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+ .bloc>:last-child{margin-bottom:0}
+ .note,.avert,.ecarte{border:1px solid var(--rule);border-left:3px solid var(--accent);
+   background:var(--card);border-radius:0 8px 8px 0;padding:.75rem 1rem;margin:1rem 0;font-size:.88rem}
+ .note{color:var(--muted)} .note b,.avert b{color:var(--fg)}
+ .ecarte{border-left-color:var(--muted);color:var(--muted);font-size:.83rem}
+ figure{margin:1.2rem 0}
+ figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;display:block}
+ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+ .exergue{font-size:1.08rem;font-style:italic;border-left:3px solid var(--accent);
+          margin:1.4rem 0;padding:.3rem 0 .3rem 1.1rem}
+ .exergue .sig{display:block;font-style:normal;font-size:.85rem;color:var(--muted);margin-top:.5rem}
+ table{border-collapse:collapse;width:100%;font-size:.88rem;margin:1rem 0}
+ th,td{border:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+ th{background:var(--z);font-weight:700}
+ td.an{white-space:nowrap;color:var(--muted);width:1%}
+ .tbl{overflow-x:auto}
+ .fiches{list-style:none;padding:0;margin:1rem 0}
+ .fiches li{border-bottom:1px solid var(--rule);padding:.75rem 0}
+ .fiches li:last-child{border-bottom:0}
+ .fiches a{font-weight:700;text-decoration:none;font-size:1.02rem;
+   font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .fiches a:hover{text-decoration:underline}
+ .fiches .d{color:var(--muted);font-size:.75rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+   margin-left:.5rem;white-space:nowrap}
+ .fiches p{margin:.25rem 0 0;font-size:.9rem;color:var(--fg)}
+ .pied{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);display:flex;
+   justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+ .pied a{text-decoration:none}
+ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);
+   font-size:.8rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .lien-ext::after{content:" \2197";font-size:.8em;color:var(--muted)}
+ .rappel{background:var(--z);border:1px dashed var(--rule);border-radius:8px;padding:.7rem 1rem;
+   margin:1rem 0;font-size:.85rem;color:var(--muted)}
+ .rappel b{color:var(--fg)}
+</style><style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="index.html">&#8592; Retour à l’index</a><a href="correspondance-diapositives.html">Table de correspondance</a></div>
+<h1>8. Comment trancher&nbsp;? Dix limites, trois sortes</h1>
+<p class="dias">DIAPOSITIVES 32 et 33</p>
+<p class="chapeau">Le pivot de la soirée. Quatre manières de répondre à la question de départ&nbsp;:
+trois échouent, la quatrième change de terrain.</p>
+<p class="exergue">Quand aucune des trois ne tranche, on peut encore décider.<span class="sig">Notes de
+la diapositive 32.</span></p>
+
+<h2>Quatre voies</h2>
+<figure><a href="images/dia-32.jpg"><img src="images/dia-32.jpg" alt="Diapositive 32"></a><figcaption>Chaque
+voie est suivie, en petits caractères, de la raison pour laquelle elle ne suffit pas.</figcaption></figure>
+<p>Les théories ne s’accordent pas (<a href="fiche-07-cinq-positions.html">fiche&nbsp;7</a>). Reste à
+savoir s’il existe un moyen de les départager. La diapositive en propose quatre, et l’orateur prévoyait
+de les commenter plutôt que de les lire.</p>
+<div class="tbl"><table>
+<tr><th style="width:1%">&nbsp;</th><th style="width:1%">La voie</th><th>L’objection</th><th>Ce qu’en disent les notes</th></tr>
+<tr><td class="an">1</td><td class="an"><b>Lui demander&nbsp;?</b></td><td>Elle a appris nos témoignages.</td><td>Ce que la machine dit d’elle-même ne prouve rien&nbsp;: elle a été entraînée sur ce que les humains disent de leur propre expérience.</td></tr>
+<tr><td class="an">2</td><td class="an"><b>L’observer&nbsp;?</b></td><td>Un comportement s’imite.</td><td>—</td></tr>
+<tr><td class="an">3</td><td class="an"><b>Regarder dedans&nbsp;?</b></td><td>Tout dépend de la théorie retenue.</td><td>Son architecture, ses mécanismes&nbsp;: c’est la voie des «&nbsp;indicateurs&nbsp;». Elle dépend de la théorie qu’on retient.</td></tr>
+<tr><td class="an">4</td><td class="an"><b>Agir sans savoir&nbsp;?</b></td><td>Par précaution (Birch).</td><td>Quand aucune des trois ne tranche, on peut encore décider.</td></tr>
+</table></div>
+<p>Les trois premières voies cherchent une <b>preuve</b>&nbsp;; chacune bute sur l’un des désaccords
+restés ouverts dans la cartographie du champ (<a href="fiche-05-le-champ.html">fiche&nbsp;5</a>). La
+première et la deuxième tombent sur la même objection&nbsp;: un modèle entraîné sur nos textes imite
+nos témoignages. La troisième tombe sur le «&nbsp;champ de bataille&nbsp;»
+(<a href="fiche-06-champ-de-bataille.html">fiche&nbsp;6</a>)&nbsp;: on ne sait pas quoi chercher à
+l’intérieur tant qu’on n’a pas choisi sa théorie.</p>
+
+<h2>La quatrième voie&nbsp;: décider sous incertitude</h2>
+<p>La quatrième ne cherche plus de preuve. C’est la proposition de <b>Jonathan Birch</b> dans <i>The
+Edge of Sentience</i> (2024)&nbsp;: <b>prendre au sérieux une sentience possible, en proportion du
+risque, sans attendre la preuve</b>.</p>
+<p>Le déplacement est double. Il change de mot — on ne parle plus de conscience en général, mais de
+<b>sentience</b>, le quatrième des six sens, celui «&nbsp;qui compte moralement&nbsp;»
+(<a href="fiche-03-conscience-six-sens.html">fiche&nbsp;3</a>). Et il change de question&nbsp;: non plus
+<i>que savons-nous&nbsp;?</i> mais <i>que faisons-nous, sachant que nous ne savons pas&nbsp;?</i></p>
+<p>C’est la première apparition du mouvement qui portera toute la seconde partie et la
+conclusion&nbsp;: <b>la question pratique n’attend pas la réponse théorique</b>
+(<a href="fiche-15-conclusion.html">fiche&nbsp;15</a>). Les notes prévoyaient d’ailleurs de rappeler
+ici, mot pour mot, la question de départ&nbsp;: «&nbsp;que pouvons-nous vraiment savoir&nbsp;?&nbsp;»</p>
+
+<h2>Dix limites de l’IA, de trois sortes</h2>
+<p>La diapositive suivante donne la réponse concrète. Elle ouvre un visuel de quatre minutes, sous-titré
+<i>Ce que peut l’ingénierie, les tests, ce qui relève de l’expérience</i>, qui part d’une liste de dix
+«&nbsp;limites de l’IA d’aujourd’hui&nbsp;», telle qu’un orateur l’écrit au tableau, et la trie.</p>
+<div class="tbl"><table>
+<tr><th>Limites d’ingénierie</th><th>Capacités testables</th><th>Questions d’expérience</th></tr>
+<tr><td>AGI<br>ASI<br>durabilité<br>objectifs (micro, macro)</td><td>comprendre&nbsp;?<br>jugement&nbsp;?<br>«&nbsp;bon sens&nbsp;»&nbsp;?</td><td>conscience de soi&nbsp;?<br>sensation<br>émotions profondes&nbsp;?</td></tr>
+<tr><td><i>Rien n’interdit qu’elles tombent.</i></td><td><i>On peut mettre une capacité à l’épreuve.</i></td><td><i>Aucun test de comportement ne les tranche.</i></td></tr>
+</table></div>
+<p>Le visuel avance en six écrans&nbsp;: la liste telle quelle&nbsp;; l’annonce que trois sortes de
+limites s’y cachent&nbsp;; puis une colonne à la fois&nbsp;; et, pour finir, une question laissée
+ouverte&nbsp;: <b>«&nbsp;Nous savons la simuler aujourd’hui, mais éprouve-t-il vraiment ce genre de
+choses&nbsp;?&nbsp;»</b></p>
+<p>Toutes les «&nbsp;limites de l’IA&nbsp;» ne sont donc pas du même ordre. Les premières sont des
+problèmes d’ingénieur&nbsp;: on y travaille. Les deuxièmes sont des capacités&nbsp;: comprendre, juger,
+cela se teste. Les troisièmes portent sur <b>ce qui est éprouvé</b> — sensation, émotion, conscience de
+soi — et aucun test de comportement ne les tranche.</p>
+<p>D’où la réponse à «&nbsp;comment trancher&nbsp;?&nbsp;»&nbsp;: <b>on tranche les deux premières
+sortes, pas la troisième</b>. La dernière colonne est celle où la machine du film retournait la
+question (<a href="fiche-02-ouverture.html">fiche&nbsp;2</a>).</p>
+<div class="note">
+<p><b>D’où vient la liste.</b> Selon la mention portée sur le visuel, les dix limites reprennent,
+traduites, le tableau d’une vidéo de vulgarisation d’IBM Technology, <i>The Limits of AI: Generative
+AI, NLP, AGI, &amp; What’s Next?</i> <b>Le tri en trois colonnes est un ajout de la conférence&nbsp;: il
+n’est pas dans la vidéo.</b> La citation finale en vient aussi&nbsp;; sa traduction y est dite «&nbsp;non
+relue&nbsp;».</p>
+</div>
+
+<div class="ecarte">Les deux visuels auxquels les notes renvoient pour la quatrième voie —
+«&nbsp;Savoir, ne pas savoir, décider&nbsp;» et «&nbsp;Tout est brouillard&nbsp;» — n’ont pas de
+diapositive propre et ne sont pas en ligne.</div>
+
+<div class="pied"><a href="fiche-07-cinq-positions.html">&#8592; 7. Cinq positions</a><a href="fiche-09-locke-parfit.html">9. La personne&nbsp;: Locke, puis Parfit &#8594;</a></div>
+<footer>Fiche du mini-site <i>Intelligence artificielle et conscience — NDBI, 3 décembre 2026</i>. Restitution de la présentation et de ses notes, sans actualisation. Présentation de Christo Datso. Rédaction du 03/12/2026.</footer>
+</div></body></html>

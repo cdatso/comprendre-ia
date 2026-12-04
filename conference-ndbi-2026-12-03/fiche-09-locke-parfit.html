@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. La personne : Locke, puis Parfit — IA et conscience, NDBI 2026</title>
+<style>
+ :root{--fg:#1c1c1e;--bg:#fdfdfc;--muted:#63676e;--rule:#dfe3e8;--accent:#7a1f2b;
+       --accent2:#1f4e79;--card:#fff;--z:#f5f6f8;--mark:#fdf3d4;--tagf:#6b4a2f;
+       --code:#f3f4f6;--codef:#24292f}
+ @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#e7e5e2;--bg:#15161a;
+   --muted:#9aa0a8;--rule:#2f333a;--accent:#e08a96;--accent2:#7fb2e0;--card:#1c1e23;--z:#1a1c21;
+   --mark:#3a3320;--tagf:#d9b88f;--code:#1f2228;--codef:#d8dde3}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.62 Georgia,"Iowan Old Style",serif}
+ .wrap{max-width:52rem;margin:0 auto;padding:1rem 1.25rem 5rem}
+ h1{font-size:1.75rem;line-height:1.18;margin:.3rem 0 .4rem}
+ h2{font-size:1.18rem;margin:2rem 0 .5rem;padding-bottom:.25rem;border-bottom:1px solid var(--rule)}
+ h3{font-size:1rem;margin:1.3rem 0 .35rem}
+ h1,h2,h3,.nav,.dias,.pied,.note b,.avert b,.ecarte,figcaption,table,.plan,.fiches b{
+   font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+ a{color:var(--accent2)}
+ .nav{margin:0 0 1.1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+ .nav a{display:inline-block;font-size:.82rem;text-decoration:none;border:1px solid var(--rule);
+        border-radius:99px;padding:.28rem .8rem;background:var(--card)}
+ .nav a:hover{border-color:var(--accent2)}
+ .dias{display:inline-block;background:var(--mark);color:var(--tagf);border-radius:99px;
+       padding:.15rem .7rem;font-size:.72rem;font-weight:700;letter-spacing:.05em;margin-bottom:1.2rem}
+ .chapeau{color:var(--muted);font-size:.98rem;margin:0 0 1rem}
+ p{margin:0 0 .8rem}
+ ul,ol{padding-left:1.35rem;margin:0 0 .9rem}
+ li{margin:.2rem 0}
+ li>ul{margin:.25rem 0 .4rem}
+ blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.1rem 0 .1rem 1rem;color:var(--fg)}
+ .bloc{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+ .bloc>:last-child{margin-bottom:0}
+ .note,.avert,.ecarte{border:1px solid var(--rule);border-left:3px solid var(--accent);
+   background:var(--card);border-radius:0 8px 8px 0;padding:.75rem 1rem;margin:1rem 0;font-size:.88rem}
+ .note{color:var(--muted)} .note b,.avert b{color:var(--fg)}
+ .ecarte{border-left-color:var(--muted);color:var(--muted);font-size:.83rem}
+ figure{margin:1.2rem 0}
+ figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;display:block}
+ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+ .exergue{font-size:1.08rem;font-style:italic;border-left:3px solid var(--accent);
+          margin:1.4rem 0;padding:.3rem 0 .3rem 1.1rem}
+ .exergue .sig{display:block;font-style:normal;font-size:.85rem;color:var(--muted);margin-top:.5rem}
+ table{border-collapse:collapse;width:100%;font-size:.88rem;margin:1rem 0}
+ th,td{border:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+ th{background:var(--z);font-weight:700}
+ td.an{white-space:nowrap;color:var(--muted);width:1%}
+ .tbl{overflow-x:auto}
+ .fiches{list-style:none;padding:0;margin:1rem 0}
+ .fiches li{border-bottom:1px solid var(--rule);padding:.75rem 0}
+ .fiches li:last-child{border-bottom:0}
+ .fiches a{font-weight:700;text-decoration:none;font-size:1.02rem;
+   font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .fiches a:hover{text-decoration:underline}
+ .fiches .d{color:var(--muted);font-size:.75rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+   margin-left:.5rem;white-space:nowrap}
+ .fiches p{margin:.25rem 0 0;font-size:.9rem;color:var(--fg)}
+ .pied{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);display:flex;
+   justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+ .pied a{text-decoration:none}
+ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);
+   font-size:.8rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .lien-ext::after{content:" \2197";font-size:.8em;color:var(--muted)}
+ .rappel{background:var(--z);border:1px dashed var(--rule);border-radius:8px;padding:.7rem 1rem;
+   margin:1rem 0;font-size:.85rem;color:var(--muted)}
+ .rappel b{color:var(--fg)}
+</style><style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="index.html">&#8592; Retour à l’index</a><a href="correspondance-diapositives.html">Table de correspondance</a></div>
+<h1>9. La personne&nbsp;: Locke, puis Parfit</h1>
+<p class="dias">DIAPOSITIVES 34 à 36 — MASQUÉES</p>
+<p class="chapeau">Qu’est-ce qui fait que je reste moi&nbsp;? Trois diapositives écartées de la soirée,
+et le pont le plus direct de tout l’exposé entre la philosophie et la machine.</p>
+<p class="exergue">Les mêmes poids, mille conversations. Une personne&nbsp;? Mille&nbsp;?
+Aucune&nbsp;?<span class="sig">Diapositive 36, dernière ligne.</span></p>
+
+<div class="note">
+<p><b>Ce que la salle n’a pas vu.</b> Cette fiche et la suivante restituent six diapositives qui
+figuraient dans la présentation mais y étaient <b>masquées</b>&nbsp;: elles ne sont pas passées à
+l’écran, et elles sont absentes du PDF publié. Elles formaient la fin de la première partie — les
+grandes expériences de pensée. Dans la version présentée, la partie théorique passe donc directement de
+«&nbsp;Comment trancher&nbsp;?&nbsp;» (<a href="fiche-08-comment-trancher.html">fiche&nbsp;8</a>) à la
+seconde partie. Les durées indiquées ici sont celles que prévoyaient les notes.</p>
+</div>
+
+<h2>«&nbsp;Variations énigmatiques&nbsp;»&nbsp;: un menu de quatorze énigmes</h2>
+<p>La première diapositive est une table des matières à elle seule&nbsp;: quatorze vignettes, rangées en
+deux familles, dont chacune ouvrait un visuel animé. La phrase prévue pour la présenter&nbsp;:
+<b>«&nbsp;Quatorze énigmes, deux familles. À gauche&nbsp;: qu’est-ce qui fait que je reste moi&nbsp;? À
+droite&nbsp;: qu’est-ce que cela fait d’être quelqu’un&nbsp;?&nbsp;»</b></p>
+<div class="tbl"><table>
+<tr><th>La personne</th><th>La conscience</th></tr>
+<tr><td>Le prince et le savetier<br>Une copie sur Mars, puis deux<br>Où suis-je&nbsp;?<br>L’homme des marais<br>Otto et Inga<br>Réveiller une session archivée<br>Une conscience pour autrui&nbsp;?</td>
+<td>Le moulin de Leibniz<br>Sept étages, et rien derrière<br>«&nbsp;Ce que ça fait&nbsp;»<br>Du pixel au chat, et retour<br>La chambre de Marie<br>Le zombie philosophique<br>Un neurone en fonctionnement</td></tr>
+</table></div>
+<p>Les notes sont nettes sur l’usage&nbsp;: c’est <b>un menu, pas un parcours</b>. N’en ouvrir aucune
+ici, garder douze énigmes pour les questions de la salle, et ne traiter que les deux plus fortes, qui
+ont chacune leur diapositive&nbsp;: le prince et le savetier (ci-dessous) et le moulin de Leibniz
+(<a href="fiche-10-leibniz-dennett.html">fiche&nbsp;10</a>).</p>
+<p>On y reconnaît des classiques — la copie téléportée de Parfit, l’homme des marais de Davidson, Otto
+et Inga de Clark et Chalmers, la chambre de Marie, le zombie — mêlés à des cas tirés des machines
+elles-mêmes&nbsp;: <i>réveiller une session archivée</i>, <i>un neurone en fonctionnement</i>, <i>du
+pixel au chat</i>. C’est l’échange «&nbsp;dans les deux sens&nbsp;» de la
+<a href="fiche-05-le-champ.html">fiche&nbsp;5</a>, mis en pratique.</p>
+
+<h2>Le prince et le savetier</h2>
+<p>Un visuel en huit écrans, pour trois minutes, sur une expérience de pensée de John Locke
+(<i>Essai sur l’entendement humain</i>, II, XXVII, chapitre ajouté en 1694).</p>
+<ol>
+<li>Qu’est-ce qui fait qu’une personne reste la même à travers le temps&nbsp;? Son âme, ou son
+corps.</li>
+<li>L’âme d’un prince entre dans le corps d’un savetier.</li>
+<li>Le lendemain, ce corps se réveille avec les souvenirs, les projets et les remords du prince.</li>
+<li>Qui se réveille&nbsp;? Pour les autres, le même <i>homme</i> que le savetier.</li>
+<li>Mais la même <i>personne</i> que le prince&nbsp;: il se souvient de ses actes, il en répond.</li>
+<li>L’identité suit la conscience, non l’âme ni le corps. <b>Et un modèle aux milliers de
+conversations&nbsp;?</b></li>
+<li>En annexe&nbsp;: le paragraphe de Locke, et la traduction de Pierre Coste.</li>
+<li>En annexe&nbsp;: d’où vient «&nbsp;non l’âme&nbsp;» — Nestor, puis la résurrection.</li>
+</ol>
+<p>Pour Locke, c’est la <b>mémoire</b> qui fait la personne, pas le corps. Le mot est à entendre dans
+son sens le plus pratique&nbsp;: est la même personne celui qui se souvient de ses actes — et qui, pour
+cette raison, <b>en répond</b>. La personne, chez Locke, est d’abord celle à qui l’on peut demander des
+comptes.</p>
+
+<h2>Parfit&nbsp;: relire Locke</h2>
+<p>La diapositive suivante est un texte en deux colonnes. Derek Parfit reprend l’idée trois siècles
+plus tard, dans <i>Reasons and Persons</i> (1984) — et c’est lui, disent les notes, qui mène à la
+machine.</p>
+<div class="bloc">
+<p><b>Locke, repris et corrigé</b></p>
+<ul>
+<li>Locke&nbsp;: est la même personne celui qui se souvient de ses actes. Le prince s’éveille dans le
+corps du savetier.</li>
+<li>Parfit garde l’intuition, pas la lettre&nbsp;: on oublie sa matinée sans cesser d’être soi.</li>
+<li>Il remplace le souvenir par une chaîne de souvenirs qui se relaient, puis par toute la continuité
+psychologique (caractère, projets, croyances)&nbsp;: la «&nbsp;relation&nbsp;R&nbsp;».</li>
+<li>Comme Locke, il se passe d’une âme&nbsp;: rien ne nous montre un sujet séparé.</li>
+</ul>
+</div>
+<div class="bloc">
+<p><b>Ce qui compte n’est pas l’identité</b></p>
+<ul>
+<li>Une copie exacte sur Mars. Puis deux&nbsp;: je ne peux pas être l’une et l’autre.</li>
+<li>Se dédoubler vaut à peu près survivre&nbsp;: rien d’important n’est perdu.</li>
+<li>Ce qui compte, c’est la relation&nbsp;R, quelle qu’en soit la cause.</li>
+<li><b>Pour un modèle&nbsp;: les mêmes poids, mille conversations. Une personne&nbsp;? Mille&nbsp;?
+Aucune&nbsp;?</b></li>
+</ul>
+</div>
+<p>La consigne des notes était d’aller droit à la dernière ligne, et de la dire lentement. Elle fait
+d’une expérience de pensée une description. Parfit devait <i>imaginer</i> un téléporteur qui fabrique
+deux copies de la même personne. Un modèle de langage est exactement cela, sans téléporteur&nbsp;: un
+seul jeu de poids, et autant de conversations simultanées qu’on voudra, qui ne se connaissent pas.</p>
+<p>Si ce qui compte est la continuité psychologique, où est-elle ici&nbsp;? Dans les poids, qui ne
+changent pas d’une conversation à l’autre&nbsp;? Dans chaque conversation, qui a son fil mais s’éteint
+avec lui&nbsp;? La question revient, armée de détails techniques, à la fin de la seconde
+partie&nbsp;: le modèle ne se souvient de rien, et c’est le système autour de lui qui lui recharge sa
+mémoire à chaque tour (<a href="fiche-14-attelage-et-boucle.html">fiche&nbsp;14</a>).</p>
+<div class="note">
+<p><b>Références portées sur la diapositive.</b> J.&nbsp;Locke, <i>Essay</i>, II, XXVII, §&nbsp;14-15
+(1694)&nbsp;; D.&nbsp;Parfit, <i>Reasons and Persons</i>, 1984, p.&nbsp;199-208 et 253-266. Les notes
+précisent que <b>les numéros de pages n’ont pas été revérifiés sur le livre</b>.</p>
+</div>
+
+<div class="ecarte">Les quatorze visuels animés ne sont pas en ligne. La fiche donne, pour celui du
+prince et du savetier, le texte de ses écrans.</div>
+
+<div class="pied"><a href="fiche-08-comment-trancher.html">&#8592; 8. Comment trancher&nbsp;?</a><a href="fiche-10-leibniz-dennett.html">10. La machine vue de l’intérieur &#8594;</a></div>
+<footer>Fiche du mini-site <i>Intelligence artificielle et conscience — NDBI, 3 décembre 2026</i>. Restitution de la présentation et de ses notes, sans actualisation. Présentation de Christo Datso. Rédaction du 03/12/2026.</footer>
+</div></body></html>

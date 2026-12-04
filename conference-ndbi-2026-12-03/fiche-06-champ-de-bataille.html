@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Le champ de bataille des théories — IA et conscience, NDBI 2026</title>
+<style>
+ :root{--fg:#1c1c1e;--bg:#fdfdfc;--muted:#63676e;--rule:#dfe3e8;--accent:#7a1f2b;
+       --accent2:#1f4e79;--card:#fff;--z:#f5f6f8;--mark:#fdf3d4;--tagf:#6b4a2f;
+       --code:#f3f4f6;--codef:#24292f}
+ @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#e7e5e2;--bg:#15161a;
+   --muted:#9aa0a8;--rule:#2f333a;--accent:#e08a96;--accent2:#7fb2e0;--card:#1c1e23;--z:#1a1c21;
+   --mark:#3a3320;--tagf:#d9b88f;--code:#1f2228;--codef:#d8dde3}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.62 Georgia,"Iowan Old Style",serif}
+ .wrap{max-width:52rem;margin:0 auto;padding:1rem 1.25rem 5rem}
+ h1{font-size:1.75rem;line-height:1.18;margin:.3rem 0 .4rem}
+ h2{font-size:1.18rem;margin:2rem 0 .5rem;padding-bottom:.25rem;border-bottom:1px solid var(--rule)}
+ h3{font-size:1rem;margin:1.3rem 0 .35rem}
+ h1,h2,h3,.nav,.dias,.pied,.note b,.avert b,.ecarte,figcaption,table,.plan,.fiches b{
+   font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+ a{color:var(--accent2)}
+ .nav{margin:0 0 1.1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+ .nav a{display:inline-block;font-size:.82rem;text-decoration:none;border:1px solid var(--rule);
+        border-radius:99px;padding:.28rem .8rem;background:var(--card)}
+ .nav a:hover{border-color:var(--accent2)}
+ .dias{display:inline-block;background:var(--mark);color:var(--tagf);border-radius:99px;
+       padding:.15rem .7rem;font-size:.72rem;font-weight:700;letter-spacing:.05em;margin-bottom:1.2rem}
+ .chapeau{color:var(--muted);font-size:.98rem;margin:0 0 1rem}
+ p{margin:0 0 .8rem}
+ ul,ol{padding-left:1.35rem;margin:0 0 .9rem}
+ li{margin:.2rem 0}
+ li>ul{margin:.25rem 0 .4rem}
+ blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.1rem 0 .1rem 1rem;color:var(--fg)}
+ .bloc{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+ .bloc>:last-child{margin-bottom:0}
+ .note,.avert,.ecarte{border:1px solid var(--rule);border-left:3px solid var(--accent);
+   background:var(--card);border-radius:0 8px 8px 0;padding:.75rem 1rem;margin:1rem 0;font-size:.88rem}
+ .note{color:var(--muted)} .note b,.avert b{color:var(--fg)}
+ .ecarte{border-left-color:var(--muted);color:var(--muted);font-size:.83rem}
+ figure{margin:1.2rem 0}
+ figure img{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;display:block}
+ figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+ .exergue{font-size:1.08rem;font-style:italic;border-left:3px solid var(--accent);
+          margin:1.4rem 0;padding:.3rem 0 .3rem 1.1rem}
+ .exergue .sig{display:block;font-style:normal;font-size:.85rem;color:var(--muted);margin-top:.5rem}
+ table{border-collapse:collapse;width:100%;font-size:.88rem;margin:1rem 0}
+ th,td{border:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+ th{background:var(--z);font-weight:700}
+ td.an{white-space:nowrap;color:var(--muted);width:1%}
+ .tbl{overflow-x:auto}
+ .fiches{list-style:none;padding:0;margin:1rem 0}
+ .fiches li{border-bottom:1px solid var(--rule);padding:.75rem 0}
+ .fiches li:last-child{border-bottom:0}
+ .fiches a{font-weight:700;text-decoration:none;font-size:1.02rem;
+   font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .fiches a:hover{text-decoration:underline}
+ .fiches .d{color:var(--muted);font-size:.75rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+   margin-left:.5rem;white-space:nowrap}
+ .fiches p{margin:.25rem 0 0;font-size:.9rem;color:var(--fg)}
+ .pied{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule);display:flex;
+   justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+ .pied a{text-decoration:none}
+ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted);
+   font-size:.8rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+ .lien-ext::after{content:" \2197";font-size:.8em;color:var(--muted)}
+ .rappel{background:var(--z);border:1px dashed var(--rule);border-radius:8px;padding:.7rem 1rem;
+   margin:1rem 0;font-size:.85rem;color:var(--muted)}
+ .rappel b{color:var(--fg)}
+</style><style>a:not([href]){color:inherit;font-weight:inherit;cursor:default;text-decoration:none}a:not([href]):hover{text-decoration:none}</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="index.html">&#8592; Retour à l’index</a><a href="correspondance-diapositives.html">Table de correspondance</a></div>
+<h1>6. Le champ de bataille des théories</h1>
+<p class="dias">DIAPOSITIVE 27</p>
+<p class="chapeau">Une seule diapositive, un visuel de cinq minutes, et l’idée dont dépend tout le
+reste&nbsp;: il n’existe pas <i>une</i> théorie de la conscience.</p>
+<p class="exergue">Un seul cerveau, quatre circuits&nbsp;: laquelle a raison&nbsp;?<span class="sig">Dernier
+écran du visuel, diapositive 27.</span></p>
+<p>La phrase qui porte la diapositive est celle-ci&nbsp;: il n’y a pas une théorie de la conscience, il
+y en a plusieurs, <b>rivales</b>, et chacune place la conscience ailleurs. La conséquence est
+immédiate&nbsp;: <b>chacune répond autrement pour une machine</b>.</p>
+
+<figure><a href="images/dia-27.jpg"><img src="images/dia-27.jpg" alt="Diapositive 27"></a><figcaption>Le
+visuel à son quatrième écran, celui de l’espace de travail global. Les schémas de cerveau sont
+redessinés par Claude d’après un article de synthèse paru dans <i>Nature</i> en 2024.</figcaption></figure>
+
+<h2>Six écrans, quatre théories</h2>
+<div class="tbl"><table>
+<tr><th style="width:1%">&nbsp;</th><th style="width:1%">Théorie</th><th>Où elle place la conscience</th></tr>
+<tr><td class="an">—</td><td class="an">Un champ de bataille</td><td>Des dizaines de théories, et des camps qui ne s’entendent sur presque rien.</td></tr>
+<tr><td class="an">1</td><td class="an">Ordre supérieur</td><td>Être conscient d’une chose, c’est se la représenter une seconde fois.</td></tr>
+<tr><td class="an">2</td><td class="an">Information intégrée</td><td>Ce qui compte, c’est ce que le système <i>est</i>, non ce qu’il <i>fait</i>.</td></tr>
+<tr><td class="an">3</td><td class="an">Espace de travail global</td><td>Devenir conscient, c’est passer sur la scène commune.</td></tr>
+<tr><td class="an">4</td><td class="an">Traitement récurrent</td><td>Sans le retour du signal, pas de perception consciente.</td></tr>
+<tr><td class="an">—</td><td class="an">Quatre théories</td><td>Un seul cerveau, quatre circuits&nbsp;: laquelle a raison&nbsp;?</td></tr>
+</table></div>
+
+<h2>L’exemple de l’espace de travail</h2>
+<p>L’écran reproduit ci-dessus montre comment le visuel procède, théorie par théorie&nbsp;: un schéma,
+une définition, un circuit, puis la question de la machine.</p>
+<p>Pour les <b>théories de l’espace de travail global</b>, une information devient consciente quand
+elle est diffusée à tout le cerveau, dans un «&nbsp;espace de travail&nbsp;» commun, au lieu de rester
+dans son module. Le circuit&nbsp;: des traitements locaux, puis un <b>embrasement</b> qui gagne le
+réseau, cortex préfrontal compris.</p>
+<p><b>Et une machine&nbsp;?</b> En principe oui, répond cette théorie&nbsp;: si elle a un tel espace de
+diffusion.</p>
+
+<h2>Pourquoi ce désaccord décide de tout</h2>
+<p>Rapprochées, les quatre lignes du tableau ne donnent pas le même verdict.</p>
+<ul>
+<li>Trois d’entre elles décrivent une <b>organisation</b> — une seconde représentation, une scène
+commune, un signal qui revient. Une organisation peut, en principe, se réaliser dans une autre
+matière.</li>
+<li>L’information intégrée fait exception&nbsp;: elle regarde <b>ce que le système est</b>, physiquement.
+Pour elle, simuler le bon calcul ne suffit pas.</li>
+</ul>
+<p>C’est déjà la «&nbsp;ligne de fracture&nbsp;» que la diapositive suivante trace entre les théories
+pour qui le substrat est indifférent et celles pour qui il compte
+(<a href="fiche-07-cinq-positions.html">fiche&nbsp;7</a>). Et c’est la raison pour laquelle la
+troisième voie pour trancher, «&nbsp;regarder dedans&nbsp;», ne tranche pas&nbsp;: ce qu’on cherche à
+l’intérieur d’une machine dépend de la théorie qu’on a retenue en y entrant
+(<a href="fiche-08-comment-trancher.html">fiche&nbsp;8</a>).</p>
+
+<div class="ecarte">Le visuel animé lui-même n’est pas en ligne&nbsp;: la fiche en donne les écrans en
+texte. Deux de ses six écrans portaient des images empruntées à l’article de <i>Nature</i>&nbsp;; elles
+ne sont pas reproduites.</div>
+
+<div class="pied"><a href="fiche-05-le-champ.html">&#8592; 5. Le champ</a><a href="fiche-07-cinq-positions.html">7. Cinq positions &#8594;</a></div>
+<footer>Fiche du mini-site <i>Intelligence artificielle et conscience — NDBI, 3 décembre 2026</i>. Restitution de la présentation et de ses notes, sans actualisation. Présentation de Christo Datso. Rédaction du 03/12/2026.</footer>
+</div></body></html>

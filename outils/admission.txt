@@ -208,3 +208,34 @@ conference-sensibilisation-ia/html/diapositives/diapo-20.png  ->  ia-et-emploi/d
 
 # PDF public de la conference « IA et conscience » du 03/12/2026 (images de tiers retirees) : seul PDF admis.
 IA-Conscience-Final/publication/ia-et-conscience-ndbi-2026-12-03-version-publique.pdf  ->  conference-ndbi-2026-12-03/ia-et-conscience-ndbi-2026-12-03.pdf
+
+# Fiches de la conference « IA et conscience » du 03/12/2026 : 18 pages HTML et 11 vignettes, admises le 04/12/2026.
+IA/export de la conférence NDBI du 3 décembre 2026/correspondance-diapositives.html  ->  conference-ndbi-2026-12-03/correspondance-diapositives.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-01-avant-la-conference.html  ->  conference-ndbi-2026-12-03/fiche-01-avant-la-conference.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-02-ouverture.html  ->  conference-ndbi-2026-12-03/fiche-02-ouverture.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-03-conscience-six-sens.html  ->  conference-ndbi-2026-12-03/fiche-03-conscience-six-sens.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-04-ia-huit-sens.html  ->  conference-ndbi-2026-12-03/fiche-04-ia-huit-sens.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-05-le-champ.html  ->  conference-ndbi-2026-12-03/fiche-05-le-champ.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-06-champ-de-bataille.html  ->  conference-ndbi-2026-12-03/fiche-06-champ-de-bataille.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-07-cinq-positions.html  ->  conference-ndbi-2026-12-03/fiche-07-cinq-positions.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-08-comment-trancher.html  ->  conference-ndbi-2026-12-03/fiche-08-comment-trancher.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-09-locke-parfit.html  ->  conference-ndbi-2026-12-03/fiche-09-locke-parfit.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-10-leibniz-dennett.html  ->  conference-ndbi-2026-12-03/fiche-10-leibniz-dennett.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-11-vue-en-coupe.html  ->  conference-ndbi-2026-12-03/fiche-11-vue-en-coupe.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-12-modeles-du-monde.html  ->  conference-ndbi-2026-12-03/fiche-12-modeles-du-monde.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-13-controler-eduquer.html  ->  conference-ndbi-2026-12-03/fiche-13-controler-eduquer.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-14-attelage-et-boucle.html  ->  conference-ndbi-2026-12-03/fiche-14-attelage-et-boucle.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-15-conclusion.html  ->  conference-ndbi-2026-12-03/fiche-15-conclusion.html
+IA/export de la conférence NDBI du 3 décembre 2026/fiche-16-pour-aller-plus-loin.html  ->  conference-ndbi-2026-12-03/fiche-16-pour-aller-plus-loin.html
+IA/export de la conférence NDBI du 3 décembre 2026/index.html  ->  conference-ndbi-2026-12-03/index.html
+IA/export de la conférence NDBI du 3 décembre 2026/images/dia-09.jpg  ->  conference-ndbi-2026-12-03/images/dia-09.jpg
+IA/export de la conférence NDBI du 3 décembre 2026/images/dia-18.jpg  ->  conference-ndbi-2026-12-03/images/dia-18.jpg
+IA/export de la conférence NDBI du 3 décembre 2026/images/dia-19.jpg  ->  conference-ndbi-2026-12-03/images/dia-19.jpg
+IA/export de la conférence NDBI du 3 décembre 2026/images/dia-22.jpg  ->  conference-ndbi-2026-12-03/images/dia-22.jpg
+IA/export de la conférence NDBI du 3 décembre 2026/images/dia-25.jpg  ->  conference-ndbi-2026-12-03/images/dia-25.jpg
+IA/export de la conférence NDBI du 3 décembre 2026/images/dia-27.jpg  ->  conference-ndbi-2026-12-03/images/dia-27.jpg
+IA/export de la conférence NDBI du 3 décembre 2026/images/dia-28.jpg  ->  conference-ndbi-2026-12-03/images/dia-28.jpg
+IA/export de la conférence NDBI du 3 décembre 2026/images/dia-32.jpg  ->  conference-ndbi-2026-12-03/images/dia-32.jpg
+IA/export de la conférence NDBI du 3 décembre 2026/images/dia-52.jpg  ->  conference-ndbi-2026-12-03/images/dia-52.jpg
+IA/export de la conférence NDBI du 3 décembre 2026/images/dia-53.jpg  ->  conference-ndbi-2026-12-03/images/dia-53.jpg
+IA/export de la conférence NDBI du 3 décembre 2026/images/dia-56.jpg  ->  conference-ndbi-2026-12-03/images/dia-56.jpg

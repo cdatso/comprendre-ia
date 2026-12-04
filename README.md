@@ -4,15 +4,15 @@ Conférences, dossiers et documentation sur l'intelligence artificielle, 2025-20
 Production de **Christo Datso** et de sa squad de travail, servie sous
 <https://www.cdatso.be/comprendre-ia/>.
 
-Le fonds rassemble trois conférences données et leurs restitutions fiche par fiche, une quatrième
-(« IA et conscience », 3 décembre 2026) publiée pour l'heure en PDF, ses fiches à venir, sept fiches de concepts adossées à des
-démonstrations exécutables, trois dossiers de fond et quelques notes de lecture.
-**105 pages.**
+Le fonds rassemble quatre conférences données et leurs restitutions fiche par fiche — la quatrième,
+« IA et conscience » (3 décembre 2026), aussi en PDF —, sept fiches de concepts adossées à des démonstrations exécutables,
+trois dossiers de fond et quelques notes de lecture.
+**123 pages.**
 
 > **Ce dépôt est une COPIE ASSEMBLÉE, pas un atelier.** Les pages sont écrites ailleurs, dans un
 > dossier de travail local qui n'est pas versionné. Ce dépôt en reçoit une copie publiable,
 > produite par un script, à partir d'une **liste d'admission** : `outils/admission.txt` nomme un
-> par un les 174 fichiers qui entrent. Ce qui n'y est pas nommé n'entre pas.
+> par un les 203 fichiers qui entrent. Ce qui n'y est pas nommé n'entre pas.
 
 ## Pourquoi une liste d'admission, et pas une liste d'exclusion
 
@@ -43,6 +43,7 @@ page et leur cible.
 - Les pages ont été **écrites pour un usage local** entre janvier 2025 et septembre 2026, et sont
   publiées **telles quelles**, sans réécriture. Certaines citent les dossiers où elles ont été
   produites. L'accueil le dit en chapeau daté.
+  Les fiches de la conférence du 3 décembre 2026 font exception : elles ont été écrites pour la publication.
 - Le fonds est **daté** : chaque restitution de conférence porte l'état des choses au jour où
   elle a été donnée, et n'est pas actualisée.
 - Les pages ont été produites avec des agents IA (Claude d'Anthropic), révisées et validées par
@@ -51,7 +52,8 @@ page et leur cible.
   site par site.
 - Depuis le 23 septembre 2026, les pages ne portent plus de `<meta name="robots" content="noindex">` :
   le fonds peut être indexé par les moteurs.
-- Les restitutions de conférences sont sous licence **CC BY-NC-SA** de Christo Datso.
+- Les restitutions des trois premières conférences sont sous licence **CC BY-NC-SA** de Christo Datso ; celle du
+  3 décembre 2026 n'en porte pas.
 - **Un seul PDF est admis, par exception nommée** : les diapositives de la conférence « IA et conscience » du
   3 décembre 2026, en version publique (images de tiers retirées), sous `conference-ndbi-2026-12-03/`.
   `outils/verifie.py` refuse tout autre PDF.
@@ -83,7 +85,7 @@ aucun lien sortant, aucun chemin local, aucune ressource externe chargée ; et l
 
 | Fichier | Rôle |
 |---|---|
-| `outils/admission.txt` | La liste d'admission : 174 fichiers, source → chemin publié. La borne. |
+| `outils/admission.txt` | La liste d'admission : 203 fichiers, source → chemin publié. La borne. |
 | `outils/assemble.py` | L'assemblage. ASCII pur, chemins en paramètre. |
 | `outils/textes.json` | Tous les textes français injectés, les motifs de retrait, les renvois. Un mot à corriger se corrige **ici**, puis on rejoue — jamais à la main dans les pages. |
 | `outils/verifie.py` | Les preuves de sortie. |
